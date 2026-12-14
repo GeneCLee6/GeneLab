@@ -43,12 +43,12 @@ export const projects: Project[] = [
   {
     slug: 'careermate',
     name: 'CareerMate',
-    category: 'Resume platform',
+    category: 'AI careers assistant',
     description:
-      'A resume-management platform: accounts, authentication, and secure resume upload and retrieval, with AI-assisted review planned on top.',
+      'An AI careers assistant: users upload their resume and chat with Claude about it, with replies streamed in as they are written.',
     detail:
-      'The backend is the part that is built. Files never pass through the API — the client gets a short-lived S3 presigned URL, uploads directly, and the server validates the object server-side (type and size via HeadObject) before it is promoted out of the temp prefix. Layered on JWT auth with role guards, Zod request validation, rate limiting, and Winston structured logging, deployed on AWS Elastic Beanstalk. The product UI and the AI review features are still being built.',
-    tech: ['Node.js', 'Express', 'MongoDB', 'AWS S3', 'Elastic Beanstalk', 'JWT', 'Zod'],
+      'Every Claude call goes through one service module. Replies stream over server-sent events, and the model call is cancelled when the user leaves; a refusal arrives as HTTP 200, so the stop reason is checked before the content is read; a failed call rolls back the saved user message. Uploaded resume text is fenced as data, not instructions. An eval harness grades resume reviews against planted problems with a blind LLM judge that is checked against hand labels, run through the Message Batches API. React front end on Cloudflare Pages, Express API on Render.',
+    tech: ['Anthropic Claude API', 'Node.js', 'Express', 'MongoDB', 'React', 'TypeScript', 'AWS S3'],
     demoUrl: null,
     status: 'In development · demo coming',
     featured: true,

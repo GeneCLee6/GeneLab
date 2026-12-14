@@ -42,8 +42,7 @@ Earlier rounds (1–3, purple-navy dark with gradient hero visuals; 4–5, warm
 cream and coral) are superseded and no longer described here — see the git
 history if the reasoning is ever needed.
 
-- **Not yet done**: deployment. `vercel.json` exists but the site has never
-  been deployed — Gene plans to put it on Vercel.
+- **Deployed** on Vercel at https://gene-lab-kohl.vercel.app.
 
 ## Hard rule: no invented facts
 
@@ -62,8 +61,10 @@ What has not changed:
   rather than writing something plausible.
 - **Verify a technology before claiming it.** Project and skill copy is checked
   against the actual repos, not written from memory. This has already caught
-  real errors: CareerMate was nearly described as an AI project (its backend
-  has no LLM dependency at all — it is auth, S3 uploads and MongoDB), and the
+  real errors: CareerMate was nearly described as an AI project at a time
+  when its backend had no LLM dependency (it has since gained a Claude-backed
+  assistant and an eval harness — re-check the repo rather than trusting old
+  copy), and the
   resume once claimed EC2 experience that turned out to be Elastic Beanstalk
   provisioning EC2 on Gene's behalf.
 - **Keep shipped work separate from learning.** `learning` in

@@ -1,35 +1,75 @@
 # GeneLab
 
-Gene's personal portfolio + resume website — showcases his software projects
-(CoverCompass, MelCoverCompare, WearCast) and his résumé/CV to visitors
-(recruiters, collaborators, etc.).
+**Gene Lee's portfolio and resume site — featured AI and full-stack projects,
+the tech stack behind them, and a downloadable resume.**
 
-Start here:
+**Live:** [gene-lab-kohl.vercel.app](https://gene-lab-kohl.vercel.app), on
+Vercel.
 
-- [`PRD.md`](./PRD.md) — what sections exist, content rules, "done" checklist
+## What it does
+
+- **Home** (`/`) — hero, featured projects (OnCallOps, CareerMate, WearCast)
+  and other product work, a stack section grouped by domain, about and
+  contact.
+- **Resume** (`/resume`) — the full resume rendered from data, with a PDF
+  download.
+
+Project and skill copy is checked against the actual repositories before it
+is published, and nothing on the site is invented: see the "no invented
+facts" rule in [`CLAUDE.md`](./CLAUDE.md).
+
+## Tech stack
+
+Vite · React 19 · TypeScript · styled-components · react-router-dom ·
+deployed on Vercel. No backend: all content lives in typed data files under
+`src/data/`. Details in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+
+## Highlights
+
+- **Content separated from layout.** Projects, skills, resume and contact
+  links live in `src/data/`, so updating the site never means editing JSX.
+- **Colour that carries meaning.** Every technology tag is coloured by its
+  domain (AI, backend, frontend, cloud), consistently across the stack
+  section, project cards and resume, so the stack section doubles as the
+  legend.
+- **Design tokens only.** Colours, type and spacing come from
+  `src/theme/theme.ts`, documented in [`DESIGN.md`](./DESIGN.md).
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check and production build
+npm run preview    # serve the production build
+```
+
+## Testing and CI
+
+There are no automated tests or CI yet: the site is mostly static markup.
+`npm run build` runs the TypeScript compiler (`tsc -b`) before bundling, so
+type errors fail the build.
+
+## Status
+
+Live, with real content. Projects without a public demo show an honest status
+instead of a link.
+
+## Contact
+
+- GitHub: [github.com/GeneCLee6](https://github.com/GeneCLee6)
+- LinkedIn: [linkedin.com/in/gene-chun-lee](https://www.linkedin.com/in/gene-chun-lee/)
+
+## Documentation
+
+- [`PRD.md`](./PRD.md) — sections, content rules, "done" checklist
 - [`CLAUDE.md`](./CLAUDE.md) — project status and rules for working in this repo
 - [`RULES.md`](./RULES.md) — engineering conventions (KISS/DRY/SOLID as applied here)
 - [`DESIGN.md`](./DESIGN.md) — visual design system
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md) — tech stack, folder structure
 
-## Status
+`RULES.md` is written in Chinese, the working language of the project.
 
-Design + scaffold complete, page content pending — see `CLAUDE.md` "Current
-status" for the up-to-date list of what's built vs. still TODO.
+---
 
-**Resume content and contact info are placeholders.** Anywhere you see
-`[Add role/company]`, `[Add contact email]`, etc., that's real content Gene
-still needs to fill in — nothing biographical has been invented (see
-`CLAUDE.md` for the enforced rule on this).
-
-## Quick start
-
-```bash
-npm install
-npm run dev
-```
-
-## Tech stack
-
-Vite + React + TypeScript + styled-components — same stack as the sibling
-projects. Details in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+Built spec-first with AI coding agents (Claude Code).
