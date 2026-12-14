@@ -10,44 +10,42 @@
   `@vitejs/plugin-react`'s babel option) — same styling approach as
   CoverCompass/MelCoverCompare. Design tokens live in `src/theme/theme.ts`
   as a typed `DefaultTheme`, matching `DESIGN.md`.
-- **react-router-dom** — two routes today (`/`, `/resume`); small enough that
+- **react-router-dom** — four routes (`/`, `/projects/:slug`, `/resume`, 404); small enough that
   a heavier routing/data layer isn't justified.
 - No backend, no database, no CMS. Content lives in source (project cards,
   resume sections) as plain TS data objects/components — see "Content" below.
 
-Testing/linting are intentionally **not** wired up yet (see "Status" in
-`CLAUDE.md`) — add Vitest + ESLint the same way the sibling projects did once
-there's real logic worth testing (a portfolio site is mostly markup; add
-tests when there's actual behavior, not to hit a checkbox).
+- **ESLint** (typescript-eslint + react-hooks) and **Vitest**. The tests
+  guard content rather than markup: the en/zh dictionaries and project copy
+  must have identical keys, list lengths and no empty strings; every project
+  needs a links entry, an existing screenshot, registered tech tags, a
+  highlight figure and a sitemap entry; browser-language detection.
 
 ## Folder structure
 
 ```
 src/
-  theme/
-    theme.ts         design tokens (DESIGN.md → typed DefaultTheme)
-    GlobalStyle.ts    global CSS reset + font-face/font-link wiring
+  theme/              theme.ts (tokens), GlobalStyle.ts
+  i18n/               lang.ts (languages, browser detection), en.ts (reference
+                       dictionary + Dictionary type), zh.ts, LanguageProvider,
+                       useI18n, dictionary tests
   components/
-    layout/           Header — shared across routes
-    ui/               small reusable primitives (Button/IconButton, Tag,
-                       SectionEyebrow, Reveal)
-  hooks/
-    useInView.ts      IntersectionObserver + two blank-page guards (DESIGN.md §7)
-  pages/
-    Home.tsx          hero + work + product work + stack + about (one scrolling page)
-    Resume.tsx         full resume rendered from data/resume.ts
+    layout/           Layout (skip link, scroll handling), Header,
+                       LanguageSwitch, Footer, Section primitives
+    project/          ProjectCard, ProjectActions, ProjectMedia, TechTags —
+                       project-aware building blocks
+    ui/               dumb primitives: Button, Tag, SectionEyebrow, Reveal,
+                       ProjectCover, BackToTop, LogoMark, icons
+  hooks/              useInView (reveal + blank-page guards), useDocumentMeta
+  pages/              Home, ProjectDetail, Resume, NotFound
   data/
-    projects.ts       all five projects; `repoUrl: null` marks a private repo
-    resume.ts         summary, experience, education, training — mirrors
-                       ../Resume/Gene_Resume_2026_Draft.md, keep in sync
-    skills.ts         stack groups + a separate `learning` list
-    social.ts         email/GitHub/LinkedIn/Resume links, used by Header,
-                       Home's contact card, and the Resume page
-  App.tsx             router setup
-  main.tsx            entry point
+    projects.ts       all projects with en + zh copy (no URLs)
+    links.ts          every project's live / repo URL, in one place
+    resume.ts         mirrors ../Resume/Gene_Resume_2026_Draft.md
+    skills.ts, tech.ts, social.ts
 public/
-  favicon.svg
-  Gene_Lee_Resume.pdf  copy of Resume/Gene_Resume_2026.pdf
+  avatar-400.jpg, og-avatar-1024.jpg (social card), projects/*.jpg
+  (screenshots), favicon.svg, robots.txt, sitemap.xml, Gene_Lee_Resume.pdf
 ```
 
 Why `pages/` even though there's no framework routing convention forcing it:
@@ -73,12 +71,12 @@ small typed data structure (mirroring `data/projects.ts`) so:
 - `CLAUDE.md`'s "never invent biographical facts" rule stays enforceable —
   a reviewer (human or Claude) can check one file, not the whole page
 
-## Deployment (not yet decided)
+## Deployment
 
-Not wired up today. Reasonable options once the site has real content:
-GitHub Pages (simplest, free, works well for a static Vite SPA with
-`vite.config.ts` `base` set correctly), Vercel, or Netlify. Pick one when
-ready to go live — revisit this section then rather than guessing now.
+Vercel (static SPA; `vercel.json` rewrites every path to `index.html` so
+`/projects/:slug` and `/resume` load directly). Currently at
+https://gene-lab-kohl.vercel.app; the canonical domain in `index.html` meta
+tags, `robots.txt` and `sitemap.xml` is https://genelee.dev.
 
 ## What's scaffolded vs. pending
 

@@ -1,59 +1,56 @@
 # GeneLab
 
-**Gene Lee's portfolio and resume site — featured AI and full-stack projects,
-the tech stack behind them, and a downloadable resume.**
+**Gene Lee's portfolio and resume site — AI Engineer & Full-Stack Developer,
+Melbourne.** A commercial flagship project, AI and full-stack personal
+projects with case studies, and the resume, in English and Traditional
+Chinese.
 
-**Live:** [gene-lab-kohl.vercel.app](https://gene-lab-kohl.vercel.app), on
-Vercel.
+**Live:** [gene-lab-kohl.vercel.app](https://gene-lab-kohl.vercel.app)
+(moving to [genelee.dev](https://genelee.dev)), on Vercel.
 
 ## What it does
 
-- **Home** (`/`) — hero, featured projects (OnCallOps, CareerMate, WearCast)
-  and other product work, a stack section grouped by domain, about and
-  contact.
+- **Home** (`/`) — hero, the flagship OnCallOps (team-built, commercial
+  multi-tenant LangGraph AI voice agent), AI projects (WearCast, TKU
+  BridgeHall, CareerMate), more projects (Tripfolio, TKU Arcade, TKU
+  BridgeTable, LongTalk), stack, about and contact.
+- **Case studies** (`/projects/:slug`) — problem, approach, hardest part and
+  results for every project.
 - **Resume** (`/resume`) — the full resume rendered from data, with a PDF
   download.
+- **English / 繁體中文** — follows the browser language on a first visit; the
+  EN / 中 switch is remembered.
 
-Project and skill copy is checked against the actual repositories before it
-is published, and nothing on the site is invented: see the "no invented
-facts" rule in [`CLAUDE.md`](./CLAUDE.md).
+Project copy is quoted from each repository's README, and nothing on the site
+is invented: see the "no invented facts" rule in [`CLAUDE.md`](./CLAUDE.md).
 
 ## Tech stack
 
-Vite · React 19 · TypeScript · styled-components · react-router-dom ·
-deployed on Vercel. No backend: all content lives in typed data files under
-`src/data/`. Details in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+Vite · React 19 · TypeScript · styled-components · react-router-dom · Vitest ·
+ESLint · deployed on Vercel. No backend: all content lives in typed data files
+under `src/data/` and `src/i18n/`. Details in
+[`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Highlights
 
-- **Content separated from layout.** Projects, skills, resume and contact
-  links live in `src/data/`, so updating the site never means editing JSX.
-- **Colour that carries meaning.** Every technology tag is coloured by its
-  domain (AI, backend, frontend, cloud), consistently across the stack
-  section, project cards and resume, so the stack section doubles as the
-  legend.
+- **Content separated from layout.** Projects (with both languages), links,
+  skills and resume live in `src/data/`; every project URL is in one file,
+  `src/data/links.ts`.
+- **Typed, tested translations.** `zh.ts` is typed against the English
+  dictionary, and tests fail on empty strings or mismatched lists.
 - **Design tokens only.** Colours, type and spacing come from
   `src/theme/theme.ts`, documented in [`DESIGN.md`](./DESIGN.md).
 
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:5173
-npm run build      # type-check and production build
-npm run preview    # serve the production build
+npm run typecheck
+npm run lint
+npm test
+npm run build
 ```
-
-## Testing and CI
-
-There are no automated tests or CI yet: the site is mostly static markup.
-`npm run build` runs the TypeScript compiler (`tsc -b`) before bundling, so
-type errors fail the build.
-
-## Status
-
-Live, with real content. Projects without a public demo show an honest status
-instead of a link.
 
 ## Contact
 

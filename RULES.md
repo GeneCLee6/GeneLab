@@ -8,7 +8,7 @@
 
 - 不需要後端、資料庫、CMS——所有內容（專案卡片、履歷）都是原始碼裡的 TypeScript data 物件。
 - 不提前引入狀態管理套件（Redux/Zustand）；目前規模用 React 內建 `useState`/props 就夠。
-- 不提前做多語系、多主題（light mode）——`DESIGN.md` §2 已明確 v1 只有一個深色主題，需要時再加，不要預先搭骨架。
+- 不做多主題（深色模式）——`DESIGN.md` §1 明確只有淺色主題。雙語（英文／繁體中文）已實作，字串集中在 `src/i18n/`，新增文字一律兩種語言同時加。
 - 不追求測試覆蓋率；這是一個以排版/內容為主的網站，`ARCHITECTURE.md` 已說明何時才該補 Vitest（有真正的邏輯可測時）。
 - 不為了「以後可能要加 blog/CMS」預先設計可擴充架構——`PRD.md`「Explicitly out of scope」列出的項目，真的要做時再回來改設計，不要現在猜。
 

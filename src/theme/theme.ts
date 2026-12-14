@@ -1,118 +1,65 @@
-// Design tokens — the single source of truth for color/type/spacing.
+// Design tokens — the single source of truth for colour, type and spacing.
 // Components read from `theme`; never hardcode a hex or font stack inline.
 //
-// Round 6 — "dark technical". The previous warm-cream/coral/Fraunces theme
-// read as a craft-blog aesthetic, which is the wrong signal for the roles
-// Gene is targeting (AI/backend engineering). This round moves to the visual
-// language those teams actually use: a near-black neutral base, one cool
-// accent carrying every interactive role, a precise grotesque for text, and
-// mono reserved for metadata. Restraint is the point — the credibility comes
-// from dense, real content, not from decoration.
-//
-// Note this is NOT a return to the round-3 dark theme Gene rejected: that one
-// was purple-navy with blurred color glows. This base is a true neutral with
-// no hue cast and no glow layers.
+// Round 7 — "bright and clean". The dark technical theme read as heavy and
+// did not stand out (Gene: 簡潔乾淨明亮). This round moves to a white page,
+// generous whitespace, one confident blue accent, and soft borders/shadows
+// for structure. Contrast figures below are against `bg` (#FFFFFF) unless
+// noted; everything used as text clears WCAG AA (4.5:1).
 export const theme = {
   color: {
-    // Page base. Cool dark grey, not near-black — the first pass sat at
-    // #0B0D10, which read as harsh and made the whole page feel heavy.
-    // Lifting the base a few steps is what lets the text tones below sit
-    // comfortably bright without glaring.
-    bg: '#101318',
-    // Elevated surfaces (cards, panels). One clear step up from `bg` so a
-    // card reads as raised without needing a heavy shadow.
-    surface: '#191D24',
-    // Hover/active state for elevated surfaces.
-    surfaceHover: '#1F242C',
-    // Full-bleed band tint — separates a section from `bg` without a hard
-    // border. Between `bg` and `surface`.
-    band: '#14181E',
+    // Page base. Pure white keeps the page bright; the off-white `band` is
+    // what separates sections, so white never has to fight white.
+    bg: '#FFFFFF',
+    // Alternating section band and footer. Just enough tint to read as a
+    // separate area without looking grey.
+    band: '#F7F8FA',
+    // Cards and panels sit on `bg` or `band`; white surfaces + a hairline
+    // border + a soft shadow lift them off either.
+    surface: '#FFFFFF',
+    surfaceHover: '#FAFBFC',
+    // Neutral fills for chips and placeholders.
+    subtle: '#F1F3F6',
 
-    // Hairline borders do the structural work in this theme (in place of the
-    // shadows a light theme would use).
-    border: '#2B313A',
-    borderStrong: '#3D4552',
+    border: '#E4E7EC',
+    borderStrong: '#CDD2DA',
 
     text: {
-      // Primary. Cool off-white; pure #FFF vibrates at large sizes.
-      1: '#F2F4F7',
-      // Secondary body copy. ~10:1 on `bg` — raised from the first pass,
-      // where body text at ~8:1 still read as dim across long paragraphs.
-      2: '#BAC1CB',
-      // Muted metadata/labels. ~6.4:1 on `bg`, comfortably above AA.
-      3: '#929AA6',
+      // Primary. Near-black slate; ~17:1.
+      1: '#0F172A',
+      // Body copy. ~7.6:1.
+      2: '#475569',
+      // Metadata and labels. ~5.9:1 on white, ~5.6:1 on `band`.
+      3: '#5B6474',
     },
 
-    // The SINGLE accent. Carries every interactive role: links, buttons,
-    // focus rings, active nav, the one emphasized headline phrase. Kept to
-    // one hue deliberately — Gene's standing feedback on an earlier round
-    // was that a multi-hue rotation read as "太花了" (too busy).
-    // ~6.5:1 on `bg`, so it is safe as small text, not just as a fill.
-    accent: '#6C8EFF',
-    // Brighter variant for hover states on accent-colored text/fills.
-    accentHover: '#8FA9FF',
-    // Translucent accent for soft fills (chips, hover washes) — an alpha
-    // value rather than a second opaque token, so it composites correctly
-    // over both `bg` and `surface`.
-    accentSoft: 'rgba(108, 142, 255, 0.12)',
-    accentBorder: 'rgba(108, 142, 255, 0.32)',
+    // The SINGLE accent. Links, primary buttons, focus rings, the active nav
+    // route, AI tags and the flagship label. ~5.2:1 on white, so it is safe
+    // as small text, and white text on it clears 5:1.
+    accent: '#2563EB',
+    accentHover: '#1D4ED8',
+    // Soft fills and borders for accent-tinted chips and the flagship panel.
+    accentSoft: '#EEF3FE',
+    accentBorder: '#C7D7FB',
+    // Text placed on an accent fill.
+    onAccent: '#FFFFFF',
+  },
 
-    // ---- Category colours -------------------------------------------------
-    //
-    // Four hues, one per technology domain. These are NOT decoration and they
-    // are NOT a rotation: a given technology always renders in its domain's
-    // colour, everywhere it appears — the stack grid, project cards, and the
-    // resume. That makes the colour carry information (a reader can tell at a
-    // glance whether a tag is AI, backend, frontend or infrastructure) rather
-    // than just adding variety, which is the distinction between this and the
-    // earlier round Gene rightly called "太花了".
-    //
-    // Deliberately none of them is blue: `accent` owns blue, and interactive
-    // elements have to stay unambiguous. All four clear 8:1 on `bg`, so they
-    // are safe at tag sizes.
-    // `bgStrong`/`borderStrong` are the hover pair: the same hue deepened
-    // rather than a shift to neutral, so a tag still reads as its domain
-    // while it responds to the cursor.
-    category: {
-      ai: {
-        fg: '#B9A0FF',
-        bg: 'rgba(185, 160, 255, 0.10)',
-        bgStrong: 'rgba(185, 160, 255, 0.20)',
-        border: 'rgba(185, 160, 255, 0.28)',
-        borderStrong: 'rgba(185, 160, 255, 0.55)',
-      },
-      backend: {
-        fg: '#5FD3A6',
-        bg: 'rgba(95, 211, 166, 0.10)',
-        bgStrong: 'rgba(95, 211, 166, 0.20)',
-        border: 'rgba(95, 211, 166, 0.28)',
-        borderStrong: 'rgba(95, 211, 166, 0.55)',
-      },
-      frontend: {
-        fg: '#E8B36B',
-        bg: 'rgba(232, 179, 107, 0.10)',
-        bgStrong: 'rgba(232, 179, 107, 0.20)',
-        border: 'rgba(232, 179, 107, 0.28)',
-        borderStrong: 'rgba(232, 179, 107, 0.55)',
-      },
-      cloud: {
-        fg: '#EE8FA6',
-        bg: 'rgba(238, 143, 166, 0.10)',
-        bgStrong: 'rgba(238, 143, 166, 0.20)',
-        border: 'rgba(238, 143, 166, 0.28)',
-        borderStrong: 'rgba(238, 143, 166, 0.55)',
-      },
-    },
+  shadow: {
+    // Resting card: barely there, mostly a crisp edge.
+    sm: '0 1px 2px rgba(15, 23, 42, 0.05)',
+    // Hovered card / the avatar. Soft and wide rather than dark.
+    md: '0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05)',
+    lg: '0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04)',
   },
 
   font: {
-    // One family for display and body. Inter's tighter optical sizing at
-    // large weights is what gives headings their "engineered" feel — the
-    // work is done by weight/tracking, not by a second display face.
-    sans: "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    // Reserved for metadata: section labels, dates, tech tags, key/value
-    // rows. Never for body copy.
-    mono: "'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace",
+    // Inter for Latin; Noto Sans TC (loaded in index.html) then the system
+    // Traditional Chinese faces for the zh-Hant UI, so the Chinese copy
+    // never falls back to a mismatched serif.
+    sans: "'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    // Metadata only: dates, small labels. Never body copy.
+    mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', monospace",
   },
 
   space: {
@@ -129,15 +76,16 @@ export const theme = {
   },
 
   radius: {
-    sm: '4px',
-    md: '6px',
-    lg: '10px',
+    sm: '6px',
+    md: '10px',
+    lg: '16px',
+    pill: '999px',
   },
 
   maxWidth: {
-    home: '1080px',
+    home: '1120px',
+    prose: '760px',
     resume: '820px',
-    wide: '1240px',
   },
 } as const
 

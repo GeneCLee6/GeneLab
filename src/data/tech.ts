@@ -1,11 +1,11 @@
-// Which domain each technology belongs to. This is what makes tag colour
-// carry meaning: a technology renders in the same colour everywhere it
-// appears — the stack grid, a project card, a resume role — so the colour
-// tells a reader what kind of thing it is rather than just adding variety.
+// Which domain each technology belongs to. Round 7 keeps a single accent
+// colour, so the domain no longer picks a tag colour; it does two things:
+//   - AI / LLM technologies render as accent-tinted tags everywhere, so the
+//     AI work stands out on a card at a glance;
+//   - the stack section groups skills by domain.
 //
 // Add new technologies here when they appear in projects.ts, skills.ts or
-// resume.ts. Anything unlisted falls back to `cloud` (the tooling bucket),
-// which is a safe default but worth correcting.
+// resume.ts — src/data/content.test.ts fails on an unregistered project tag.
 
 export type TechCategory = 'ai' | 'backend' | 'frontend' | 'cloud'
 
@@ -40,6 +40,9 @@ register('backend', [
   'Alembic',
   'JWT',
   'Zod',
+  'D1',
+  'Durable Objects',
+  'WebRTC',
 ])
 
 register('frontend', [
@@ -58,6 +61,8 @@ register('frontend', [
   'React-Router',
   'Lodash',
   'Less',
+  'three.js',
+  'PWA',
 ])
 
 register('cloud', [
@@ -70,17 +75,18 @@ register('cloud', [
   'pytest',
   'Playwright',
   'Postman',
+  'Cloudflare Workers',
+  'Vitest',
 ])
 
 export function techCategory(name: string): TechCategory {
   return CATEGORY_BY_TECH[name.toLowerCase()] ?? 'cloud'
 }
 
-// Labels for the stack section, in the order they should be read: the AI work
-// is what this site is arguing for, so it leads.
-export const categoryLabels: Record<TechCategory, string> = {
-  ai: 'AI / LLM',
-  backend: 'Backend',
-  frontend: 'Frontend',
-  cloud: 'Cloud & tooling',
+export function isRegisteredTech(name: string): boolean {
+  return name.toLowerCase() in CATEGORY_BY_TECH
+}
+
+export function isAiTech(name: string): boolean {
+  return techCategory(name) === 'ai'
 }

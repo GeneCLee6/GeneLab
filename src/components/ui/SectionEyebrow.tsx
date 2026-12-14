@@ -1,16 +1,16 @@
 import styled from 'styled-components'
 
-// Recurring small-caps mono section label. The one piece of consistent
-// "engineer" personality on the site — used once at the top of each section.
-//
-// Round 6 dropped the `// comment` prefix it used to carry: a code-comment
-// device on a label that isn't code is decoration, and this theme earns its
-// character from typography and density instead.
-export const SectionEyebrow = styled.div`
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
+// Small uppercase label above each section title, in the accent colour.
+// The one recurring accent use per section.
+export const SectionEyebrow = styled.p`
+  font-size: 13px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: ${({ theme }) => theme.color.text[3]};
-  margin-bottom: ${({ theme }) => theme.space[4]};
+  letter-spacing: 0.08em;
+  color: ${({ theme }) => theme.color.accent};
+  margin: 0 0 ${({ theme }) => theme.space[3]};
+
+  html[lang^='zh'] & {
+    letter-spacing: 0.12em;
+  }
 `

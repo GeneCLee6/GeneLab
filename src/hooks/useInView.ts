@@ -23,16 +23,18 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(options?: Inte
     if (!node) return
 
     // No IntersectionObserver (or a non-browser test environment): fail open.
+    // (Reveals are scheduled from callbacks, never set synchronously in the
+    // effect body, so a mount does not trigger a cascading re-render.)
     if (typeof IntersectionObserver === 'undefined') {
-      setInView(true)
-      return
+      const raf = requestAnimationFrame(() => setInView(true))
+      return () => cancelAnimationFrame(raf)
     }
 
     // Guard 1 — already on screen at mount.
     const rect = node.getBoundingClientRect()
     if (rect.top < window.innerHeight && rect.bottom > 0) {
-      setInView(true)
-      return
+      const raf = requestAnimationFrame(() => setInView(true))
+      return () => cancelAnimationFrame(raf)
     }
 
     const observer = new IntersectionObserver(
