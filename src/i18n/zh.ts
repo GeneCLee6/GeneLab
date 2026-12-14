@@ -1,0 +1,133 @@
+// Traditional Chinese UI strings. Typed as `Dictionary`, so a missing or
+// extra key is a compile error. Written as natural Taiwanese Mandarin, not
+// a word-for-word translation; technical terms stay in English where that is
+// how engineers actually say them.
+
+import type { Dictionary } from './en'
+
+export const zh: Dictionary = {
+  meta: {
+    homeTitle: 'Gene Lee — AI 工程師與全端開發者｜墨爾本',
+    homeDescription: 'Gene Lee 是在墨爾本的 AI 工程師與全端開發者，打造 LLM Agent、Claude 驅動的應用與即時系統。',
+    resumeTitle: '履歷 — Gene Lee',
+    notFoundTitle: '找不到頁面 — Gene Lee',
+    caseStudySuffix: 'Gene Lee',
+  },
+  a11y: {
+    skipToContent: '跳到主要內容',
+    opensInNewTab: '（在新分頁開啟）',
+    primaryNav: '主選單',
+    backToTop: '回到頁首',
+  },
+  nav: {
+    home: 'Gene Lee — 首頁',
+    work: '作品',
+    about: '關於我',
+    resume: '履歷',
+    openMenu: '開啟選單',
+    closeMenu: '關閉選單',
+    language: '語言',
+  },
+  hero: {
+    eyebrow: '墨爾本 · 正在尋找 AI 工程師職缺',
+    name: 'Gene Lee',
+    role: 'AI 工程師 & 全端開發者',
+    intro:
+      '我打造在正式環境中行為可預期的 AI 產品——以嚴格防護規則約束的 LLM Agent、有真正評測把關的 Claude 應用，以及跑在 Cloudflare 上的即時系統。目前在 OnCallOps 擔任後端開發，這是一套商業化的多租戶 AI 語音客服平台。',
+    viewWork: '看作品',
+    resume: '履歷',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    avatarAlt: 'Gene Lee 的大頭照',
+  },
+  flagship: {
+    eyebrow: '代表作',
+    title: '團隊打造的商業 AI 產品',
+    contributionTitle: '我負責的部分',
+    readCaseStudy: '閱讀案例介紹',
+    privateNote: '程式碼不公開，沒有公開的 Demo 或程式庫。',
+    flowLabel: '我的工作在一通電話中的位置',
+    flow: [
+      { title: '忙線來電', text: '技工業者忙線時的來電，由 AI Agent 接起。' },
+      { title: 'LangGraph 執行環境', text: '對話執行環境，每個 LLM 決策外都包著防護規則。' },
+      { title: '確定性防護規則', text: '服務範圍、地址、預約權限、安全優先序。' },
+      { title: '預約與產能', text: '原子化保留與冪等確認，絕不重複預約。' },
+    ],
+  },
+  work: {
+    eyebrow: '精選作品',
+    title: '個人專案',
+    intro: '從設計、開發到上線都由我獨立完成的完整產品，原始碼都放在 GitHub。',
+    aiGroup: 'AI 應用',
+    aiGroupText: '在正式產品中使用 Claude：工具呼叫、串流、結構化輸出與評測。',
+    fullstackGroup: '更多專案',
+    fullstackGroupText: '跑在 Cloudflare Workers 與 Durable Objects 上的多人連線、離線優先與 WebRTC 應用。',
+    live: '線上版',
+    github: 'GitHub',
+    details: '詳細介紹',
+  },
+  stack: {
+    eyebrow: '技術',
+    title: '常用技術',
+    learning: '正在學習',
+    groups: {
+      ai: 'AI / LLM',
+      backend: '後端',
+      frontend: '前端',
+      cloud: '雲端與工具',
+    },
+  },
+  about: {
+    eyebrow: '關於我',
+    title: '經歷',
+    paragraphs: [
+      '我從荷巴特（Hobart）的全端網頁開發起步——先在 My IT Studio 做顧客訂購系統並串接 PayPal 金流，之後在塔斯馬尼亞大學（University of Tasmania）負責前端功能開發，用的都是 React 與 Node。',
+      '之後我離開科技業一段時間，做過倉儲管理，也在塔斯馬尼亞與墨爾本開過公車。回來是我深思熟慮後的決定，而且想投入的方向很明確：讓語言模型在真實系統裡表現得穩定、可預期。',
+      'OnCallOps 做的正是這件事。要讓 AI Agent 安心面對付費客戶，與其說是提示詞的問題，不如說同樣是後端正確性的問題：不會重複預約的時段保留、重送也不出錯的確認流程，以及嚴格限制模型能承諾什麼的防護規則。工作之餘，我從頭到尾獨立打造完整的產品——上面每一個專案都已上線。',
+    ],
+    contactTitle: '聯絡我',
+    location: '所在地',
+    email: 'Email',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+  },
+  footer: {
+    ctaTitle: '正在尋找墨爾本的 AI 工程師與全端開發職缺。',
+    ctaText: '歡迎聊聊 Agent 可靠性、後端正確性，或這個網站上的任何內容。',
+    getInTouch: '聯絡我',
+    downloadResume: '下載履歷',
+  },
+  project: {
+    backToWork: '所有作品',
+    caseStudy: '案例介紹',
+    problem: '要解決的問題',
+    approach: '做法',
+    hardest: '最難的部分',
+    results: '成果',
+    techStack: '使用技術',
+    visitLive: '前往線上版',
+    viewRepo: '在 GitHub 上查看',
+    next: '下一個專案',
+    keyFacts: '基本資訊',
+  },
+  resume: {
+    title: 'Gene Lee',
+    role: 'AI 工程師 · 全端開發者',
+    downloadPdf: '下載 PDF',
+    location: '所在地',
+    email: 'Email',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    experience: '工作經歷',
+    skills: '技能',
+    otherExperience: '其他經歷',
+    education: '學歷',
+    training: '進修',
+    languageNote: '履歷內容以英文呈現，與 PDF 版本一致。',
+  },
+  notFound: {
+    title: '找不到這個頁面',
+    text: '這個頁面不存在，可能已經搬家了。',
+    home: '回到首頁',
+  },
+}

@@ -2,251 +2,158 @@ import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
 import { LogoMark } from '../ui/LogoMark'
-import { DownloadIcon, MailIcon } from '../ui/icons'
-import { social, location } from '../../data/social'
+import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
+import { Container } from './Section'
+import { social } from '../../data/social'
+import { useI18n } from '../../i18n/useI18n'
 
-// Two parts: a closing call to action, then the footer proper.
-//
-// The CTA exists because the page previously ended on a copyright line — a
-// visitor who read the whole thing and wanted to make contact had to scroll
-// back up to find an address. A hiring-facing site should close by saying
-// what it wants and making that one click away.
+// A closing call to action, then a slim footer bar. The page ends by saying
+// what it wants and making contact one click away.
 
 const Wrap = styled.footer`
-  border-top: 1px solid ${({ theme }) => theme.color.border};
   background: ${({ theme }) => theme.color.band};
-`
-
-const Container = styled.div`
-  max-width: ${({ theme }) => theme.maxWidth.home};
-  margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.space[7]};
-
-  @media (max-width: 640px) {
-    padding: 0 ${({ theme }) => theme.space[5]};
-  }
+  border-top: 1px solid ${({ theme }) => theme.color.border};
 `
 
 const Cta = styled.div`
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: ${({ theme }) => theme.space[6]};
-  padding: ${({ theme }) => theme.space[9]} 0 ${({ theme }) => theme.space[8]};
+  padding: ${({ theme }) => theme.space[8]} 0;
 
-  @media (max-width: 780px) {
+  @media (max-width: 820px) {
     flex-direction: column;
     align-items: flex-start;
     gap: ${({ theme }) => theme.space[5]};
-    padding: ${({ theme }) => theme.space[8]} 0;
   }
 `
 
-const CtaHeading = styled.h2`
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 600;
-  letter-spacing: -0.028em;
-  line-height: 1.2;
+const CtaTitle = styled.h2`
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
   color: ${({ theme }) => theme.color.text[1]};
-  margin: 0 0 ${({ theme }) => theme.space[3]};
-  max-width: 20ch;
+  margin: 0 0 ${({ theme }) => theme.space[2]};
+  max-width: 24ch;
+
+  html[lang^='zh'] & {
+    letter-spacing: 0;
+  }
 `
 
 const CtaText = styled.p`
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 16px;
   color: ${({ theme }) => theme.color.text[2]};
   margin: 0;
   max-width: 52ch;
-  text-wrap: pretty;
 `
 
-const CtaActions = styled.div`
+const Actions = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.space[3]};
   flex-wrap: wrap;
   flex-shrink: 0;
 `
 
-const Columns = styled.div`
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: ${({ theme }) => theme.space[7]};
-  padding: ${({ theme }) => theme.space[7]} 0;
-  border-top: 1px solid ${({ theme }) => theme.color.border};
-
-  @media (max-width: 780px) {
-    grid-template-columns: 1fr 1fr;
-    gap: ${({ theme }) => theme.space[6]};
-  }
-
-  @media (max-width: 520px) {
-    grid-template-columns: 1fr;
-  }
-`
-
-const Brand = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.space[3]};
-`
-
-const BrandRow = styled.div`
+const Bar = styled.div`
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.space[3]};
-
-  svg {
-    transition: transform 0.2s ease;
-  }
-
-  &:hover svg {
-    transform: scale(1.06);
-  }
-  font-weight: 600;
-  font-size: 15.5px;
-  letter-spacing: -0.01em;
-  color: ${({ theme }) => theme.color.text[1]};
-`
-
-const Lab = styled.span`
-  color: ${({ theme }) => theme.color.accent};
-`
-
-const BrandText = styled.p`
-  font-size: 14px;
-  line-height: 1.65;
-  color: ${({ theme }) => theme.color.text[2]};
-  margin: 0;
-  max-width: 34ch;
-  text-wrap: pretty;
-`
-
-const ColTitle = styled.h3`
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: ${({ theme }) => theme.color.text[3]};
-  margin: 0 0 ${({ theme }) => theme.space[4]};
-`
-
-const ColLinks = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.space[3]};
-
-  a {
-    display: inline-block;
-    font-size: 14.5px;
-    color: ${({ theme }) => theme.color.text[2]};
-    transition: color 0.18s ease, transform 0.18s ease;
-
-    &:hover {
-      color: ${({ theme }) => theme.color.text[1]};
-      transform: translateX(3px);
-    }
-  }
-`
-
-const BottomBar = styled.div`
-  display: flex;
-  align-items: center;
+  justify-content: space-between;
   gap: ${({ theme }) => theme.space[4]};
   padding: ${({ theme }) => theme.space[5]} 0;
   border-top: 1px solid ${({ theme }) => theme.color.border};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
+  font-size: 14px;
   color: ${({ theme }) => theme.color.text[3]};
 
   @media (max-width: 640px) {
     flex-direction: column;
     align-items: flex-start;
-    gap: ${({ theme }) => theme.space[2]};
+  }
+`
+
+const Brand = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[2]};
+  font-weight: 600;
+  color: ${({ theme }) => theme.color.text[1]};
+
+  &:hover {
+    color: ${({ theme }) => theme.color.text[1]};
+  }
+`
+
+const Socials = styled.ul`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[2]};
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: ${({ theme }) => theme.color.text[2]};
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  a:hover {
+    color: ${({ theme }) => theme.color.text[1]};
+    background: ${({ theme }) => theme.color.subtle};
   }
 `
 
 export function Footer() {
+  const { t } = useI18n()
   return (
     <Wrap>
       <Container>
         <Cta>
           <div>
-            <CtaHeading>Open to AI Engineer and Full-Stack roles.</CtaHeading>
-            <CtaText>
-              Based in {location}. Happy to talk about agent reliability, backend correctness, or
-              anything on this page.
-            </CtaText>
+            <CtaTitle>{t.footer.ctaTitle}</CtaTitle>
+            <CtaText>{t.footer.ctaText}</CtaText>
           </div>
-          <CtaActions>
+          <Actions>
             <Button href={social.email.url}>
-              Get in touch
               <MailIcon />
+              {t.footer.getInTouch}
             </Button>
             <Button href={social.resume.url} $variant="secondary" download>
-              Download resume
+              {t.footer.downloadResume}
               <DownloadIcon />
             </Button>
-          </CtaActions>
+          </Actions>
         </Cta>
-
-        <Columns>
-          <Brand>
-            <BrandRow>
-              <LogoMark size={24} />
-              <span>
-                Gene<Lab>Lab</Lab>
-              </span>
-            </BrandRow>
-            <BrandText>
-              Portfolio and resume for Gene Lee — AI and full-stack engineering work.
-            </BrandText>
+        <Bar>
+          <Brand to="/">
+            <LogoMark size={22} />
+            <span>© {new Date().getFullYear()} Gene Lee</span>
           </Brand>
-
-          <div>
-            <ColTitle>Site</ColTitle>
-            <ColLinks>
-              <li>
-                <a href="/#work">Work</a>
-              </li>
-              <li>
-                <a href="/#stack">Stack</a>
-              </li>
-              <li>
-                <a href="/#about">About</a>
-              </li>
-              <li>
-                <Link to="/resume">Resume</Link>
-              </li>
-            </ColLinks>
-          </div>
-
-          <div>
-            <ColTitle>Elsewhere</ColTitle>
-            <ColLinks>
-              <li>
-                <a href={social.github.url} target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href={social.linkedin.url} target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href={social.email.url}>Email</a>
-              </li>
-            </ColLinks>
-          </div>
-        </Columns>
-
-        <BottomBar>
-          <span>© {new Date().getFullYear()} Gene Lee</span>
-        </BottomBar>
+          <Socials>
+            <li>
+              <a href={social.github.url} target="_blank" rel="noreferrer" aria-label={`GitHub ${t.a11y.opensInNewTab}`}>
+                <GitHubIcon size={18} />
+              </a>
+            </li>
+            <li>
+              <a href={social.linkedin.url} target="_blank" rel="noreferrer" aria-label={`LinkedIn ${t.a11y.opensInNewTab}`}>
+                <LinkedInIcon size={18} />
+              </a>
+            </li>
+            <li>
+              <a href={social.email.url} aria-label={social.email.label}>
+                <MailIcon size={18} />
+              </a>
+            </li>
+          </Socials>
+        </Bar>
       </Container>
     </Wrap>
   )

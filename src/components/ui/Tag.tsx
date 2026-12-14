@@ -1,83 +1,62 @@
 import styled, { css } from 'styled-components'
-import type { TechCategory } from '../../data/tech'
 
-// Mono metadata chip.
+// Small metadata chip for technologies and states.
 //
-// The important variant is `$category`: a technology tag is tinted by the
-// domain it belongs to (see data/tech.ts), and the same technology carries the
-// same colour everywhere it appears. Colour here is a taxonomy, not decoration.
-//
-//   $category   tinted by domain — technology tags
-//   accent      the interactive-blue variant — project category labels
-//   muted       dashed, no fill — states like "In development", which are
-//               information rather than something to click
-//   (default)   quiet grey — anything without a domain
-//
-// Tags respond to hover even though they are not interactive. That is
-// deliberate: the response is a small brightening, which reads as the page
-// being alive under the cursor without implying the chip is clickable — hence
-// `cursor: default` and no movement.
-export const Tag = styled.span<{ $variant?: 'accent' | 'muted'; $category?: TechCategory }>`
-  display: inline-block;
-  font-family: ${({ theme }) => theme.font.mono};
+//   (default)  neutral grey — most technologies
+//   $ai        accent-tinted — AI / LLM technologies, so the AI work stands
+//              out on any card at a glance (the only colour a tag carries)
+//   $status    dashed outline with a dot — in-progress states, which are
+//              information rather than something to click
+export const Tag = styled.span<{ $ai?: boolean; $status?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12.5px;
-  line-height: 1.5;
-  padding: 3px 9px;
-  background: ${({ theme }) => theme.color.bg};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  color: ${({ theme }) => theme.color.text[3]};
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 3px 10px;
+  border-radius: ${({ theme }) => theme.radius.pill};
+  border: 1px solid transparent;
+  background: ${({ theme }) => theme.color.subtle};
+  color: ${({ theme }) => theme.color.text[2]};
   white-space: nowrap;
-  cursor: default;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 
-  &:hover {
-    color: ${({ theme }) => theme.color.text[2]};
-    border-color: ${({ theme }) => theme.color.borderStrong};
-  }
-
-  ${({ $category, theme }) =>
-    $category &&
+  ${({ $ai, theme }) =>
+    $ai &&
     css`
-      color: ${theme.color.category[$category].fg};
-      background: ${theme.color.category[$category].bg};
-      border-color: ${theme.color.category[$category].border};
-
-      /* Hovering a domain tag deepens its own colour rather than shifting to
-         a neutral, so the taxonomy still reads while it responds. */
-      &:hover {
-        color: ${theme.color.category[$category].fg};
-        background: ${theme.color.category[$category].bgStrong};
-        border-color: ${theme.color.category[$category].borderStrong};
-      }
-    `}
-
-  ${({ $variant, theme }) =>
-    $variant === 'accent' &&
-    css`
-      color: ${theme.color.accent};
-      border-color: ${theme.color.accentBorder};
       background: ${theme.color.accentSoft};
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 11px;
-
-      &:hover {
-        color: ${theme.color.accentHover};
-        border-color: ${theme.color.accent};
-      }
+      border-color: ${theme.color.accentBorder};
+      color: ${theme.color.accentHover};
     `}
 
-  ${({ $variant, theme }) =>
-    $variant === 'muted' &&
+  ${({ $status, theme }) =>
+    $status &&
     css`
-      color: ${theme.color.text[3]};
-      background: transparent;
-      border-style: dashed;
+      background: ${theme.color.surface};
+      border: 1px dashed ${theme.color.borderStrong};
+      color: ${theme.color.text[2]};
+      white-space: normal;
 
-      &:hover {
-        color: ${theme.color.text[2]};
-        border-color: ${theme.color.borderStrong};
+      &::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: ${theme.color.accent};
+        flex-shrink: 0;
       }
     `}
+`
+
+export const TagList = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.space[2]};
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    display: flex;
+  }
 `
