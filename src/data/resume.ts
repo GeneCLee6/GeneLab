@@ -28,7 +28,7 @@ export const experience: ResumeRole[] = [
     title: 'AI & Full-Stack Engineer',
     org: 'OnCallOps',
     meta: 'Freelance team project · 9-person team · Melbourne (remote)',
-    period: '05/2026 — Present',
+    period: '08/2026 — Present',
     bullets: [
       'Backend contributor on a multi-tenant AI voice-agent SaaS that lets an AI answer overflow phone calls for trade businesses, built on a LangGraph conversation runtime with deterministic guardrails wrapping every LLM decision.',
       'Built the booking & capacity subsystem in Python: atomic slot holds and idempotent booking confirmation under concurrent requests, an idempotent expiry sweep for stale holds, and a concurrency/race-condition test suite.',
