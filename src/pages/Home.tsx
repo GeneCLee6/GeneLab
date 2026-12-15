@@ -9,6 +9,7 @@ import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from '../compo
 import { ProjectCard } from '../components/project/ProjectCard'
 import { TechTags } from '../components/project/TechTags'
 import { aiProjects, flagship, fullstackProjects } from '../data/projects'
+import { projectLinks } from '../data/links'
 import { learning, skillGroups } from '../data/skills'
 import { social, location } from '../data/social'
 import { site } from '../content/site'
@@ -226,7 +227,8 @@ const Portrait = styled.img`
   display: block;
   width: auto;
   height: 92%;
-  max-width: 120%;
+  max-width: none;
+  object-fit: contain;
   filter: drop-shadow(0 20px 40px rgba(10, 11, 18, 0.25));
 
   @media (max-width: 900px) {
@@ -735,9 +737,9 @@ export function Home() {
               <Arch aria-hidden="true" />
               <Portrait
                 src="/portrait-960.webp"
-                srcSet="/portrait-560.webp 560w, /portrait-960.webp 960w"
+                srcSet="/portrait-560.webp 619w, /portrait-960.webp 1060w"
                 sizes="(max-width: 900px) 88vw, 480px"
-                width={960}
+                width={1060}
                 height={1146}
                 alt={site.hero.portraitAlt}
                 fetchPriority="high"
@@ -796,6 +798,12 @@ export function Home() {
                 {site.flagship.readCaseStudy}
                 <ArrowIcon />
               </Button>
+              {projectLinks.oncallops.live && (
+                <Button href={projectLinks.oncallops.live} target="_blank" rel="noopener noreferrer" $variant="ghostDark">
+                  {site.flagship.visitProduct}
+                  <ArrowIcon />
+                </Button>
+              )}
             </FlagCta>
           </FlagFoot>
         </Container>

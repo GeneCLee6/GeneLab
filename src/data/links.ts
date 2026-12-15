@@ -34,8 +34,8 @@ export const SITE_URL = 'https://genelee.dev'
 const GH = 'https://github.com/GeneCLee6'
 
 export const projectLinks: Record<ProjectSlug, ProjectLinks> = {
-  // Commercial team project: private codebase, no public demo.
-  oncallops: { live: null, repo: null },
+  // Commercial team project: private codebase; the product site is public.
+  oncallops: { live: 'https://oncallops.com.au/', repo: null },
   wearcast: {
     live: 'https://wearcast.genelee.dev/?lang=en',
     repo: `${GH}/WearCast`,
@@ -50,8 +50,7 @@ export const projectLinks: Record<ProjectSlug, ProjectLinks> = {
   bridgehall: {
     // Members-only: every route except /login needs a club account, so
     // there is no public page to link to yet.
-    live: 'https://bridgehall.genelee.dev/?lang=en',
-    membersOnly: true,
+    live: 'https://bridgehall.genelee.dev/login?lang=en',
     repo: `${GH}/TKU-BridgeHall`,
   },
   tripfolio: {
