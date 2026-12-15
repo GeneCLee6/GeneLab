@@ -19,22 +19,28 @@ Vite + styled-components). Single owner, static content, no backend.
 
 ## Current status
 
-**Round 9** (December 2026) gave the site an editorial look — serif display
-type on warm paper, mono engineering details, numbered sections — for Gene's
-Junior AI Engineer job search in Melbourne. See `DESIGN.md` for the system.
+**Round 10** (December 2026) replaced round 9's editorial look (Fraunces
+serif display, prompt box, model card, arch portrait), which the owner
+rejected. The new system came from studying ~14 well-regarded personal sites
+(leerob, paco, emilkowal.ski, eugeneyan, brittanychiang, antfu, huyenchip…;
+notes in `DESIGN.md` §0): one grid (200px rail + main column), Geist for
+everything, Newsreader serif only for the hero intro and closing line, Geist
+Mono only for stack lines and dates, ink + two greys + one indigo accent.
 
-- **Home** (`/`) — hero (very large serif name, positioning, typed
-  prompt → answer, background-removed half-body portrait on an arch plate
-  with a "model card", View work / Resume / GitHub / LinkedIn, three stats),
-  **flagship** OnCallOps (team, commercial; product site, no repo), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
-  projects** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk), stack, about
-  + contact.
+- **Home** (`/`) — hero (name, "AI Engineer · Melbourne", serif intro, one
+  line on OnCallOps, Resume / GitHub / LinkedIn / email, framed cut-out
+  portrait standing on the hero rule), **Featured AI work** (OnCallOps,
+  TKU BridgeHall, WearCast, CareerMate — screenshot, one-line value
+  statement, "What I built" bullets, stack, Live / Code / Case study),
+  **Also built** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk as a
+  compact list), **About** + skills. Contact is the footer on every page.
 - **Case studies** (`/projects/:slug`) — problem, approach, hardest part,
   results, tech stack, for every project.
 - **Resume** (`/resume`) — rendered from `src/data/resume.ts` (matching the PDF), with a PDF download.
 - **English only** — no language switch, `<html lang="en">`. A test fails on
   any CJK character in `src/`, `index.html` or public text files, and every
-  screenshot must show an English UI (otherwise use a designed cover).
+  screenshot must show an English UI (there is no designed-cover fallback
+  any more: every project needs a real 16:10 English screenshot).
 - **Links** — every project's live and repo URL is in `src/data/links.ts`
   (canonical `*.genelee.dev` subdomains; every live URL ends in `?lang=en`). Canonical site: https://genelee.dev.
 - Currently deployed on Vercel at https://gene-lab-kohl.vercel.app.
@@ -88,13 +94,17 @@ npm run build      # tsc -b + vite build
 
 - Design tokens only live in `src/theme/theme.ts` — don't hardcode hex
   colors or font stacks in components; pull from `theme`.
-- New sections should reuse the patterns in `DESIGN.md` §5 (`Section` /
-  `SectionTitle` / `SectionEyebrow` from `components/layout/Section.tsx`, the
-  `Tag` variants, `ProjectCard`) rather than inventing new visual language.
+- New sections should reuse the primitives in `components/layout/Section.tsx`
+  (`Section` + `Grid` with a `RailLabel` in the rail and `Main` content,
+  `Prose`, `DefList`, `DashList`, `LinkRow`) and the text links in
+  `components/ui/TextLink.tsx` — see `DESIGN.md` §3–5. Keep every element on
+  one of the grid's two left edges, and every font size on the `theme.size`
+  scale.
 - **Every UI string goes in `src/content/site.ts`**; project copy in
-  `src/data/projects.ts`. Hero stats are checked against the data by a test.
-- Watch the accent budget (`DESIGN.md` §2): roughly one accent element per
-  viewport. Adding a new one usually means an existing one should give way.
+  `src/data/projects.ts`. Featured order, one-liners and "What I built"
+  bullets (`featured`, `oneLiner`, `built`) are checked by a test.
+- The accent is for link hover, focus and the availability dot only
+  (`DESIGN.md` §2). Don't add coloured tags, cards or buttons.
 - All content lives in `src/data/` (`projects.ts`, `links.ts`, `skills.ts`,
   `resume.ts`, `social.ts`) and `src/content/site.ts`. Edit there, never inline in JSX.
 - `src/data/resume.ts` and `../Resume/Gene_Resume_2026_Draft.md` are two

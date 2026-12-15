@@ -13,17 +13,17 @@ export const GlobalStyle = createGlobalStyle`
     scroll-behavior: smooth;
     /* Sticky header height, so anchor jumps (#work, #about) do not land
        underneath it. */
-    scroll-padding-top: 80px;
+    scroll-padding-top: 72px;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
     background: ${({ theme }) => theme.color.bg};
-    color: ${({ theme }) => theme.color.text[1]};
+    color: ${({ theme }) => theme.color.text[2]};
     font-family: ${({ theme }) => theme.font.sans};
-    font-feature-settings: 'cv11', 'ss03';
-    line-height: 1.6;
+    font-size: ${({ theme }) => theme.size.md};
+    line-height: 1.65;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -31,16 +31,14 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   h1, h2, h3 {
-    font-family: ${({ theme }) => theme.font.display};
-    font-weight: 400;
-    /* Fraunces: let the optical size follow the font size, so display cuts
-       get the fine hairlines and text cuts stay sturdy. */
-    font-optical-sizing: auto;
+    margin: 0;
+    color: ${({ theme }) => theme.color.text[1]};
+    font-weight: 600;
     text-wrap: balance;
   }
 
-  em {
-    font-style: italic;
+  p {
+    text-wrap: pretty;
   }
 
   img {
@@ -49,20 +47,24 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   a {
-    color: ${({ theme }) => theme.color.accent};
-    text-decoration: none;
-    transition: color 0.18s ease;
+    color: ${({ theme }) => theme.color.text[1]};
+    text-decoration: underline;
+    text-decoration-color: ${({ theme }) => theme.color.borderStrong};
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
   }
 
   a:hover {
-    color: ${({ theme }) => theme.color.accentHover};
+    color: ${({ theme }) => theme.color.accent};
+    text-decoration-color: currentColor;
   }
 
   /* Visible keyboard focus on every interactive element. */
   :focus-visible {
     outline: 2px solid ${({ theme }) => theme.color.accent};
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   ::selection {

@@ -1,161 +1,87 @@
 import styled from 'styled-components'
-import { Container } from '../components/layout/Section'
-import { Button } from '../components/ui/Button'
-import { Tag, TagList } from '../components/ui/Tag'
-import { DownloadIcon } from '../components/ui/icons'
-import { TechTags } from '../components/project/TechTags'
+import {
+  Container,
+  DashList,
+  DefList,
+  Grid,
+  LinkRow,
+  Main,
+  Meta,
+  PageTitle,
+  Prose,
+  RailLabel,
+  Section,
+  Stack,
+} from '../components/layout/Section'
+import { ExtLink, FileLink } from '../components/ui/TextLink'
 import { summary, experience, otherExperience, education, training } from '../data/resume'
 import { skillGroups } from '../data/skills'
 import { social, location } from '../data/social'
 import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
-// The resume mirrors the PDF word for word (src/data/resume.ts).
+// The resume mirrors the PDF word for word (src/data/resume.ts), on the same
+// grid as every other page: block labels in the rail, entries in the main
+// column, dates right-aligned in mono.
 
-const Page = styled.div`
-  padding: ${({ theme }) => theme.space[8]} 0 ${({ theme }) => theme.space[9]};
+const Head = styled(Grid)`
+  padding-top: ${({ theme }) => theme.space[8]};
 
-  @media (max-width: 640px) {
-    padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[8]};
+  @media (max-width: 760px) {
+    padding-top: ${({ theme }) => theme.space[7]};
   }
-`
-
-const Sheet = styled.div`
-  max-width: ${({ theme }) => theme.maxWidth.resume};
-  margin: 0 auto;
-  padding: ${({ theme }) => theme.space[7]};
-  background: ${({ theme }) => theme.color.surface};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: ${({ theme }) => theme.shadow.md};
-
-  @media (max-width: 640px) {
-    padding: ${({ theme }) => theme.space[5]};
-    border-radius: ${({ theme }) => theme.radius.md};
-  }
-`
-
-const TopRow = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.space[5]};
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-  }
-`
-
-const Name = styled.h1`
-  margin: 0;
-  font-size: clamp(40px, 5.5vw, 60px);
-  font-weight: 340;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Role = styled.p`
   margin: ${({ theme }) => theme.space[2]} 0 0;
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 13px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: ${({ theme }) => theme.color.accent};
+  font-size: ${({ theme }) => theme.size.lg};
+  color: ${({ theme }) => theme.color.text[2]};
 `
 
+const Contacts = styled(LinkRow)`
+  margin-top: ${({ theme }) => theme.space[5]};
 
-const Contacts = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${({ theme }) => theme.space[3]} ${({ theme }) => theme.space[5]};
-  margin: ${({ theme }) => theme.space[6]} 0 0;
-  padding: ${({ theme }) => theme.space[5]} 0;
-  border-top: 1px solid ${({ theme }) => theme.color.border};
-  border-bottom: 1px solid ${({ theme }) => theme.color.border};
-
-  div {
-    min-width: 0;
-  }
-
-  dt {
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: 11.5px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+  > span {
+    font-weight: 400;
     color: ${({ theme }) => theme.color.text[3]};
   }
-
-  dd {
-    margin: 2px 0 0;
-    font-size: 15px;
-    color: ${({ theme }) => theme.color.text[1]};
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 560px) {
-    grid-template-columns: 1fr;
-  }
 `
 
-const Summary = styled.p`
-  margin: ${({ theme }) => theme.space[6]} 0 0;
-  font-size: 16.5px;
-  line-height: 1.75;
-  color: ${({ theme }) => theme.color.text[2]};
-  max-width: 68ch;
-  text-wrap: pretty;
+const Summary = styled(Prose)`
+  margin-top: ${({ theme }) => theme.space[6]};
 `
 
-const Block = styled.section`
+const Block = styled(Section)`
   margin-top: ${({ theme }) => theme.space[8]};
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     margin-top: ${({ theme }) => theme.space[7]};
   }
 `
 
-const BlockTitle = styled.h2`
-  margin: 0 0 ${({ theme }) => theme.space[5]};
-  padding-bottom: ${({ theme }) => theme.space[3]};
-  border-bottom: 1px solid ${({ theme }) => theme.color.text[1]};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: ${({ theme }) => theme.color.text[1]};
-`
-
-const RoleItem = styled.article`
+const Entry = styled.article`
   & + & {
     margin-top: ${({ theme }) => theme.space[7]};
   }
 `
 
-const RoleHead = styled.div`
+const EntryHead = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: ${({ theme }) => theme.space[4]};
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-    gap: ${({ theme }) => theme.space[1]};
-  }
+  column-gap: ${({ theme }) => theme.space[5]};
+  row-gap: ${({ theme }) => theme.space[1]};
 `
 
-const RoleTitle = styled.h3`
-  margin: 0;
-  font-size: 22px;
-  font-weight: 420;
-  color: ${({ theme }) => theme.color.text[1]};
+const EntryTitle = styled.h3`
+  font-size: ${({ theme }) => theme.size.md};
+  font-weight: 600;
+  line-height: 1.5;
 
   span {
     font-weight: 400;
-    color: ${({ theme }) => theme.color.accent};
+    color: ${({ theme }) => theme.color.text[2]};
   }
 `
 
@@ -163,57 +89,36 @@ const Period = styled.span`
   flex-shrink: 0;
   font-family: ${({ theme }) => theme.font.mono};
   font-size: 12.5px;
-  font-weight: 500;
   color: ${({ theme }) => theme.color.text[3]};
 `
 
-const RoleMeta = styled.p`
-  margin: ${({ theme }) => theme.space[1]} 0 ${({ theme }) => theme.space[4]};
-  font-size: 14.5px;
-  color: ${({ theme }) => theme.color.text[3]};
+const EntryMeta = styled(Meta)`
+  margin: 0 0 ${({ theme }) => theme.space[3]};
 `
 
-const Bullets = styled.ul`
-  margin: 0 0 ${({ theme }) => theme.space[4]};
-  padding-left: 1.2em;
+const EntryStack = styled(Stack)`
+  margin-top: ${({ theme }) => theme.space[3]};
+`
+
+const Rows = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   li {
-    font-size: 15.5px;
-    line-height: 1.7;
-    color: ${({ theme }) => theme.color.text[2]};
-    max-width: 70ch;
-    text-wrap: pretty;
+    padding: ${({ theme }) => theme.space[2]} 0;
+    border-top: 1px solid ${({ theme }) => theme.color.border};
   }
 
-  li + li {
-    margin-top: ${({ theme }) => theme.space[2]};
-  }
-
-  li::marker {
-    color: ${({ theme }) => theme.color.accent};
+  li:first-child {
+    border-top: none;
+    padding-top: 0;
   }
 `
 
-const Row = styled.div`
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.space[4]};
-  padding: ${({ theme }) => theme.space[3]} 0;
-  border-bottom: 1px solid ${({ theme }) => theme.color.border};
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-    gap: ${({ theme }) => theme.space[1]};
-  }
-`
-
-const RowMain = styled.div`
-  font-size: 15.5px;
+const RowTitle = styled.p`
+  margin: 0;
+  font-size: ${({ theme }) => theme.size.sm};
   font-weight: 500;
   color: ${({ theme }) => theme.color.text[1]};
 
@@ -223,161 +128,113 @@ const RowMain = styled.div`
   }
 `
 
-const SkillRow = styled.div`
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: ${({ theme }) => theme.space[4]};
-  padding: ${({ theme }) => theme.space[4]} 0;
-  border-bottom: 1px solid ${({ theme }) => theme.color.border};
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  h3 {
-    margin: 2px 0 0;
-    font-size: 18px;
-    font-weight: 420;
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-    gap: ${({ theme }) => theme.space[3]};
-  }
-`
+function SimpleRows({ items }: { items: readonly { title: string; org: string; period: string }[] }) {
+  return (
+    <Rows>
+      {items.map((item) => (
+        <li key={`${item.title}-${item.period}`}>
+          <EntryHead>
+            <RowTitle>
+              {item.title} <span>· {item.org}</span>
+            </RowTitle>
+            <Period>{item.period}</Period>
+          </EntryHead>
+        </li>
+      ))}
+    </Rows>
+  )
+}
 
 export function Resume() {
   useDocumentMeta(site.meta.resumeTitle)
 
   return (
-    <Page>
-      <Container>
-        <Sheet>
-          <TopRow>
-            <div>
-              <Name>{site.resume.title}</Name>
-              <Role>{site.resume.role}</Role>
-            </div>
-            <Button href={social.resume.url} download $variant="secondary">
-              {site.resume.downloadPdf}
-              <DownloadIcon />
-            </Button>
-          </TopRow>
-
+    <Container>
+      <Head as="header">
+        <RailLabel as="p">{site.nav.resume}</RailLabel>
+        <Main>
+          <PageTitle>{site.resume.title}</PageTitle>
+          <Role>{site.resume.role}</Role>
           <Contacts>
-            <div>
-              <dt>{site.resume.location}</dt>
-              <dd>{location}</dd>
-            </div>
-            <div>
-              <dt>{site.resume.email}</dt>
-              <dd>
-                <a href={social.email.url}>{social.email.label}</a>
-              </dd>
-            </div>
-            <div>
-              <dt>{site.resume.linkedin}</dt>
-              <dd>
-                <a href={social.linkedin.url} target="_blank" rel="noreferrer">
-                  {social.linkedin.label}
-                  <span className="visually-hidden"> {site.a11y.opensInNewTab}</span>
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>{site.resume.github}</dt>
-              <dd>
-                <a href={social.github.url} target="_blank" rel="noreferrer">
-                  {social.github.label}
-                  <span className="visually-hidden"> {site.a11y.opensInNewTab}</span>
-                </a>
-              </dd>
-            </div>
+            <span>{location}</span>
+            <a href={social.email.url}>{social.email.label}</a>
+            <ExtLink href={social.linkedin.url}>{site.resume.linkedin}</ExtLink>
+            <ExtLink href={social.github.url}>{site.resume.github}</ExtLink>
+            <FileLink href={social.resume.url}>{site.resume.downloadPdf}</FileLink>
           </Contacts>
+          <Summary>
+            <p>{summary}</p>
+          </Summary>
+        </Main>
+      </Head>
 
-          <Summary>{summary}</Summary>
-
-          <Block aria-labelledby="r-experience">
-            <BlockTitle id="r-experience">{site.resume.experience}</BlockTitle>
+      <Block aria-labelledby="r-experience">
+        <Grid>
+          <RailLabel id="r-experience">{site.resume.experience}</RailLabel>
+          <Main>
             {experience.map((role) => (
-              <RoleItem key={`${role.org}-${role.period}`}>
-                <RoleHead>
-                  <RoleTitle>
+              <Entry key={`${role.org}-${role.period}`}>
+                <EntryHead>
+                  <EntryTitle>
                     {role.title} <span>· {role.org}</span>
-                  </RoleTitle>
+                  </EntryTitle>
                   <Period>{role.period}</Period>
-                </RoleHead>
-                <RoleMeta>{role.meta}</RoleMeta>
-                <Bullets>
+                </EntryHead>
+                <EntryMeta>{role.meta}</EntryMeta>
+                <DashList>
                   {role.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
-                </Bullets>
-                {role.stack && <TechTags tech={role.stack} label={site.project.techStack} />}
-              </RoleItem>
+                </DashList>
+                {role.stack && <EntryStack>{role.stack.join(' · ')}</EntryStack>}
+              </Entry>
             ))}
-          </Block>
+          </Main>
+        </Grid>
+      </Block>
 
-          <Block aria-labelledby="r-skills">
-            <BlockTitle id="r-skills">{site.resume.skills}</BlockTitle>
-            {skillGroups.map((group) => (
-              <SkillRow key={group.category}>
-                <h3>{site.stack.groups[group.category]}</h3>
-                <TagList>
-                  {group.skills.map((s) => (
-                    <li key={s}>
-                      <Tag $ai={group.category === 'ai'}>{s}</Tag>
-                    </li>
-                  ))}
-                </TagList>
-              </SkillRow>
-            ))}
-          </Block>
+      <Block aria-labelledby="r-skills">
+        <Grid>
+          <RailLabel id="r-skills">{site.resume.skills}</RailLabel>
+          <Main>
+            <DefList>
+              {skillGroups.map((g) => (
+                <div key={g.category}>
+                  <dt>{site.about.groups[g.category]}</dt>
+                  <dd>{g.skills.join(' · ')}</dd>
+                </div>
+              ))}
+            </DefList>
+          </Main>
+        </Grid>
+      </Block>
 
-          <Block aria-labelledby="r-other">
-            <BlockTitle id="r-other">
-              {site.resume.otherExperience}
-            </BlockTitle>
-            {otherExperience.map((item) => (
-              <Row key={`${item.role}-${item.period}`}>
-                <RowMain>
-                  {item.role} <span>· {item.org}</span>
-                </RowMain>
-                <Period>{item.period}</Period>
-              </Row>
-            ))}
-          </Block>
+      <Block aria-labelledby="r-other">
+        <Grid>
+          <RailLabel id="r-other">{site.resume.otherExperience}</RailLabel>
+          <Main>
+            <SimpleRows items={otherExperience.map((o) => ({ title: o.role, org: o.org, period: o.period }))} />
+          </Main>
+        </Grid>
+      </Block>
 
-          <Block aria-labelledby="r-education">
-            <BlockTitle id="r-education">
-              {site.resume.education}
-            </BlockTitle>
-            {education.map((item) => (
-              <Row key={item.title}>
-                <RowMain>
-                  {item.title} <span>· {item.org}</span>
-                </RowMain>
-                <Period>{item.period}</Period>
-              </Row>
-            ))}
-          </Block>
+      <Block aria-labelledby="r-education">
+        <Grid>
+          <RailLabel id="r-education">{site.resume.education}</RailLabel>
+          <Main>
+            <SimpleRows items={education} />
+          </Main>
+        </Grid>
+      </Block>
 
-          <Block aria-labelledby="r-training">
-            <BlockTitle id="r-training">
-              {site.resume.training}
-            </BlockTitle>
-            {training.map((item) => (
-              <Row key={item.title}>
-                <RowMain>
-                  {item.title} <span>· {item.org}</span>
-                </RowMain>
-                <Period>{item.period}</Period>
-              </Row>
-            ))}
-          </Block>
-        </Sheet>
-      </Container>
-    </Page>
+      <Block aria-labelledby="r-training">
+        <Grid>
+          <RailLabel id="r-training">{site.resume.training}</RailLabel>
+          <Main>
+            <SimpleRows items={training} />
+          </Main>
+        </Grid>
+      </Block>
+    </Container>
   )
 }

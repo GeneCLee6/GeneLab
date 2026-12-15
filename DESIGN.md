@@ -1,167 +1,152 @@
 # DESIGN.md — Visual Design System
 
-The spec for what is built. Round 9 replaced round 8's "bold" look (very
-heavy sans display, mesh glows, one dark section) after the owner's feedback
-that it read like a school project. Earlier rounds are in the git history.
+The spec for what is built. Round 10 replaced round 9's editorial look
+(Fraunces serif display on warm paper, a typed "prompt ›" box, a model card,
+an arch portrait frame), which the owner rejected: the fonts were disliked,
+the layout read as mediocre and the text alignment was loose. Earlier rounds
+are in the git history.
+
+## 0. Research this is based on
+
+Before redesigning, ~14 well-regarded personal sites were loaded in Chromium
+at 1440×900 and their computed styles read (fonts, sizes, line-heights,
+column widths, left edges): leerob.com, paco.me, emilkowal.ski, rauno.me,
+brittanychiang.com, joshwcomeau.com, maggieappleton.com, simonwillison.net,
+eugeneyan.com, lilianweng.github.io, huyenchip.com, karpathy.ai, antfu.me,
+cassidoo.co. What the strongest ones share:
+
+| Observation | Where | Applied here |
+| --- | --- | --- |
+| One column, one left edge; widths 600–740px | leerob (600px), paco (640), emil (644), antfu (656), eugeneyan (736) | One grid, two left edges (rail + main), main column ≤ 792px, prose ≤ 66ch |
+| Body 16–18px, line-height 1.6–1.75 | all | 17px / 1.65 |
+| One sans does the work; one serif voice at most | paco (Inter + Newsreader italic), eugeneyan (Literata intro + Atkinson sans) | Geist everywhere; Newsreader only for the intro and closing line |
+| Headings are small; only the name is large | paco (16px name), emil (section labels 16px), brittanychiang (48px name only) | 13px section labels, 20px project names, 44px name |
+| Work as rows: name + one-line value statement | emil, eugeneyan, leerob, paco | "Also built" is a hairline-divided list; featured projects lead with a one-liner |
+| Metadata in a narrow left rail | brittanychiang (dates beside entries) | 200px rail: section labels, project index, period, team, one figure |
+| Ink, two greys, colour only for links | emil, leerob, paco | Ink + two greys + one indigo for hover/focus |
+| Imagery quiet and simply framed | leerob, huyenchip | Smaller portrait in a plain frame; screenshots in a 1px frame, no shadow |
+| All-mono reads "developer" but tires the eye | cassidoo | Mono only for stack lines, dates and the project index |
 
 ## 1. Direction
 
-**Editorial, with an engineer's notebook underneath.** Warm off-white paper,
-near-black ink, one indigo accent. A refined serif carries the big moments
-(the name, section titles, project names); a clean sans carries reading; a
-monospace carries the small engineering details — section indices
-(`02 — Selected AI work`), card indices (`02.1`), labels, figures, the spec
-tables. Thin rules do the structural work; shadows are rare and soft.
-
-The AI flavour is quiet and literal: a typed `prompt → answer` exchange in the
-hero, a small "model card" beside the portrait, a faint dot grid (graph paper
-or a field of tokens), spec-sheet tables. Light is the only theme. English
-only.
+**Quiet editorial, clearly an engineer.** Warm near-white paper, near-black
+ink, one sans family, one serif sentence of voice. Structure comes from a
+strict grid and thin rules, not from cards, colour or size. The AI flavour is
+in the content — featured AI work first, "What I built" bullets about
+guardrails, tool use, evals and cost guards — not in decoration.
 
 ### Deliberately avoided
 
-- Neon, glows, gradients on text, stock AI imagery, fake UI standing in for
-  a screenshot.
-- More than one accent hue. Technology tags are neutral; only AI/LLM tags take
-  the accent tint.
-- Gimmicky motion: no parallax, no cursor effects, no carousel.
+- Cards, shadows, gradients, glows, tilted or masked images, coloured tags.
+- Large section headings. The name is the only large type.
+- More than one accent hue; accent fills on buttons (there are no buttons —
+  only text links with an arrow).
+- Gimmicky motion: no parallax, no cursor effects, no carousel, no typing
+  animation.
 - Chinese characters anywhere on the site, including inside screenshots.
 
 ## 2. Colour
 
 All tokens live in `src/theme/theme.ts`. Never hardcode a hex in a component
-(the pulse keyframe and the translucent header mirror token colours at low
-alpha).
+(the translucent header mirrors `bg` at 88% alpha).
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `bg` | `#FAF8F4` | Warm paper. |
-| `band` | `#F2EFE8` | Alternating band (flagship, more projects, footer), screenshot frames. |
-| `surface` | `#FFFFFF` | Cards, prompt box, model card. |
-| `subtle` | `#EFEBE2` | Hover wash. |
-| `border` / `borderStrong` | `#E2DDD2` / `#CBC4B5` | Hairlines / stronger hairlines, dot grid. |
-| `text.1` | `#17150F` | Ink: headings, primary text, the heavy rules (17.2:1). |
-| `text.2` | `#47443C` | Body (9.2:1; 8.5:1 on `band`). |
-| `text.3` | `#6A665B` | Metadata (5.4:1; 5.0:1 on `band`). |
-| `accent` | `#4F46E5` | The accent (5.9:1 on paper; white on it 6.3:1). |
-| `accentHover` | `#3F37C9` | Hover; accent text on `accentSoft` (6.9:1). |
-| `accentSoft` / `accentBorder` | `#ECEBFB` / `#CFCCF8` | AI tags, cover wash, portrait plate glow. |
+| `bg` | `#FBFAF7` | Warm near-white paper. |
+| `surface` | `#FFFFFF` | Reserved for white surfaces. |
+| `subtle` | `#F3F1EC` | Portrait frame, screenshot letterbox. |
+| `border` / `borderStrong` | `#E8E4DB` / `#D3CEC2` | Hairlines / link underlines and the hero rule. |
+| `text.1` | `#1A1915` | Ink: name, headings, links (16.6:1). |
+| `text.2` | `#48453E` | Body (9.0:1). |
+| `text.3` | `#6B675E` | Metadata, rail text (5.3:1). |
+| `accent` | `#4338CA` | Link hover, focus ring, availability dot (8.2:1). |
 
-Every text pairing clears WCAG AA.
+## 3. Layout — one grid
 
-## 3. Type
+- `Container`: max 1040px content + 48px side padding (32px ≤ 900px, 24px
+  ≤ 640px).
+- `Grid`: `200px rail | 48px gutter | main`. **Every element starts on one of
+  two left edges**: the rail edge (signature, hero text, section labels,
+  footer) or the main-column edge (everything a section contains).
+- Below 860px the rail stacks above the main column; per-project rail
+  metadata becomes one wrapped line.
+- `Section`: 96px above (64px on phones), a hairline, 24px, then grid rows.
+  The rail label and the first line of the main column share a baseline.
+- Prose stops at 66ch; screenshots use the full main column.
+- Hero: text on the rail edge, portrait (248px, natural 589×669) on the right
+  edge, both standing on a `borderStrong` rule.
 
-Self-hosted with `@fontsource-variable/*` (imported in `src/main.tsx`; no
-third-party font requests). All three are SIL Open Font License 1.1.
+## 4. Typography
 
-- **Fraunces** (variable, `opsz` + `wght`, roman and italic) — display. Light
-  weights (330–400), optical size pinned to 144 on the biggest settings.
-  One italic word in accent colour per title (`*word*` markup in
-  `src/content/site.ts`, rendered by `components/ui/Emph.tsx`).
-- **Inter** (variable) — body and UI.
-- **JetBrains Mono** (variable) — indices, labels, tags, figures' captions.
+Self-hosted with @fontsource (all SIL Open Font License 1.1): **Geist
+Variable**, **Geist Mono Variable**, **Newsreader Variable** (wght axis only,
+regular + italic, ~60 kB per Latin file).
 
-| Role | Size | Weight / tracking |
+| Token | Size | Use |
 | --- | --- | --- |
-| Hero name | `clamp(64px, 9.5vw, 144px)` | 330 / −0.04em |
-| Hero statement | `clamp(24px, 2.6vw, 36px)` | 350 |
-| Flagship name | `clamp(60px, 8.4vw, 128px)` | 330 / −0.04em |
-| Footer CTA | `clamp(44px, 7vw, 104px)` | 340 / −0.03em |
-| Case-study title | `clamp(52px, 8vw, 96px)` | 330 |
-| Section title | `clamp(36px, 4.6vw, 64px)` | 380 / −0.022em |
-| Card title | feature to 52px, standard to 36px, compact 25px | 400 |
-| Body / lede | 15–17px sans; serif ledes 20–25px | 400 / 350 |
-| Mono labels | 11.5–13.5px | 500, uppercase +0.08–0.12em where a label |
+| `xxl` | 44px (38px phones), 600, −0.03em | The name; page titles |
+| `xl` | 24px (21px phones), Newsreader, 1.4 | Hero intro, case-study lede, closing line |
+| `lg` | 20px, 600 | Featured project names, resume role line |
+| `md` | 17px / 1.65 | Body |
+| `sm` | 15px / 1.6 | Bullets, link rows, list one-liners, skills |
+| `xs` | 13px | Rail labels (500, ink), metadata (text.3) |
+| mono | 12.5px | Stack lines, resume dates, project index |
 
-## 4. Layout
-
-- Containers: `home` 1280px (48px gutters, 32 under 900, 24 under 640),
-  `prose` 760px, `resume` 840px.
-- Sections: 96px top / 128px bottom, less under 760px. Each home section opens
-  with `SectionMark`: an ink rule with `NN — Label` on the left and a mono
-  note on the right.
-- Home order: hero → 01 flagship (band) → 02 selected AI work → 03 more
-  projects (band) → 04 stack → 05 about → footer CTA (band).
-- **Hero**: 7/5 grid. Left: availability line (mono), name, serif statement,
-  the prompt box, intro, View work / Resume buttons and GitHub / LinkedIn text
-  links, three stats under an ink rule (each figure is checked against the
-  data by a test). Right: the portrait plate, a figure caption, and the model
-  card overlapping the plate's lower left. Between 720 and 900px the portrait
-  moves on top (400px); at 720px and below the text comes first and the
-  portrait follows at 240px, so the name is in the first screen on phones.
-  The model card hides under 480px.
-- **Portrait plate**: an arch-topped `band` panel exactly as wide as the
-  cut-out (`public/portrait-560/960.webp`, 1010×1146, natural ratio,
-  `width: 100%; height: auto`). The photo's straight left, right and bottom
-  edges land on the plate's own edges and the caption rule, so no cut edge
-  shows. Never set a fixed height on it.
-- **Flagship**: 5/7 grid — category, huge serif name, serif pitch, facts as a
-  spec table, "Read the case study" (ink) / product site; right, the product
-  screenshot as Fig. 2. Below, the four steps of a call as a ruled pipeline.
-- **AI projects**: 2 columns; WearCast spans both as the `feature` card.
-- **More projects**: 4 → 2 (1100px) → 1 (600px) columns of `compact` cards.
-- **Stack**: spec table, serif group name left, mono chips right.
+No other sizes. Italics come from `*word*` in copy (`Emph`), serif only.
 
 ## 5. Components
 
-- **`Button`** — 4px radius. `primary` (accent), `secondary` (white, strong
-  hairline, ink border on hover), `ink` (near-black). Hover lifts 1px.
-- **`Tag`** — mono chip, 4px radius. Neutral, `$ai` accent-tinted, `$status`
-  dashed with an accent dot.
-- **`SectionMark`** (layout) — the numbered rule above each home section.
-- **`SectionEyebrow`** — mono label with a hairline tick (case-study pages).
-- **`PromptLine`** — `prompt › question` then the answer streaming in word by
-  word, once. The unrevealed words are laid out transparent, so nothing
-  reflows. Screen readers get the plain text; full text at once under reduced
-  motion.
-- **`ProjectCard`** — `feature` / `standard` / `compact`. Screenshot inset in a
-  `band` frame with a dot grid, cropped top-left at 16:10, rising 6px on
-  hover. Then mono index + category, serif title (stretched link over the
-  card), pitch, the README **highlight** in mono behind an accent bar,
-  optional status, tech tags (not on compact), Live / GitHub / Case study.
-- **`ProjectCover`** — designed cover for a project without an English
-  screenshot: name, mono tagline, motif tile on an accent wash with a dot grid.
-- **`Signature`** — the handwritten logo; writes itself in once in the header.
-  `public/favicon.svg` uses the "G" from the same font.
-- **`BackToTop`** — round floating button after one viewport of scroll.
+- **Text links** (`components/ui/TextLink.tsx`): underlined (`borderStrong`,
+  3px offset), followed by a 12px arrow — `ExtLink` ↗ (new tab, announced),
+  `PageLink` →, `FileLink` ↓. `LinkRow` lays them out with 24px gaps.
+- **Featured project** (Home): rail = mono index, category, period/team
+  (OnCallOps) or one quoted figure; main = name (links to the case study),
+  one-liner, framed screenshot, "What I built" + 2–3 dash bullets, mono stack
+  line, `ProjectLinks` (Live / Code or "Private code" / Case study), note.
+- **Also built**: hairline-divided rows — name + links on one line, one-liner
+  beneath. No images.
+- **DefList**: label / value rows divided by hairlines (skills, key facts).
+- **DashList**: short-dash bullets (what Gene built, resume bullets).
+- **ProjectMedia**: 16:10 screenshot, 1px `border`, 8px radius, no shadow.
+- **Header**: 60px sticky, translucent; signature left; Work, About, Resume,
+  Contact as plain text — fits a 320px phone, so there is no menu button.
+- **Footer** (every page): "Contact" row — serif closing line, one sentence,
+  email / LinkedIn / GitHub / Resume (PDF); then signature and ©.
+- **Signature** (`components/ui/Signature.tsx`) and `public/favicon.svg` are
+  unchanged.
 
-## 6. Images
+## 6. Pages
 
-- Screenshots: `public/projects/<slug>-640.webp` and `-1280.webp` (16:10),
-  served with `srcset`/`sizes`, explicit `width`/`height`, `loading="lazy"`
-  except on the case-study hero. Every one shows an **English** UI, captured
-  from the live site with `?lang=en`. If a site still renders Chinese or
-  only shows a login wall, use the designed cover instead.
-- Hero portrait: transparent WebP, 560 and 960 wide, `fetchpriority="high"`.
-- `avatar-400.jpg` and `og-avatar-1024.jpg` remain for small places and the
-  social card.
+- **Home**: hero → Featured AI work → Also built → About + Skills → footer.
+- **Case study**: back link in the rail; category, title, serif lede, links,
+  screenshot; then Key facts (OnCallOps), Problem, Approach, Hardest part,
+  Results, Tech stack, Next project — each a `Section` with its label in the
+  rail.
+- **Resume**: the same grid; Experience entries with mono dates right-aligned,
+  Skills as a `DefList`, Other experience / Education / Training as rows.
 
-## 7. Content honesty
+## 7. Content order
 
-- Project copy is quoted from each repository's README; OnCallOps uses only
-  the facts in `src/data/resume.ts` (confidential commercial codebase).
-- The card highlight must be a figure that appears in the README.
-- Unfinished work says so (status tags).
-- Members-only apps get no Live button (`membersOnly` in `src/data/links.ts`).
-- Every live link ends with `?lang=en`.
+Featured AI work is in interview order and set by `featured: true` plus
+array order in `src/data/projects.ts`: OnCallOps, TKU BridgeHall, WearCast,
+CareerMate. Every project has a `oneLiner`; featured projects have 2–3
+`built` bullets condensed from their own case-study copy (never new facts).
+A test checks the order and the field counts.
 
 ## 8. Motion
 
-- Hero entrance: staggered `Reveal`s, the portrait rising into its plate, the
-  signature writing itself, the prompt answer streaming after ~1.1s.
-- `Reveal`: fade + rise, staggered 60–120ms. `useInView` keeps its two
-  blank-page guards (reveal if already on screen at mount; unconditional
-  reveal after 1.5s). Do not remove them.
-- Card hover: 3px lift, soft shadow, title turns accent; screenshot rises
-  6px inside its frame. Nav links draw a hairline underline.
+- `Reveal`: 0.6s fade + 10px rise, only on the hero (staggered 80ms) and
+  the case-study head. `useInView`
+  keeps its two blank-page guards (reveal if already on screen at mount;
+  unconditional reveal after 1.5s). Do not remove them.
+- The signature writes itself once in the header.
+- Hover only changes colour and nudges link arrows 1–2px.
 - Everything above is disabled under `prefers-reduced-motion`.
 
 ## 9. Accessibility
 
-- AA contrast for all text (see §2).
-- Skip link, visible `:focus-visible` ring, sticky translucent header with
-  `scroll-padding-top`.
-- Every image has alt text; the duplicate screenshot link in a card is out of
-  the tab order and hidden from screen readers. Designed covers are
-  `role="img"` with a label.
-- External links announce "(opens in a new tab)"; `<html lang="en">`.
+- AA contrast for all text (see §2); visible `:focus-visible` ring in accent.
+- Skip link; sticky header with `scroll-padding-top`.
+- Every image has alt text; the portrait keeps its natural ratio.
+- External links announce "(opens in a new tab)"; project links carry the
+  project name for screen readers; `<html lang="en">`.

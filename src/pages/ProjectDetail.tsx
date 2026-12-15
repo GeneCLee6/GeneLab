@@ -1,222 +1,85 @@
 import styled from 'styled-components'
 import { Link, useParams } from 'react-router-dom'
-import { Container } from '../components/layout/Section'
-import { SectionEyebrow } from '../components/ui/SectionEyebrow'
-import { Tag } from '../components/ui/Tag'
+import { Container, DefList, Grid, Lede, Main, Meta, PageTitle, Prose, RailLabel, Section, Stack } from '../components/layout/Section'
 import { Reveal } from '../components/ui/Reveal'
-import { ArrowIcon, ArrowLeftIcon } from '../components/ui/icons'
-import { ProjectActions } from '../components/project/ProjectActions'
+import { ArrowLeftIcon } from '../components/ui/icons'
+import { PageLink } from '../components/ui/TextLink'
+import { ProjectLinks } from '../components/project/ProjectLinks'
 import { ProjectMedia } from '../components/project/ProjectMedia'
-import { TechTags } from '../components/project/TechTags'
 import { findProject, projects } from '../data/projects'
 import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { NotFound } from './NotFound'
 
-const Head = styled.header`
-  padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[6]};
-  background: ${({ theme }) => theme.color.bg};
+// A case study uses the home page's grid: the rail carries the back link and
+// each block's label; everything else sits in the main column.
+
+const Head = styled(Grid)`
+  padding-top: ${({ theme }) => theme.space[8]};
+
+  @media (max-width: 760px) {
+    padding-top: ${({ theme }) => theme.space[7]};
+  }
 `
 
 const Back = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: ${({ theme }) => theme.space[6]};
-  font-size: 14.5px;
-  font-weight: 600;
+  align-self: start;
+  padding-top: 3px;
+  font-size: ${({ theme }) => theme.size.xs};
+  font-weight: 500;
   color: ${({ theme }) => theme.color.text[2]};
+  text-decoration: none;
 
   &:hover {
     color: ${({ theme }) => theme.color.accent};
   }
 `
 
-const Badge = styled.span<{ $flagship: boolean }>`
-  display: inline-flex;
-  padding: 4px 10px;
-  border-radius: ${({ theme }) => theme.radius.sm};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  background: ${({ theme, $flagship }) => ($flagship ? theme.color.accent : theme.color.accentSoft)};
-  color: ${({ theme, $flagship }) => ($flagship ? theme.color.onAccent : theme.color.accentHover)};
+const Category = styled(Meta)`
+  margin-bottom: ${({ theme }) => theme.space[3]};
 `
 
-const Title = styled.h1`
-  margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(52px, 8vw, 96px);
-  font-weight: 330;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
-  font-variation-settings: 'opsz' 144;
-  color: ${({ theme }) => theme.color.text[1]};
+const Links = styled(ProjectLinks)`
+  margin-top: ${({ theme }) => theme.space[5]};
 `
 
-const Lede = styled.p`
-  margin: ${({ theme }) => theme.space[5]} 0 0;
-  font-family: ${({ theme }) => theme.font.display};
-  font-size: clamp(19px, 2vw, 23px);
-  font-weight: 350;
-  line-height: 1.5;
-  color: ${({ theme }) => theme.color.text[1]};
-  max-width: 62ch;
-  text-wrap: pretty;
+const Note = styled(Meta)`
+  margin-top: ${({ theme }) => theme.space[2]};
 `
 
-const Meta = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.space[4]};
-  margin-top: ${({ theme }) => theme.space[6]};
+const Shot = styled(Grid)`
+  margin-top: ${({ theme }) => theme.space[7]};
 `
 
-const Note = styled.p`
-  margin: 0;
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12.5px;
-  color: ${({ theme }) => theme.color.text[3]};
-`
+const Block = styled(Section)`
+  margin-top: ${({ theme }) => theme.space[8]};
 
-const Shot = styled.figure`
-  margin: ${({ theme }) => theme.space[2]} 0 0;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: ${({ theme }) => theme.shadow.lg};
-  background: ${({ theme }) => theme.color.subtle};
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-  }
-`
-
-const Facts = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: ${({ theme }) => theme.space[4]};
-  margin: ${({ theme }) => theme.space[2]} 0 0;
-  padding: ${({ theme }) => theme.space[5]};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  background: ${({ theme }) => theme.color.surface};
-
-  dt {
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: 11.5px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: ${({ theme }) => theme.color.text[3]};
-  }
-
-  dd {
-    margin: 2px 0 0;
-    font-size: 15px;
-    font-weight: 500;
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-`
-
-const Body = styled.div`
-  padding: ${({ theme }) => theme.space[8]} 0 ${({ theme }) => theme.space[9]};
-`
-
-const Block = styled.section`
-  & + & {
+  @media (max-width: 760px) {
     margin-top: ${({ theme }) => theme.space[7]};
-    padding-top: ${({ theme }) => theme.space[7]};
-    border-top: 1px solid ${({ theme }) => theme.color.border};
   }
+`
 
-  h2 {
-    margin: 0 0 ${({ theme }) => theme.space[4]};
-    font-size: 32px;
-    font-weight: 380;
-    letter-spacing: -0.015em;
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-
-  p,
-  li {
-    font-size: 17px;
-    line-height: 1.75;
-    color: ${({ theme }) => theme.color.text[2]};
-    text-wrap: pretty;
-  }
-
-  p {
-    margin: 0 0 ${({ theme }) => theme.space[4]};
-  }
-
-  p:last-child {
-    margin-bottom: 0;
-  }
-
-  ul {
-    margin: 0;
-    padding-left: 1.25em;
-  }
+const Results = styled.ul`
+  margin: 0;
+  padding-left: 1.1em;
+  max-width: ${({ theme }) => theme.layout.measure};
 
   li + li {
     margin-top: ${({ theme }) => theme.space[2]};
   }
 
   li::marker {
-    color: ${({ theme }) => theme.color.accent};
+    color: ${({ theme }) => theme.color.text[3]};
   }
 `
 
-const NextCard = styled(Link)`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.space[4]};
-  margin-top: ${({ theme }) => theme.space[8]};
-  padding: ${({ theme }) => theme.space[5]} ${({ theme }) => theme.space[6]};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  background: ${({ theme }) => theme.color.band};
-  color: ${({ theme }) => theme.color.text[1]};
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-
-  small {
-    display: block;
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: 11.5px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: ${({ theme }) => theme.color.text[3]};
-  }
-
-  strong {
-    font-family: ${({ theme }) => theme.font.display};
-    font-size: 28px;
-    font-weight: 380;
-    letter-spacing: -0.015em;
-  }
-
-  svg {
-    color: ${({ theme }) => theme.color.accent};
-    transition: transform 0.18s ease;
-  }
-
-  &:hover {
-    color: ${({ theme }) => theme.color.text[1]};
-    border-color: ${({ theme }) => theme.color.accentBorder};
-    box-shadow: ${({ theme }) => theme.shadow.md};
-  }
-
-  &:hover svg {
-    transform: translateX(3px);
-  }
+const NextName = styled.p`
+  margin: 0;
+  font-size: ${({ theme }) => theme.size.lg};
+  font-weight: 600;
 `
 
 export function ProjectDetail() {
@@ -231,95 +94,123 @@ function ProjectPage({ slug }: { slug: string }) {
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
   const copy = project.copy
-  const isFlagship = project.group === 'flagship'
   useDocumentMeta(`${project.name} — ${site.project.caseStudy} — ${site.meta.suffix}`, copy.pitch)
 
   return (
-    <article>
-      <Head>
-        <Container $narrow>
-          <Back to="/#work">
-            <ArrowLeftIcon size={15} />
-            {site.project.backToWork}
-          </Back>
+    <Container as="article">
+      <Head as="header">
+        <Back to="/#work">
+          <ArrowLeftIcon />
+          {site.project.backToWork}
+        </Back>
+        <Main>
           <Reveal>
-            <Badge $flagship={isFlagship}>{copy.category}</Badge>
-            <Title>{project.name}</Title>
+            <Category>
+              {site.project.caseStudy} · {copy.category}
+            </Category>
+            <PageTitle>{project.name}</PageTitle>
             <Lede>{copy.pitch}</Lede>
+            <Links project={project} caseStudy={false} extraRepos />
+            {copy.status && <Note>{copy.status}</Note>}
+            {copy.note && <Note>{copy.note}</Note>}
           </Reveal>
-          <Reveal delay={80}>
-            <Meta>
-              {copy.status && (
-                <div>
-                  <Tag $status>{copy.status}</Tag>
-                </div>
-              )}
-              <ProjectActions slug={project.slug} name={project.name} showExtraRepos />
-              {copy.note && <Note>{copy.note}</Note>}
-              {isFlagship && <Note>{site.flagship.privateNote}</Note>}
-            </Meta>
-          </Reveal>
-        </Container>
+        </Main>
       </Head>
 
-      <Container $narrow>
-        <Reveal delay={120}>
-          {copy.facts ? (
-            <Facts aria-label={site.project.keyFacts}>
-              {copy.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </Facts>
-          ) : (
-            <Shot>
-              <ProjectMedia project={project} eager />
-            </Shot>
-          )}
-        </Reveal>
+      <Shot>
+        <Main>
+          <ProjectMedia project={project} eager />
+        </Main>
+      </Shot>
 
-        <Body>
-          <Block aria-labelledby="problem">
-            <SectionEyebrow>{site.project.caseStudy}</SectionEyebrow>
-            <h2 id="problem">{site.project.problem}</h2>
-            <p>{copy.problem}</p>
-          </Block>
-          <Block aria-labelledby="approach">
-            <h2 id="approach">{site.project.approach}</h2>
-            {copy.approach.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </Block>
-          <Block aria-labelledby="hardest">
-            <h2 id="hardest">{site.project.hardest}</h2>
-            {copy.hardest.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </Block>
-          <Block aria-labelledby="results">
-            <h2 id="results">{site.project.results}</h2>
-            <ul>
+      {copy.facts && (
+        <Block aria-labelledby="facts">
+          <Grid>
+            <RailLabel id="facts">{site.project.keyFacts}</RailLabel>
+            <Main>
+              <DefList>
+                {copy.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </DefList>
+            </Main>
+          </Grid>
+        </Block>
+      )}
+
+      <Block aria-labelledby="problem">
+        <Grid>
+          <RailLabel id="problem">{site.project.problem}</RailLabel>
+          <Main>
+            <Prose>
+              <p>{copy.problem}</p>
+            </Prose>
+          </Main>
+        </Grid>
+      </Block>
+
+      <Block aria-labelledby="approach">
+        <Grid>
+          <RailLabel id="approach">{site.project.approach}</RailLabel>
+          <Main>
+            <Prose>
+              {copy.approach.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Prose>
+          </Main>
+        </Grid>
+      </Block>
+
+      <Block aria-labelledby="hardest">
+        <Grid>
+          <RailLabel id="hardest">{site.project.hardest}</RailLabel>
+          <Main>
+            <Prose>
+              {copy.hardest.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Prose>
+          </Main>
+        </Grid>
+      </Block>
+
+      <Block aria-labelledby="results">
+        <Grid>
+          <RailLabel id="results">{site.project.results}</RailLabel>
+          <Main>
+            <Results>
               {copy.results.map((r) => (
                 <li key={r}>{r}</li>
               ))}
-            </ul>
-          </Block>
-          <Block aria-labelledby="stack">
-            <h2 id="stack">{site.project.techStack}</h2>
-            <TechTags tech={project.tech} label={site.project.techStack} />
-          </Block>
+            </Results>
+          </Main>
+        </Grid>
+      </Block>
 
-          <NextCard to={`/projects/${next.slug}`}>
-            <span>
-              <small>{site.project.next}</small>
-              <strong>{next.name}</strong>
-            </span>
-            <ArrowIcon size={20} />
-          </NextCard>
-        </Body>
-      </Container>
-    </article>
+      <Block aria-labelledby="stack">
+        <Grid>
+          <RailLabel id="stack">{site.project.techStack}</RailLabel>
+          <Main>
+            <Stack>{project.tech.join(' · ')}</Stack>
+          </Main>
+        </Grid>
+      </Block>
+
+      <Block aria-label={site.project.next}>
+        <Grid>
+          <RailLabel as="p">{site.project.next}</RailLabel>
+          <Main>
+            <NextName>
+              <PageLink to={`/projects/${next.slug}`}>{next.name}</PageLink>
+            </NextName>
+            <Meta>{next.copy.oneLiner}</Meta>
+          </Main>
+        </Grid>
+      </Block>
+    </Container>
   )
 }

@@ -29,11 +29,12 @@ src/
   content/            site.ts — every UI string (English only)
   components/
     layout/           Layout (skip link, scroll handling), Header,
-                       Footer, Section primitives
-    project/          ProjectCard, ProjectActions, ProjectMedia, TechTags —
-                       project-aware building blocks
-    ui/               dumb primitives: Button, Tag, SectionEyebrow, Reveal,
-                       ProjectCover, BackToTop, LogoMark, icons
+                       Footer, Section.tsx (the grid: Container, Grid,
+                       Main, RailLabel, Prose, DefList, DashList, LinkRow…)
+    project/          ProjectMedia (framed screenshot), ProjectLinks
+                       (Live / Code / Case study text links)
+    ui/               dumb primitives: TextLink (ExtLink, PageLink,
+                       FileLink), Signature, Emph, Reveal, icons
   hooks/              useInView (reveal + blank-page guards), useDocumentMeta
   pages/              Home, ProjectDetail, Resume, NotFound
   data/

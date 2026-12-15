@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router-dom'
 import styled from 'styled-components'
 import { Header } from './Header'
 import { Footer } from './Footer'
-import { BackToTop } from '../ui/BackToTop'
 import { site } from '../../content/site'
 
 const SkipLink = styled.a`
@@ -12,7 +11,7 @@ const SkipLink = styled.a`
   top: -60px;
   z-index: 50;
   padding: ${({ theme }) => theme.space[2]} ${({ theme }) => theme.space[4]};
-  border-radius: ${({ theme }) => theme.radius.md};
+  border-radius: ${({ theme }) => theme.radius.sm};
   background: ${({ theme }) => theme.color.accent};
   color: ${({ theme }) => theme.color.onAccent};
   font-weight: 600;
@@ -59,7 +58,6 @@ export function Layout() {
         <Outlet />
       </Main>
       <Footer />
-      <BackToTop label={site.a11y.backToTop} />
     </>
   )
 }

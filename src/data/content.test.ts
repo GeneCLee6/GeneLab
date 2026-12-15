@@ -12,11 +12,14 @@ describe('project content', () => {
     expect(projects[0].group).toBe('flagship')
   })
 
-  it('keeps the requested order of personal projects', () => {
-    expect(projects.filter((p) => p.group !== 'flagship').map((p) => p.slug)).toEqual([
-      'wearcast',
+  it('features the four interview projects, in order, then the rest', () => {
+    expect(projects.filter((p) => p.featured).map((p) => p.slug)).toEqual([
+      'oncallops',
       'bridgehall',
+      'wearcast',
       'careermate',
+    ])
+    expect(projects.filter((p) => !p.featured).map((p) => p.slug)).toEqual([
       'tripfolio',
       'arcade',
       'bridgetable',
@@ -49,11 +52,24 @@ describe('project content', () => {
     }
   })
 
-  it('keeps the hero stats in step with the data they summarise', () => {
-    const [team, personal, claude] = site.hero.stats.map((s) => Number(s.value))
-    expect(team).toBe(9)
-    expect(personal).toBe(projects.filter((p) => p.group !== 'flagship').length)
-    expect(claude).toBe(projects.filter((p) => p.tech.includes('Anthropic Claude API')).length)
+  it('gives every project a one-line value statement, and every featured project 2–3 built bullets', () => {
+    for (const p of projects) {
+      expect(p.copy.oneLiner.length, p.slug).toBeGreaterThan(20)
+      expect(p.copy.oneLiner.length, p.slug).toBeLessThanOrEqual(170)
+      if (p.featured) {
+        expect(p.copy.built?.length, p.slug).toBeGreaterThanOrEqual(2)
+        expect(p.copy.built?.length, p.slug).toBeLessThanOrEqual(3)
+      } else {
+        expect(p.copy.built, p.slug).toBeUndefined()
+      }
+    }
+  })
+
+  it('keeps the hero in step with the flagship facts', () => {
+    expect(site.hero.now).toContain('OnCallOps')
+    expect(site.hero.now).toContain('nine')
+    const team = projects[0].copy.facts?.find((f) => f.label === 'Team')?.value
+    expect(team).toMatch(/^9 /)
   })
 
   it('lists every project page in the sitemap', () => {
@@ -63,7 +79,6 @@ describe('project content', () => {
 
   it('points every screenshot at a file that exists in public/', () => {
     for (const p of projects) {
-      if (!p.image) continue
       for (const w of [640, 1280]) {
         const file = resolve(__dirname, '../../public/projects', `${p.image}-${w}.webp`)
         expect(existsSync(file), file).toBe(true)

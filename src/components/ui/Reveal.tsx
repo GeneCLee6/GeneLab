@@ -2,8 +2,8 @@ import styled from 'styled-components'
 import type { ReactNode } from 'react'
 import { useInView } from '../../hooks/useInView'
 
-// Scroll-triggered reveal wrapper — fade in + translateY, fires once per
-// element as it enters the viewport (DESIGN.md §1 "Motion"). Used across
+// Scroll-triggered reveal wrapper — a quiet fade and 10px rise, once per
+// element as it enters the viewport (DESIGN.md §8 "Motion"). Used across
 // every major Home section so content builds in as the user scrolls rather
 // than dumping everything on load. `delay` (ms) staggers repeated children —
 // e.g. `projects.map((p, i) => <Reveal delay={i * 90}>...`.
@@ -13,9 +13,9 @@ import { useInView } from '../../hooks/useInView'
 // per the brief ("content just appears").
 const RevealBox = styled.div<{ $inView: boolean; $delay: number }>`
   opacity: ${({ $inView }) => ($inView ? 1 : 0)};
-  transform: ${({ $inView }) => ($inView ? 'none' : 'translateY(36px) scale(0.985)')};
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms,
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms;
+  transform: ${({ $inView }) => ($inView ? 'none' : 'translateY(10px)')};
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms;
   will-change: opacity, transform;
 
   @media (prefers-reduced-motion: reduce) {

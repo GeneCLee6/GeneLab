@@ -21,9 +21,7 @@ export type ProjectSlug =
   | 'bridgetable'
   | 'longtalk'
 
-/** flagship: the commercial team project, shown first and on its own. */
-import type { Motif as CoverMotif } from '../components/ui/ProjectCover'
-
+/** flagship: the commercial team project, shown first. */
 export type ProjectGroup = 'flagship' | 'ai' | 'fullstack'
 
 export interface ProjectFact {
@@ -34,8 +32,15 @@ export interface ProjectFact {
 export interface ProjectCopy {
   /** Short label above the name, e.g. "AI weather assistant". */
   category: string
-  /** One-line pitch for the card and the detail-page lede. */
+  /** One-line pitch: the detail-page lede and the page's meta description. */
   pitch: string
+  /** One short value statement for the home page lists. */
+  oneLiner: string
+  /**
+   * Featured projects only: 2–3 bullets of what Gene built, condensed from
+   * `approach` / `hardest` / `results` below — never a new fact.
+   */
+  built?: string[]
   /** Detail page: what problem it solves. */
   problem: string
   /** Detail page: how it is built. One entry per paragraph. */
@@ -63,11 +68,11 @@ export interface Project {
   tech: string[]
   /**
    * Screenshot base name: public/projects/<image>-640.webp and -1280.webp
-   * (16:10, English UI only). Null renders a designed cover instead.
+   * (16:10, English UI only).
    */
-  image: string | null
-  /** Motif drawn on the designed cover (and the flagship panel). */
-  motif: CoverMotif
+  image: string
+  /** Shown in "Featured AI work" on the home page (with screenshot and bullets). */
+  featured: boolean
   copy: ProjectCopy
 }
 
@@ -80,11 +85,18 @@ export const projects: Project[] = [
     group: 'flagship',
     tech: ['Python', 'LangGraph', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'pytest'],
     image: 'oncallops',
-    motif: 'voice',
+    featured: true,
     copy: {
       category: 'Team project · Commercial',
       pitch:
         'A multi-tenant AI voice-agent SaaS that answers overflow phone calls for trade businesses — taking the job, checking capacity and booking it without a human picking up.',
+      oneLiner:
+        'A multi-tenant AI voice agent that answers trade businesses’ overflow calls and books the job — within hard limits on what it may promise.',
+      built: [
+        'The booking and capacity subsystem in Python: atomic slot holds, idempotent booking confirmation under concurrent requests and an expiry sweep for stale holds, backed by a race-condition test suite.',
+        'The deterministic guards around the LangGraph agent — safety/priority, service area, address validation, booking authority and whitelist — that constrain what it may promise a caller.',
+        'DST-safe availability for the Sydney timezone, valid job-status transitions and the tenant-scoped Job/Booking schema.',
+      ],
       problem:
         'When a trade business cannot pick up, the call still has to be answered and the job booked. An AI agent can do that, but only if it never promises what the business cannot deliver: a slot that is already taken, an address outside the service area, or a job it has no authority to book.',
       approach: [
@@ -114,46 +126,24 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------------
   // AI-powered personal projects. Source: each repo's README.
   {
-    slug: 'wearcast',
-    name: 'WearCast',
-    group: 'ai',
-    tech: ['Anthropic Claude API', 'React', 'TypeScript', 'Vite PWA', 'Zustand', 'Vitest'],
-    image: 'wearcast',
-    motif: 'weather',
-    copy: {
-      category: 'Grounded tool-use assistant',
-      highlight: '18 outfit rules, shared by the UI and the AI',
-      pitch:
-        'Forecasts for your saved cities, outfit advice from the actual conditions, and a Claude assistant that only answers from data it has looked up.',
-      problem:
-        'A forecast gives you numbers; what you actually want to know is what to wear. And a chatbot that talks about the weather is worse than useless if it makes up a temperature.',
-      approach: [
-        'The assistant answers through tool calls — get_forecast and get_outfit_advice — against the same domain logic the interface renders, so it never states a temperature it has not fetched.',
-        'Outfit advice comes from 18 rules covering temperature, rain, wind, humidity, day-to-night swing and UV. Weather providers (Open-Meteo by default, OpenWeatherMap, WeatherAPI.com) sit behind one interface and can be swapped without touching the domain or presentation layers. It is an installable PWA built with React, TypeScript, Vite and Zustand.',
-      ],
-      hardest: [
-        'Putting an LLM on a public endpoint without risking a surprise bill. Requests pass an origin check, a per-IP rate limit, a daily request budget and a max_tokens cap, and the API key stays on the server behind a proxy — it never reaches the browser.',
-      ],
-      results: [
-        'Live on Vercel.',
-        'Unit tests cover the outfit rules, the weather-fetching flow (including caching and stale-data fallback) and city management.',
-        'CI runs lint, build and tests on every push and pull request; a contrast script verifies every colour token against WCAG AA.',
-      ],
-      imageAlt: 'WearCast on desktop: Melbourne’s current conditions, a 24-hour temperature curve, a 7-day forecast, what to wear and the AI assistant panel',
-    },
-  },
-  {
     slug: 'bridgehall',
     name: 'TKU BridgeHall',
     group: 'ai',
     tech: ['Anthropic Claude API', 'React', 'TypeScript', 'Vite', 'Cloudflare Workers', 'Playwright'],
     image: 'bridgehall',
-    motif: 'book',
+    featured: true,
     copy: {
       category: 'Claude document import · RAG Q&A in progress',
       highlight: 'Lighthouse accessibility ≥ 0.95, gated in CI',
       pitch:
         'A university bridge club’s bidding system, turned from dozens of Word files into a searchable handbook — with Claude importing .doc, .docx and PDF files as structured content.',
+      oneLiner:
+        'A bridge club’s bidding system turned from dozens of Word files into a searchable handbook — Claude imports the documents, and a cited RAG Q&A is in progress.',
+      built: [
+        'Document import with Claude structured outputs: .doc, .docx and PDF files become drafts that a person checks before publishing.',
+        'Structured outputs cannot describe a recursive schema, so the import schema is flat — each section points to its parent — and a round-trip test proves every convention rebuilds identically.',
+        'In progress: Ask the handbook — answers from the most relevant sections that cite every sentence, limited to 20 questions a day.',
+      ],
       problem:
         'The Tamkang University Bridge Club kept its bidding system and conventions in dozens of Word files that were hard to find and often out of date.',
       approach: [
@@ -176,17 +166,60 @@ export const projects: Project[] = [
   },
 
   {
+    slug: 'wearcast',
+    name: 'WearCast',
+    group: 'ai',
+    tech: ['Anthropic Claude API', 'React', 'TypeScript', 'Vite PWA', 'Zustand', 'Vitest'],
+    image: 'wearcast',
+    featured: true,
+    copy: {
+      category: 'Grounded tool-use assistant',
+      highlight: '18 outfit rules, shared by the UI and the AI',
+      pitch:
+        'Forecasts for your saved cities, outfit advice from the actual conditions, and a Claude assistant that only answers from data it has looked up.',
+      oneLiner:
+        'Forecasts and outfit advice, with a Claude assistant that only answers from data it has looked up.',
+      built: [
+        'Claude tool use (get_forecast, get_outfit_advice) against the same domain logic the interface renders, so the assistant never states a temperature it has not fetched.',
+        'Cost guards for a public LLM endpoint: origin check, per-IP rate limit, daily request budget and a max_tokens cap; the API key stays on the server behind a proxy.',
+        '18 outfit rules shared by the UI and the AI, and weather providers swappable behind one interface, in an installable PWA.',
+      ],
+      problem:
+        'A forecast gives you numbers; what you actually want to know is what to wear. And a chatbot that talks about the weather is worse than useless if it makes up a temperature.',
+      approach: [
+        'The assistant answers through tool calls — get_forecast and get_outfit_advice — against the same domain logic the interface renders, so it never states a temperature it has not fetched.',
+        'Outfit advice comes from 18 rules covering temperature, rain, wind, humidity, day-to-night swing and UV. Weather providers (Open-Meteo by default, OpenWeatherMap, WeatherAPI.com) sit behind one interface and can be swapped without touching the domain or presentation layers. It is an installable PWA built with React, TypeScript, Vite and Zustand.',
+      ],
+      hardest: [
+        'Putting an LLM on a public endpoint without risking a surprise bill. Requests pass an origin check, a per-IP rate limit, a daily request budget and a max_tokens cap, and the API key stays on the server behind a proxy — it never reaches the browser.',
+      ],
+      results: [
+        'Live on Vercel.',
+        'Unit tests cover the outfit rules, the weather-fetching flow (including caching and stale-data fallback) and city management.',
+        'CI runs lint, build and tests on every push and pull request; a contrast script verifies every colour token against WCAG AA.',
+      ],
+      imageAlt: 'WearCast on desktop: Melbourne’s current conditions, a 24-hour temperature curve, a 7-day forecast, what to wear and the AI assistant panel',
+    },
+  },
+  {
     slug: 'careermate',
     name: 'CareerMate',
     group: 'ai',
     tech: ['Anthropic Claude API', 'Node.js', 'Express', 'MongoDB', 'React', 'TypeScript', 'AWS S3'],
     image: 'careermate',
-    motif: 'chat',
+    featured: true,
     copy: {
       category: 'AI interview & resume practice',
       highlight: 'Eval runs at 50% cost via the Message Batches API',
       pitch:
         'An AI career practice partner: chat with Claude about your resume, interviews and career plans, grounded in the resume you upload — with an eval harness that measures its resume reviews.',
+      oneLiner:
+        'Career chat with Claude grounded in the resume you upload — and an eval harness that measures whether its resume reviews catch real problems.',
+      built: [
+        'Every Claude request is built from the user’s profile and resume text, fenced as a document that carries no instructions (a prompt-injection defence); replies stream over server-sent events.',
+        'An eval harness: synthetic resumes with planted problems, a blind LLM judge with structured output, and the judge checked against hand labels (agreement rate and Cohen’s kappa).',
+        'Eval runs go through the Message Batches API at half price, resume after a crash and stop before sending anything if the estimated cost is over budget.',
+      ],
       problem:
         'Career advice is only useful when it is about your resume, not resumes in general. And an AI resume reviewer is only worth shipping if you can measure whether it actually catches the problems.',
       approach: [
@@ -214,12 +247,14 @@ export const projects: Project[] = [
     group: 'fullstack',
     tech: ['React', 'TypeScript', 'Cloudflare Workers', 'Durable Objects', 'D1', 'PWA'],
     image: 'tripfolio',
-    motif: 'route',
+    featured: false,
     copy: {
       category: 'Offline-first PWA · trip planner',
       highlight: 'About 1,000 automated tests',
       pitch:
         'An offline-first trip planner and shared wallet for a group of friends: plan together, log expenses in any currency, and let the app work out who owes whom.',
+      oneLiner:
+        'An offline-first trip planner and shared wallet: plan together, log expenses in any currency, and see who owes whom.',
       problem:
         'On a group trip the plan lives in one app, the costs in a spreadsheet, and signal comes and goes. Everyone needs the same itinerary and a fair split, even offline.',
       approach: [
@@ -244,12 +279,14 @@ export const projects: Project[] = [
     group: 'fullstack',
     tech: ['React', 'TypeScript', 'three.js', 'Cloudflare Workers', 'Durable Objects', 'Playwright'],
     image: 'arcade',
-    motif: 'games',
+    featured: false,
     copy: {
       category: 'Multiplayer party games',
       highlight: 'p95 relay latency 47 ms (6-player test)',
       pitch:
         'A browser game lobby with 16 multiplayer board and party games and a real-time 3D kart racer — no game servers, all on Cloudflare Workers and Durable Objects.',
+      oneLiner:
+        '16 multiplayer board and party games and a real-time 3D kart racer in the browser — no game servers.',
       problem:
         'TKU stands for Tamkang University. A university bridge club’s circle of friends wanted to open one link, pick a nickname and play together on phones or laptops — with no sign-up and no game servers to manage.',
       approach: [
@@ -274,12 +311,14 @@ export const projects: Project[] = [
     group: 'fullstack',
     tech: ['React', 'TypeScript', 'Cloudflare Workers', 'Durable Objects', 'D1', 'Vitest'],
     image: 'bridgetable',
-    motif: 'cards',
+    featured: false,
     copy: {
       category: 'Online bridge for clubs',
       highlight: '200-board robot eval gate in CI',
       pitch:
         'A real-time online bridge club: four-player tables, rules-based robot partners, board history and club events, on Cloudflare Workers and Durable Objects.',
+      oneLiner:
+        'A real-time online bridge club with four-player tables and rules-based robot partners.',
       problem:
         'The Tamkang University Bridge Club wanted a members-only alternative to opening private tables on Bridge Base Online (BBO).',
       approach: [
@@ -305,12 +344,14 @@ export const projects: Project[] = [
     group: 'fullstack',
     tech: ['React', 'TypeScript', 'WebRTC', 'Cloudflare Workers', 'Durable Objects', 'Playwright'],
     image: 'longtalk',
-    motif: 'video',
+    featured: false,
     copy: {
       category: 'WebRTC · video meetings',
       highlight: 'No 40-minute cut-off',
       pitch:
         'A browser video meeting room with no time limit: send a link and friends join from a desktop or phone — no app, no sign-up and no 40-minute cut-off.',
+      oneLiner:
+        'Browser video meetings with no time limit — no app, no sign-up — through the Cloudflare Realtime SFU.',
       problem:
         'Free meeting tools cut you off at 40 minutes or ask everyone to install an app and make an account.',
       approach: [
@@ -331,9 +372,10 @@ export const projects: Project[] = [
   },
 ]
 
-export const flagship = projects.find((p) => p.group === 'flagship')!
-export const aiProjects = projects.filter((p) => p.group === 'ai')
-export const fullstackProjects = projects.filter((p) => p.group === 'fullstack')
+/** Home page "Featured AI work", in interview order. */
+export const featuredProjects = projects.filter((p) => p.featured)
+/** Home page "Also built": a compact list, no screenshots. */
+export const otherProjects = projects.filter((p) => !p.featured)
 
 export function findProject(slug: string | undefined): Project | undefined {
   return projects.find((p) => p.slug === slug)
