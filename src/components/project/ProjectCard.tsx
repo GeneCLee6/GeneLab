@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components'
 import { Link } from 'react-router-dom'
 import { Tag } from '../ui/Tag'
 import { ArrowIcon } from '../ui/icons'
+import { Button } from '../ui/Button'
 import { ProjectMedia } from './ProjectMedia'
 import { ProjectActions } from './ProjectActions'
 import { TechTags } from './TechTags'
@@ -129,7 +130,7 @@ const Body = styled.div<{ $size: CardSize }>`
   flex-direction: column;
   gap: ${({ theme, $size }) => ($size === 'compact' ? theme.space[2] : theme.space[3])};
   flex: 1;
-  padding: ${({ $size }) => ($size === 'compact' ? '20px' : $size === 'feature' ? '44px' : '32px')};
+  padding: ${({ $size }) => ($size === 'compact' ? '24px' : $size === 'feature' ? '48px' : '36px')};
 
   @media (max-width: 640px) {
     padding: ${({ $size }) => ($size === 'compact' ? '20px' : '24px')};
@@ -213,26 +214,8 @@ const Foot = styled.div`
 const Actions = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: ${({ theme }) => theme.space[3]};
-`
-
-const More = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.color.accent};
-
-  svg {
-    transition: transform 0.2s ease;
-  }
-
-  ${Card}:hover & svg {
-    transform: translateX(3px);
-  }
+  gap: ${({ theme }) => theme.space[2]};
 `
 
 export function ProjectCard({ project, size = 'standard' }: { project: Project; size?: CardSize }) {
@@ -275,12 +258,12 @@ export function ProjectCard({ project, size = 'standard' }: { project: Project; 
           {!compact && <TechTags tech={project.tech} label={site.project.techStack} />}
           <Actions>
             <ProjectActions slug={project.slug} name={project.name} compact />
-            {!compact && (
-              <More aria-hidden="true">
-                {site.work.caseStudy}
-                <ArrowIcon size={15} />
-              </More>
-            )}
+            {/* Visible, clickable duplicate of the title link (the card's one
+                accessible link), so it stays out of the tab order. */}
+            <Button as={Link} to={href} $variant="secondary" $compact tabIndex={-1} aria-hidden="true">
+              {site.work.caseStudy}
+              <ArrowIcon size={14} />
+            </Button>
           </Actions>
         </Foot>
       </Body>
