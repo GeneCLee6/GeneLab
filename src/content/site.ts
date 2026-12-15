@@ -47,7 +47,8 @@ export const site = {
   flagship: {
     eyebrow: 'Flagship · Team project · Commercial',
     readCaseStudy: 'Read the case study',
-    privateNote: 'Private codebase — no public demo or repository.',
+    privateNote: 'Private codebase. The product site is public.',
+    visitProduct: 'Visit oncallops.com.au',
     flowLabel: 'Where my work sits in a call',
     flow: [
       { title: 'Overflow call', text: 'A trade business’s overflow call is answered by the AI agent.' },

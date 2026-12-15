@@ -29,8 +29,9 @@ describe('project content', () => {
       const links = projectLinks[p.slug]
       expect(links, p.slug).toBeDefined()
       if (p.group === 'flagship') {
-        // Confidential commercial codebase: never link it.
-        expect(links.live).toBeNull()
+        // Confidential commercial codebase: never link the repo. The public
+        // product site is fine.
+        expect(links.live).toBe('https://oncallops.com.au/')
         expect(links.repo).toBeNull()
       } else {
         expect(links.live, p.slug).toMatch(/^https:\/\//)

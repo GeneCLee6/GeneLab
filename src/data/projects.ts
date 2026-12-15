@@ -79,7 +79,7 @@ export const projects: Project[] = [
     name: 'OnCallOps',
     group: 'flagship',
     tech: ['Python', 'LangGraph', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'pytest'],
-    image: null,
+    image: 'oncallops',
     motif: 'voice',
     copy: {
       category: 'Team project · Commercial',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
         'Delivered through PR review and CI in a team of nine.',
         'In development. The codebase is private, so there is no public demo or repository.',
       ],
-      imageAlt: 'OnCallOps cover',
+      imageAlt: 'The OnCallOps product site: “Sleep through the leaking tap. Wake up for the gas leak.”',
       facts: [
         { label: 'Role', value: 'AI & Full-Stack Engineer (backend)' },
         { label: 'Team', value: '9 people, cross-functional' },
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     name: 'TKU BridgeHall',
     group: 'ai',
     tech: ['Anthropic Claude API', 'React', 'TypeScript', 'Vite', 'Cloudflare Workers', 'Playwright'],
-    image: null,
+    image: 'bridgehall',
     motif: 'book',
     copy: {
       category: 'Claude document import · RAG Q&A in progress',
@@ -169,7 +169,7 @@ export const projects: Project[] = [
         'CI gates: home-page JavaScript under 150 kB gzip, a Lighthouse accessibility score of at least 0.95, and Playwright axe, keyboard and screenshot checks.',
         'The repository is public but the club’s content is not: the build fails if any convention text ends up in the bundle.',
       ],
-      imageAlt: 'TKU BridgeHall cover',
+      imageAlt: 'TKU BridgeHall sign-in page in English, explaining it is the Tamkang University Bridge Club’s members-only handbook',
       status: 'RAG Q&A with citations — in progress',
       note: 'The handbook is for signed-in club members and has no public page yet, so there is no Live link.',
     },
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     name: 'Tripfolio',
     group: 'fullstack',
     tech: ['React', 'TypeScript', 'Cloudflare Workers', 'Durable Objects', 'D1', 'PWA'],
-    image: null,
+    image: 'tripfolio',
     motif: 'route',
     copy: {
       category: 'Offline-first PWA · trip planner',
@@ -235,7 +235,7 @@ export const projects: Project[] = [
         'About 1,000 Vitest unit, component and Worker tests; CI checks translations, types, tests, build and gzip size budgets on every PR.',
         'Still to verify on real phones: PWA install in flight mode, offline maps and two-phone live editing.',
       ],
-      imageAlt: 'Tripfolio cover',
+      imageAlt: 'A Tripfolio trip overview: Great Ocean Road road trip, countdown, checklists, budget and documents',
     },
   },
   {
