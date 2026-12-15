@@ -14,8 +14,8 @@ describe('project content', () => {
 
   it('keeps the requested order of personal projects', () => {
     expect(projects.filter((p) => p.group !== 'flagship').map((p) => p.slug)).toEqual([
-      'wearcast',
       'bridgehall',
+      'wearcast',
       'careermate',
       'tripfolio',
       'arcade',

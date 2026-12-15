@@ -19,10 +19,10 @@ static content, no backend.
    - **Flagship**: OnCallOps — the commercial, team-built multi-tenant
      LangGraph AI voice agent. Shown first and visually distinct ("Team
      project · Commercial"). No Live/GitHub (private); "Read the case study".
-   - **AI projects**: WearCast, TKU BridgeHall (RAG Q&A with citations in
-     progress), CareerMate — featured cards.
-   - **More projects**: Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk —
-     compact cards in one row.
+   - **Featured AI work**: TKU BridgeHall (RAG Q&A with citations, live for
+     members), WearCast, CareerMate — three equal cards in one row.
+   - **Also built**: Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk — a
+     compact list, one line each with links (visibly secondary).
    - **Stack** (AI/LLM first, "currently learning" separate) and **About** +
      contact card.
 2. **Case study** (`/projects/:slug`) for every project: problem, approach,

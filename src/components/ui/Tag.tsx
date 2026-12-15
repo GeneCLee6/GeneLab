@@ -9,10 +9,11 @@ export const Tag = styled.span<{ $ai?: boolean; $status?: boolean; $dark?: boole
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: ${({ theme }) => theme.type.caption};
   font-weight: 500;
-  line-height: 1.4;
-  padding: 4px 10px;
+  line-height: 1;
+  height: 28px;
+  padding: 0 ${({ theme }) => theme.space[3]};
   border-radius: ${({ theme }) => theme.radius.pill};
   border: 1px solid ${({ theme }) => theme.color.border};
   background: ${({ theme }) => theme.color.surface};
@@ -30,7 +31,7 @@ export const Tag = styled.span<{ $ai?: boolean; $status?: boolean; $dark?: boole
   ${({ $dark, $ai, theme }) =>
     $dark &&
     css`
-      background: rgba(255, 255, 255, 0.05);
+      background: ${theme.color.dark.wash};
       border-color: ${theme.color.dark.border};
       color: ${$ai ? theme.color.dark.accent : theme.color.dark.text2};
     `}
@@ -40,7 +41,6 @@ export const Tag = styled.span<{ $ai?: boolean; $status?: boolean; $dark?: boole
     css`
       border-style: dashed;
       border-color: ${theme.color.borderStrong};
-      white-space: normal;
 
       &::before {
         content: '';

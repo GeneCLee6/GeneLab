@@ -1,13 +1,14 @@
 # DESIGN.md — Visual Design System
 
 The spec for what is built. Round 8 reworked round 7's light design after the
-owner's feedback that it looked too plain; this file was rewritten to match.
-Earlier rounds are in the git history.
+owner's feedback that it looked too plain. Round 9 kept round 8's design (an
+editorial redesign was tried and rejected) and polished its layout,
+alignment, colour and type. Earlier rounds are in the git history.
 
 ## 1. Direction
 
 **Bright, bold, confident.** A white page carried by very large display type,
-near-black ink, one saturated indigo accent, a soft violet/cyan mesh and faint
+near-black ink, one saturated indigo accent, a soft indigo/violet mesh and faint
 grid behind the hero, and exactly **one dark section** (the OnCallOps
 flagship) for contrast. The feel aims at a senior engineer's portfolio —
 calm, premium, readable — not a template.
@@ -20,8 +21,8 @@ only.
 - Fake UI standing in for content (mock dashboards, terminals). Designed
   covers show a product name, tagline and one icon tile — nothing that
   pretends to be a screenshot.
-- More than one accent hue. Violet and cyan appear only as low-alpha mesh
-  glows behind content, never as text or UI colour. Technology tags are
+- More than one accent hue. Violet appears only in the one accent gradient
+  and as low-alpha glows behind content. Technology tags are
   neutral; only AI/LLM tags take the accent tint.
 - Gimmicky motion: no parallax, no cursor effects, no auto-playing anything
   except the small pulsing availability dot (stopped under reduced motion via
@@ -31,89 +32,96 @@ only.
 ## 2. Colour
 
 All tokens live in `src/theme/theme.ts`. Never hardcode a hex in a component
-(the few `rgba()` glows in `Home.tsx` mirror token colours at low alpha).
+(the few `rgba()` glows and translucent whites in `Home.tsx` / `Header.tsx`
+mirror token colours at low alpha). Every neutral carries the same slight cool
+(indigo) tint, and the dark section uses the ink colour as its background, so
+nothing reads as a muddy grey next to the accent.
 
 | Token | Value | Role |
 | --- | --- | --- |
 | `bg` / `surface` | `#FFFFFF` | Page and cards. |
 | `band` | `#F6F7FB` | Alternating section band, screenshot wells, footer. |
-| `subtle` | `#F0F2F7` | Hover wash. |
-| `border` / `borderStrong` | `#E3E6EE` / `#C9CEDB` | Hairlines / hover borders. |
-| `text.1` | `#0A0B12` | Headings, primary text (19.6:1). |
-| `text.2` | `#454B5C` | Body (8.7:1). |
-| `text.3` | `#5E6476` | Metadata (5.9:1 white, 5.5:1 `band`). |
+| `subtle` | `#EEF0F7` | Hover wash. |
+| `border` / `borderStrong` | `#E3E6EF` / `#C8CDDC` | Hairlines / hover borders. |
+| `text.1` | `#0B0D1E` | Headings, primary text (19.3:1). |
+| `text.2` | `#434A5E` | Body (8.8:1; 8.2:1 on `band`). |
+| `text.3` | `#5A6177` | Metadata (6.2:1; 5.8:1 on `band`). |
 | `accent` | `#4F46E5` | The accent (6.3:1 on white; white on it 6.3:1). |
-| `accentHover` | `#4338CA` | Hover; accent text on `accentSoft` (6.8:1). |
-| `accentSoft` / `accentBorder` | `#EEEDFD` / `#CFCCF8` | AI tags, highlight chips, cover wash. |
-| `meshViolet` / `meshCyan` | `#A78BFA` / `#67E8F9` | Decorative glows only. |
-| `dark.bg` / `dark.surface` | `#0A0D1A` / `#121730` | Flagship section. |
-| `dark.text1/2/3` | `#F5F6FB` / `#B4B9CC` / `#8F95AB` | 17.9 / 9.9 / 6.5:1 on `dark.bg`. |
-| `dark.accent` | `#8B85FF` | Accent on dark (6.4:1). |
-
-Every text pairing clears WCAG AA. Shadows are low-alpha ink; primary buttons
-carry a soft accent glow (`shadow.accent`).
+| `accentHover` | `#4338CA` | Hover; accent text on `accentSoft` (7.0:1). |
+| `accentSoft` / `accentBorder` | `#EEF0FF` / `#C7CDFB` | AI tags, highlight chips. |
+| `meshViolet` / `meshIndigo` | `#A78BFA` / `#A5B4FC` | Low-alpha glows only. |
+| `gradient.accent` | `#4F46E5 → #7C3AED` | The one gradient: "AI Engineer" and the portrait arch only. |
+| `dark.bg` / `dark.surface` | `#0C0E22` / `#151938` | Flagship section. |
+| `dark.text1/2/3` | `#F4F5FB` / `#B8BDD3` / `#9097B1` | 17.5 / 10.2 / 6.6:1 on `dark.bg`. |
+| `dark.accent` | `#A5B4FC` | Accent on dark (9.6:1). |
 
 ## 3. Type
 
 - **Inter Tight** (600–800) for display — headings, the name, big numbers.
 - **Inter** for body and UI. **JetBrains Mono** (500) for eyebrows and
   small uppercase labels. Fonts are linked in `index.html`.
+- One scale, in `theme.type`:
 
-| Role | Size | Weight / tracking |
-| --- | --- | --- |
-| Hero name | `clamp(56px, 9vw, 112px)` | 800 / −0.045em |
-| Flagship name (dark section) | `clamp(52px, 8vw, 104px)` | 800 / −0.055em |
-| Footer CTA | `clamp(40px, 6.4vw, 84px)` | 800 / −0.045em |
-| Case-study title | `clamp(44px, 7vw, 80px)` | 800 / −0.04em |
-| Section title | `clamp(34px, 4.6vw, 56px)` | 700 / −0.035em |
-| Hero role line | `clamp(24px, 3vw, 38px)` | 700, "AI Engineer" in an accent gradient |
-| Card title | 28px (feature up to 40px, compact 21px) | 700 |
-| Body / lede | 15–18.5px | 400 |
-| Eyebrow (mono, uppercase) | 12.5px | 500 / +0.12em, accent tick before |
+| Role | Token | Size | Weight / tracking / leading |
+| --- | --- | --- | --- |
+| Hero name | `display` | `clamp(56px, 7.6vw, 112px)` | 800 / −0.05em / 0.95 |
+| Flagship name, footer CTA, case-study title | `h1` | `clamp(44px, 5.6vw, 80px)` | 800 / −0.045em / 1 |
+| Section title | `h2` | `clamp(34px, 3.8vw, 52px)` | 700 / −0.035em / 1.08 |
+| Card title, case-study headings | `h3` | 24px | 700 / −0.025em |
+| Small headings (rows, stack groups, flow steps) | `h4` | 18px | 700 / −0.02em |
+| Lede / intros / case-study prose | `lede` | 18px | 400 / 1.6–1.7 |
+| Body | `body` | 16px | 400 / 1.6 |
+| Small / caption | `small` / `caption` | 14px / 13px | |
+| Eyebrow (mono, uppercase) | `eyebrow` | 12px | 500 / +0.1–0.12em |
+
+Display headings get a small negative left margin (−0.03 to −0.04em) so the
+first glyph's side bearing lines up optically with the text below.
 
 ## 4. Layout
 
-- Containers: `home` 1200px, `prose` 760px, `resume` 840px.
-- Sections: `space[10]` (128px) vertical padding, `space[8]` under 760px.
-- Home order: hero → **flagship (dark)** → AI projects (bento) → more
-  projects (4-up, on `band`) → stack → about + contact (on `band`) → footer
-  CTA.
-- **Hero**: 7/5 grid. Left: availability pill, name, role, intro, four
-  buttons, three stats (each figure is checked against the data by a test).
-  Right: the background-removed portrait (`public/portrait-560/960.webp`,
-  cut out offline with rembg `birefnet-portrait`) standing on an accent
-  gradient arch, bottom of the shirt bleeding to the hero's lower edge, with
-  a small "Now · OnCallOps" card. Under 900px the portrait moves on top at
-  up to 420px wide.
-- **AI projects bento**: 2 columns; the first project (WearCast) spans both as
-  a `feature` card (copy left, large screenshot right); the others are
-  `standard` cards. One column under 760px.
-- **More projects**: 4 → 2 (1080px) → 1 (600px) columns of `compact` cards.
+- **One container**: a 1200px content box plus a 40px gutter (24px under
+  640px), shared by the header, every section and the footer
+  (`container` in `components/layout/Section.tsx`). Narrow pages use
+  `prose` (760px) inside the same gutter; the resume sheet is 840px.
+- **Spacing**: 8px-based (`theme.space`: 4, 8, 12, 16, 24, 32, 48, 64, 96,
+  128). Sections: 128px vertical padding, 96px under 1200px, 64px under
+  760px. Section head to content: 48px (32px on phones). Grid gaps: 24px.
+- **Buttons** are 48px high, or 36px compact (cards, header). Tags are 28px.
+- Home order: hero → **flagship (dark)** → featured AI work → also built (on
+  `band`) → stack → about + contact (on `band`) → footer CTA.
+- **Hero**: 7/5 grid. Left: availability pill, name, role, then one 600px
+  measure for the intro, four buttons and three stats (each figure is
+  checked against the data by a test). Right: the background-removed
+  portrait at its natural ratio on the gradient arch, its outer sides faded
+  so the cropped sleeves never show a hard edge, with a small "Now ·
+  OnCallOps" card. Under 900px the portrait moves on top at up to 420px.
+- **Featured AI work**: three equal `ProjectCard`s in one row (BridgeHall,
+  WearCast, CareerMate), one column under 1000px. Tags and actions sit at
+  the bottom of each card, so rows line up.
+- **Also built**: one bordered list of `ProjectRow`s — name + category, the
+  README figure, Live / GitHub / Case study. No screenshots.
 
 ## 5. Components
 
-- **`Button`** — pill. `primary` (accent + glow), `secondary` (white,
-  hairline), `inverse` and `ghostDark` for the dark section. Hover lifts 1px
-  and nudges a trailing icon.
-- **`Tag`** — pill chip. Neutral, `$ai` accent-tinted, `$status` dashed with
-  an accent dot, `$dark` for the flagship.
+- **`Button`** — pill, fixed height. `primary` (accent + glow),
+  `secondary` (white, hairline), `inverse` and `ghostDark` for the dark
+  section. Hover lifts 1px and nudges a trailing icon.
+- **`Tag`** — 28px pill chip. Neutral, `$ai` accent-tinted, `$status`
+  dashed with an accent dot, `$dark` for the flagship.
 - **`SectionEyebrow`** — mono uppercase label with an accent tick; `$dark`.
-- **`ProjectCard`** — `feature` / `standard` / `compact`. The screenshot sits
-  inset in a tinted mesh "well" with its own radius and shadow, cropped
-  top-left at 16:10, and rises 6px on card hover. Then category (mono),
+- **`ProjectCard`** — screenshot in a tinted well (inset 24px, the same as
+  the body, so screenshot and text share a left edge), then category (mono),
   title (stretched link over the card), pitch, one **highlight** figure from
-  the README, optional status tag, tech tags, Live / GitHub, "Case study".
-  Compact drops tech tags and clamps the pitch to three lines.
-- **Flagship section** — near-black panel with an indigo glow and faint grid:
-  eyebrow "Flagship · Team project · Commercial", huge name, pitch, a facts
-  grid, a numbered four-step "where my work sits in a call" flow, tech tags,
-  and "Read the case study". No Live/GitHub: the codebase is private.
+  the README, tech tags, Live / GitHub / Case study.
+- **`ProjectRow`** — the compact secondary entry used by "Also built".
+- **Flagship section** — indigo-night panel with one indigo glow and a
+  faint grid: eyebrow, name, pitch, a facts grid (top-aligned with the
+  eyebrow), a numbered four-step flow, tech tags, "Read the case study" and
+  the product site. No GitHub: the codebase is private.
 - **`ProjectCover`** — designed cover for projects without an English public
-  screenshot: product name, category tagline and a motif icon tile
-  (`motif` in `projects.ts`) on a mesh with a faded grid. Sizes scale with
-  the cover via container query units.
-- **`LogoMark`** — three nodes on an accent square; `public/favicon.svg` is
-  the same artwork, change both together.
+  screenshot (none at the moment).
+- **`Signature`** — the handwritten "Gene Lee" logo; `public/favicon.svg`
+  uses the "G" from the same font.
 - **`BackToTop`** — round floating button after one viewport of scroll.
 
 ## 6. Images

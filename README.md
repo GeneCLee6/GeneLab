@@ -10,8 +10,8 @@ projects with case studies, and the resume.
 ## What it does
 
 - **Home** (`/`) — hero, the flagship OnCallOps (team-built, commercial
-  multi-tenant LangGraph AI voice agent), AI projects (WearCast, TKU
-  BridgeHall, CareerMate), more projects (Tripfolio, TKU Arcade, TKU
+  multi-tenant LangGraph AI voice agent), featured AI work (TKU BridgeHall,
+  WearCast, CareerMate), also built (Tripfolio, TKU Arcade, TKU
   BridgeTable, LongTalk), stack, about and contact.
 - **Case studies** (`/projects/:slug`) — problem, approach, hardest part and
   results for every project.

@@ -7,7 +7,7 @@ export const SectionEyebrow = styled.p<{ $dark?: boolean }>`
   gap: ${({ theme }) => theme.space[2]};
   margin: 0 0 ${({ theme }) => theme.space[4]};
   font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12.5px;
+  font-size: ${({ theme }) => theme.type.eyebrow};
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -15,7 +15,7 @@ export const SectionEyebrow = styled.p<{ $dark?: boolean }>`
 
   &::before {
     content: '';
-    width: 18px;
+    width: 16px;
     height: 2px;
     border-radius: 2px;
     background: currentColor;

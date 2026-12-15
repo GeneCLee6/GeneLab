@@ -14,7 +14,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { NotFound } from './NotFound'
 
 const Head = styled.header`
-  padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[6]};
+  padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[7]};
   background:
     radial-gradient(900px 360px at 90% -20%, ${({ theme }) => theme.color.accentSoft} 0%, transparent 70%),
     ${({ theme }) => theme.color.bg};
@@ -23,9 +23,10 @@ const Head = styled.header`
 const Back = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: ${({ theme }) => theme.space[6]};
-  font-size: 14.5px;
+  gap: ${({ theme }) => theme.space[2]};
+  height: ${({ theme }) => theme.control.heightCompact};
+  margin-bottom: ${({ theme }) => theme.space[5]};
+  font-size: ${({ theme }) => theme.type.small};
   font-weight: 600;
   color: ${({ theme }) => theme.color.text[2]};
 
@@ -36,26 +37,28 @@ const Back = styled(Link)`
 
 const Badge = styled.span<{ $flagship: boolean }>`
   display: inline-flex;
-  padding: 5px 12px;
+  align-items: center;
+  height: 28px;
+  padding: 0 ${({ theme }) => theme.space[3]};
   border-radius: ${({ theme }) => theme.radius.pill};
-  font-size: 13px;
+  font-size: ${({ theme }) => theme.type.caption};
   font-weight: 600;
   background: ${({ theme, $flagship }) => ($flagship ? theme.color.accent : theme.color.accentSoft)};
   color: ${({ theme, $flagship }) => ($flagship ? theme.color.onAccent : theme.color.accentHover)};
 `
 
 const Title = styled.h1`
-  margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(44px, 7vw, 80px);
+  margin: ${({ theme }) => theme.space[4]} 0 0 -0.03em;
+  font-size: ${({ theme }) => theme.type.h1};
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  letter-spacing: -0.045em;
+  line-height: 1;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Lede = styled.p`
   margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(17px, 2vw, 20px);
+  font-size: ${({ theme }) => theme.type.lede};
   line-height: 1.6;
   color: ${({ theme }) => theme.color.text[2]};
   max-width: 62ch;
@@ -71,12 +74,12 @@ const Meta = styled.div`
 
 const Note = styled.p`
   margin: 0;
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.type.small};
   color: ${({ theme }) => theme.color.text[3]};
 `
 
 const Shot = styled.figure`
-  margin: ${({ theme }) => theme.space[2]} 0 0;
+  margin: 0;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid ${({ theme }) => theme.color.border};
@@ -96,7 +99,7 @@ const Facts = styled.dl`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: ${({ theme }) => theme.space[4]};
-  margin: ${({ theme }) => theme.space[2]} 0 0;
+  margin: 0;
   padding: ${({ theme }) => theme.space[5]};
   border: 1px solid ${({ theme }) => theme.color.border};
   border-radius: ${({ theme }) => theme.radius.lg};
@@ -104,16 +107,17 @@ const Facts = styled.dl`
   box-shadow: ${({ theme }) => theme.shadow.sm};
 
   dt {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: ${({ theme }) => theme.type.eyebrow};
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
   dd {
-    margin: 2px 0 0;
-    font-size: 15px;
+    margin: ${({ theme }) => theme.space[1]} 0 0;
+    font-size: ${({ theme }) => theme.type.body};
     font-weight: 500;
     color: ${({ theme }) => theme.color.text[1]};
   }
@@ -132,16 +136,18 @@ const Block = styled.section`
 
   h2 {
     margin: 0 0 ${({ theme }) => theme.space[4]};
-    font-size: 24px;
+    font-size: ${({ theme }) => theme.type.h3};
     font-weight: 700;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     color: ${({ theme }) => theme.color.text[1]};
   }
 
   p,
-  li {
-    font-size: 17px;
-    line-height: 1.75;
+  /* The results list only — never the tech-stack tags. */
+  ul.bullets > li {
+    font-size: ${({ theme }) => theme.type.lede};
+    line-height: 1.7;
     color: ${({ theme }) => theme.color.text[2]};
     text-wrap: pretty;
   }
@@ -154,16 +160,16 @@ const Block = styled.section`
     margin-bottom: 0;
   }
 
-  ul {
+  ul.bullets {
     margin: 0;
     padding-left: 1.25em;
   }
 
-  li + li {
+  ul.bullets > li + li {
     margin-top: ${({ theme }) => theme.space[2]};
   }
 
-  li::marker {
+  ul.bullets > li::marker {
     color: ${({ theme }) => theme.color.accent};
   }
 `
@@ -183,14 +189,15 @@ const NextCard = styled(Link)`
 
   small {
     display: block;
-    font-size: 13px;
+    font-size: ${({ theme }) => theme.type.caption};
     font-weight: 600;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
   strong {
-    font-size: 20px;
-    letter-spacing: -0.015em;
+    font-family: ${({ theme }) => theme.font.display};
+    font-size: ${({ theme }) => theme.type.h3};
+    letter-spacing: -0.025em;
   }
 
   svg {
@@ -290,7 +297,7 @@ function ProjectPage({ slug }: { slug: string }) {
           </Block>
           <Block aria-labelledby="results">
             <h2 id="results">{site.project.results}</h2>
-            <ul>
+            <ul className="bullets">
               {copy.results.map((r) => (
                 <li key={r}>{r}</li>
               ))}

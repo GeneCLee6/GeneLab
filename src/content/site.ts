@@ -58,10 +58,10 @@ export const site = {
     ],
   },
   work: {
-    aiEyebrow: 'AI projects',
+    aiEyebrow: 'Featured AI work',
     aiTitle: 'Claude in production',
-    aiIntro: 'Tool use, streaming, structured outputs and evals — in products I designed, built and shipped on my own.',
-    moreEyebrow: 'More projects',
+    aiIntro: 'Retrieval with citations, tool use, structured outputs, evals and cost guards — in products I designed, built and shipped on my own.',
+    moreEyebrow: 'Also built',
     moreTitle: 'Real-time and full-stack',
     moreIntro: 'Multiplayer, offline-first and WebRTC apps on Cloudflare Workers and Durable Objects.',
     live: 'Live',

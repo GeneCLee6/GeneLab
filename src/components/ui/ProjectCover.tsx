@@ -96,7 +96,7 @@ const Frame = styled.div`
   container-type: inline-size;
   background:
     radial-gradient(60% 80% at 100% 0%, ${({ theme }) => theme.color.meshViolet}55 0%, transparent 60%),
-    radial-gradient(50% 70% at 0% 100%, ${({ theme }) => theme.color.meshCyan}55 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, ${({ theme }) => theme.color.meshIndigo}55 0%, transparent 60%),
     linear-gradient(160deg, ${({ theme }) => theme.color.accentSoft} 0%, ${({ theme }) => theme.color.surface} 100%);
 
   &::before {
@@ -143,7 +143,7 @@ const Name = styled.span`
 `
 
 const Tagline = styled.span`
-  font-size: clamp(11.5px, 3cqw, 15px);
+  font-size: clamp(12px, 3cqw, 16px);
   font-weight: 600;
   color: ${({ theme }) => theme.color.accentHover};
 `

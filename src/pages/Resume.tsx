@@ -48,16 +48,16 @@ const TopRow = styled.div`
 
 const Name = styled.h1`
   margin: 0;
-  font-size: clamp(32px, 4.5vw, 44px);
+  font-size: clamp(36px, 4vw, 48px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   line-height: 1.1;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Role = styled.p`
   margin: ${({ theme }) => theme.space[2]} 0 0;
-  font-size: 18px;
+  font-size: ${({ theme }) => theme.type.lede};
   font-weight: 600;
   color: ${({ theme }) => theme.color.accent};
 `
@@ -77,16 +77,17 @@ const Contacts = styled.dl`
   }
 
   dt {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: ${({ theme }) => theme.type.eyebrow};
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
   dd {
-    margin: 2px 0 0;
-    font-size: 15px;
+    margin: ${({ theme }) => theme.space[1]} 0 0;
+    font-size: ${({ theme }) => theme.type.body};
     color: ${({ theme }) => theme.color.text[1]};
     overflow-wrap: anywhere;
   }
@@ -98,35 +99,32 @@ const Contacts = styled.dl`
 
 const Summary = styled.p`
   margin: ${({ theme }) => theme.space[6]} 0 0;
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: ${({ theme }) => theme.type.lede};
+  line-height: 1.7;
   color: ${({ theme }) => theme.color.text[2]};
   max-width: 68ch;
   text-wrap: pretty;
 `
 
 const Block = styled.section`
-  margin-top: ${({ theme }) => theme.space[8]};
-
-  @media (max-width: 640px) {
-    margin-top: ${({ theme }) => theme.space[7]};
-  }
+  margin-top: ${({ theme }) => theme.space[7]};
 `
 
 const BlockTitle = styled.h2`
   margin: 0 0 ${({ theme }) => theme.space[5]};
   padding-bottom: ${({ theme }) => theme.space[3]};
   border-bottom: 2px solid ${({ theme }) => theme.color.text[1]};
-  font-size: 15px;
-  font-weight: 700;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.type.caption};
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const RoleItem = styled.article`
   & + & {
-    margin-top: ${({ theme }) => theme.space[7]};
+    margin-top: ${({ theme }) => theme.space[6]};
   }
 `
 
@@ -144,7 +142,8 @@ const RoleHead = styled.div`
 
 const RoleTitle = styled.h3`
   margin: 0;
-  font-size: 18px;
+  font-size: ${({ theme }) => theme.type.h4};
+  line-height: 1.3;
   font-weight: 700;
   color: ${({ theme }) => theme.color.text[1]};
 
@@ -156,7 +155,7 @@ const RoleTitle = styled.h3`
 
 const Period = styled.span`
   flex-shrink: 0;
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.type.small};
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: ${({ theme }) => theme.color.text[3]};
@@ -164,7 +163,7 @@ const Period = styled.span`
 
 const RoleMeta = styled.p`
   margin: ${({ theme }) => theme.space[1]} 0 ${({ theme }) => theme.space[4]};
-  font-size: 14.5px;
+  font-size: ${({ theme }) => theme.type.small};
   color: ${({ theme }) => theme.color.text[3]};
 `
 
@@ -173,8 +172,8 @@ const Bullets = styled.ul`
   padding-left: 1.2em;
 
   li {
-    font-size: 15.5px;
-    line-height: 1.7;
+    font-size: ${({ theme }) => theme.type.body};
+    line-height: 1.65;
     color: ${({ theme }) => theme.color.text[2]};
     max-width: 70ch;
     text-wrap: pretty;
@@ -208,7 +207,7 @@ const Row = styled.div`
 `
 
 const RowMain = styled.div`
-  font-size: 15.5px;
+  font-size: ${({ theme }) => theme.type.body};
   font-weight: 500;
   color: ${({ theme }) => theme.color.text[1]};
 
@@ -230,8 +229,8 @@ const SkillRow = styled.div`
   }
 
   h3 {
-    margin: 4px 0 0;
-    font-size: 15px;
+    margin: ${({ theme }) => theme.space[1]} 0 0;
+    font-size: ${({ theme }) => theme.type.body};
     font-weight: 700;
     color: ${({ theme }) => theme.color.text[1]};
   }

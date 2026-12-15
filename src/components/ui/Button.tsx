@@ -16,7 +16,7 @@ export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
   gap: ${({ theme }) => theme.space[2]};
   font-family: ${({ theme }) => theme.font.sans};
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1;
   border-radius: ${({ theme }) => theme.radius.pill};
   border: 1px solid transparent;
   white-space: nowrap;
@@ -24,18 +24,22 @@ export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
   transition: transform 0.2s ${({ theme }) => theme.ease.out}, box-shadow 0.2s ease,
     background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 
-  ${({ $compact }) =>
+  /* Fixed heights, so every button in a row lines up whatever its icon. */
+  ${({ $compact, theme }) =>
     $compact
       ? css`
-          padding: 8px 14px;
-          font-size: 13.5px;
+          height: ${theme.control.heightCompact};
+          padding: 0 14px;
+          font-size: ${theme.type.small};
         `
       : css`
-          padding: 13px 24px;
-          font-size: 15.5px;
+          height: ${theme.control.height};
+          padding: 0 ${theme.space[5]};
+          font-size: ${theme.type.body};
         `}
 
   svg {
+    display: block;
     flex-shrink: 0;
     transition: transform 0.2s ${({ theme }) => theme.ease.out};
   }
@@ -70,18 +74,18 @@ export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
 
           &:hover {
             color: ${theme.color.dark.bg};
-            background: #ffffff;
+            background: ${theme.color.bg};
           }
         `
       case 'ghostDark':
         return css`
-          background: rgba(255, 255, 255, 0.04);
-          border-color: ${theme.color.dark.border};
+          background: ${theme.color.dark.wash};
+          border-color: ${theme.color.dark.borderStrong};
           color: ${theme.color.dark.text1};
 
           &:hover {
             color: ${theme.color.dark.text1};
-            border-color: rgba(255, 255, 255, 0.28);
+            border-color: ${theme.color.dark.accent};
           }
         `
       default:
@@ -110,8 +114,8 @@ export const IconButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: ${({ theme }) => theme.control.heightCompact};
+  height: ${({ theme }) => theme.control.heightCompact};
   padding: 0;
   border: 1px solid ${({ theme }) => theme.color.border};
   border-radius: ${({ theme }) => theme.radius.pill};

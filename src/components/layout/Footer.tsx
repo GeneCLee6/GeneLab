@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
 import { Signature } from '../ui/Signature'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
-import { Container } from './Section'
+import { Container, sectionPadding } from './Section'
 import { social } from '../../data/social'
 import { site } from '../../content/site'
 
@@ -13,36 +13,32 @@ const Wrap = styled.footer`
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(50% 80% at 85% 0%, ${({ theme }) => theme.color.meshViolet}2e 0%, transparent 70%),
-    radial-gradient(40% 70% at 10% 100%, ${({ theme }) => theme.color.meshCyan}2e 0%, transparent 70%),
+    radial-gradient(50% 80% at 85% 0%, ${({ theme }) => theme.color.meshViolet}29 0%, transparent 70%),
+    radial-gradient(40% 70% at 10% 100%, ${({ theme }) => theme.color.meshIndigo}33 0%, transparent 70%),
     ${({ theme }) => theme.color.band};
   border-top: 1px solid ${({ theme }) => theme.color.border};
 `
 
 const Cta = styled.div`
-  padding: ${({ theme }) => theme.space[10]} 0 ${({ theme }) => theme.space[9]};
-
-  @media (max-width: 760px) {
-    padding: ${({ theme }) => theme.space[8]} 0;
-  }
+  ${sectionPadding}
 `
 
 const CtaTitle = styled.h2`
-  margin: 0;
-  font-size: clamp(40px, 6.4vw, 84px);
+  margin: 0 0 0 -0.03em;
+  font-size: ${({ theme }) => theme.type.h1};
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 0.98;
+  line-height: 1;
   color: ${({ theme }) => theme.color.text[1]};
   max-width: 14ch;
 `
 
 const CtaText = styled.p`
   margin: ${({ theme }) => theme.space[5]} 0 0;
-  font-size: 18px;
+  font-size: ${({ theme }) => theme.type.lede};
   line-height: 1.6;
   color: ${({ theme }) => theme.color.text[2]};
-  max-width: 54ch;
+  max-width: 60ch;
 `
 
 const Actions = styled.div`
@@ -59,7 +55,7 @@ const Bar = styled.div`
   gap: ${({ theme }) => theme.space[4]};
   padding: ${({ theme }) => theme.space[5]} 0;
   border-top: 1px solid ${({ theme }) => theme.color.border};
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.type.small};
   color: ${({ theme }) => theme.color.text[3]};
 `
 

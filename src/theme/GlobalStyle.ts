@@ -13,7 +13,7 @@ export const GlobalStyle = createGlobalStyle`
     scroll-behavior: smooth;
     /* Sticky header height, so anchor jumps (#work, #about) do not land
        underneath it. */
-    scroll-padding-top: 80px;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
   }
 

@@ -26,9 +26,10 @@ search in Melbourne. See `DESIGN.md` for the system.
 - **Home** (`/`) — hero (very large name, positioning, background-removed
   half-body portrait on an accent arch, View work / Resume / GitHub /
   LinkedIn, three stats), **flagship** OnCallOps on the one dark section
-  (team, commercial; no public links), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
-  projects** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk), stack, about
-  + contact.
+  (team, commercial; private code, public product site), **featured AI work**
+  (TKU BridgeHall, WearCast, CareerMate — equal cards), **also built**
+  (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk — a compact one-line
+  list), stack, about + contact.
 - **Case studies** (`/projects/:slug`) — problem, approach, hardest part,
   results, tech stack, for every project.
 - **Resume** (`/resume`) — rendered from `src/data/resume.ts` (matching the PDF), with a PDF download.
