@@ -30,7 +30,7 @@ static content, no backend.
 3. **Resume** (`/resume`): summary, experience, skills, other experience,
    education, training, PDF download.
 
-Every page is available in English and Traditional Chinese.
+The site is English only (round 8 removed the Traditional Chinese version).
 
 ## Content rules
 
@@ -52,7 +52,9 @@ Every page is available in English and Traditional Chinese.
 
 - [x] Bright, clean light design (`DESIGN.md`).
 - [x] Flagship + AI projects + more projects, each with a case-study page.
-- [x] English / Traditional Chinese with a header switch and saved choice.
+- [x] Round 8: bold redesign — large display type, cut-out portrait hero,
+      dark flagship section, bento AI grid, English-only screenshots,
+      English only with `?lang=en` on every live link.
 - [x] All project URLs in `src/data/links.ts`; SEO and og tags point at
       https://genelee.dev.
 - [x] Typecheck, lint, tests and build pass.

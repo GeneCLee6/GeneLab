@@ -1,17 +1,27 @@
 import { ProjectCover } from '../ui/ProjectCover'
 import type { Project } from '../../data/projects'
-import { useI18n } from '../../i18n/useI18n'
 
-// Screenshot when there is one, generated cover otherwise.
-export function ProjectMedia({ project, eager = false }: { project: Project; eager?: boolean }) {
-  const { lang } = useI18n()
-  const copy = project.copy[lang]
+// Screenshot (responsive WebP, 640/1280 wide, 16:10) when there is an
+// English one; the designed cover otherwise.
+export function ProjectMedia({
+  project,
+  eager = false,
+  sizes = '(max-width: 760px) 100vw, 600px',
+}: {
+  project: Project
+  eager?: boolean
+  sizes?: string
+}) {
+  const { copy } = project
   if (!project.image) {
-    return <ProjectCover name={project.name} category={copy.category} label={copy.imageAlt} />
+    return <ProjectCover name={project.name} tagline={copy.category} motif={project.motif} label={copy.imageAlt} />
   }
+  const base = `/projects/${project.image}`
   return (
     <img
-      src={project.image}
+      src={`${base}-1280.webp`}
+      srcSet={`${base}-640.webp 640w, ${base}-1280.webp 1280w`}
+      sizes={sizes}
       alt={copy.imageAlt}
       width={1280}
       height={800}

@@ -16,22 +16,20 @@
   resume sections) as plain TS data objects/components — see "Content" below.
 
 - **ESLint** (typescript-eslint + react-hooks) and **Vitest**. The tests
-  guard content rather than markup: the en/zh dictionaries and project copy
-  must have identical keys, list lengths and no empty strings; every project
-  needs a links entry, an existing screenshot, registered tech tags, a
-  highlight figure and a sitemap entry; browser-language detection.
+  guard content rather than markup: every project needs a links entry (live
+  URLs end in `?lang=en`), existing 640/1280 WebP screenshots, registered
+  tech tags, a highlight figure and a sitemap entry; hero stats must match
+  the data; no CJK characters anywhere in the site source.
 
 ## Folder structure
 
 ```
 src/
   theme/              theme.ts (tokens), GlobalStyle.ts
-  i18n/               lang.ts (languages, browser detection), en.ts (reference
-                       dictionary + Dictionary type), zh.ts, LanguageProvider,
-                       useI18n, dictionary tests
+  content/            site.ts — every UI string (English only)
   components/
     layout/           Layout (skip link, scroll handling), Header,
-                       LanguageSwitch, Footer, Section primitives
+                       Footer, Section primitives
     project/          ProjectCard, ProjectActions, ProjectMedia, TechTags —
                        project-aware building blocks
     ui/               dumb primitives: Button, Tag, SectionEyebrow, Reveal,
@@ -39,13 +37,14 @@ src/
   hooks/              useInView (reveal + blank-page guards), useDocumentMeta
   pages/              Home, ProjectDetail, Resume, NotFound
   data/
-    projects.ts       all projects with en + zh copy (no URLs)
+    projects.ts       all projects with their copy (no URLs)
     links.ts          every project's live / repo URL, in one place
     resume.ts         mirrors ../Resume/Gene_Resume_2026_Draft.md
     skills.ts, tech.ts, social.ts
 public/
-  avatar-400.jpg, og-avatar-1024.jpg (social card), projects/*.jpg
-  (screenshots), favicon.svg, robots.txt, sitemap.xml, Gene_Lee_Resume.pdf
+  portrait-560/960.webp (background-removed hero portrait), avatar-400.jpg,
+  og-avatar-1024.jpg (social card), projects/<slug>-640/1280.webp
+  (English-UI screenshots), favicon.svg, robots.txt, sitemap.xml, Gene_Lee_Resume.pdf
 ```
 
 Why `pages/` even though there's no framework routing convention forcing it:

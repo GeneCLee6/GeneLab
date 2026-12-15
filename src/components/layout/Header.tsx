@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import styled, { css } from 'styled-components'
-import { IconButton } from '../ui/Button'
+import { Button, IconButton } from '../ui/Button'
 import { LogoMark } from '../ui/LogoMark'
-import { MenuIcon } from '../ui/icons'
-import { LanguageSwitch } from './LanguageSwitch'
-import { useI18n } from '../../i18n/useI18n'
+import { MailIcon, MenuIcon } from '../ui/icons'
+import { site } from '../../content/site'
+import { social } from '../../data/social'
 
 // Breakpoint at which the inline nav links collapse into the menu button.
 // Declared once so the two can never drift apart and leave a width with no
@@ -21,7 +21,7 @@ const Shell = styled.div`
 const Bar = styled.header`
   /* Translucent form of theme.color.bg (#FFFFFF): the backdrop blur needs an
      alpha value, which a solid token cannot express. */
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid ${({ theme }) => theme.color.border};
 `
@@ -32,7 +32,7 @@ const Inner = styled.div`
   justify-content: space-between;
   gap: ${({ theme }) => theme.space[5]};
   max-width: ${({ theme }) => theme.maxWidth.home};
-  height: 64px;
+  height: 68px;
   margin: 0 auto;
   padding: 0 ${({ theme }) => theme.space[6]};
 
@@ -45,9 +45,10 @@ const Wordmark = styled(Link)`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.space[3]};
+  font-family: ${({ theme }) => theme.font.display};
   font-weight: 700;
-  font-size: 16.5px;
-  letter-spacing: -0.015em;
+  font-size: 18px;
+  letter-spacing: -0.02em;
   color: ${({ theme }) => theme.color.text[1]};
   flex-shrink: 0;
 
@@ -104,6 +105,12 @@ const RouteItem = styled(NavLink)`
   ${navItem}
 `
 
+const ContactButton = styled(Button)`
+  @media (max-width: 420px) {
+    display: none;
+  }
+`
+
 const MenuButton = styled(IconButton)`
   display: none;
 
@@ -150,7 +157,6 @@ const PanelInner = styled.nav`
 `
 
 export function Header() {
-  const { t } = useI18n()
   const shellRef = useRef<HTMLDivElement>(null)
   const { pathname, hash } = useLocation()
   // The menu remembers the location it was opened at, so any navigation
@@ -186,23 +192,26 @@ export function Header() {
     <Shell ref={shellRef}>
       <Bar>
         <Inner>
-          <Wordmark to="/" aria-label={t.nav.home}>
+          <Wordmark to="/" aria-label={site.nav.home}>
             <LogoMark size={28} />
             <span aria-hidden="true">Gene Lee</span>
           </Wordmark>
           <Right>
-            <NavLinks aria-label={t.a11y.primaryNav}>
-              <HashItem to="/#work">{t.nav.work}</HashItem>
-              <HashItem to="/#about">{t.nav.about}</HashItem>
-              <RouteItem to="/resume">{t.nav.resume}</RouteItem>
+            <NavLinks aria-label={site.a11y.primaryNav}>
+              <HashItem to="/#work">{site.nav.work}</HashItem>
+              <HashItem to="/#about">{site.nav.about}</HashItem>
+              <RouteItem to="/resume">{site.nav.resume}</RouteItem>
             </NavLinks>
-            <LanguageSwitch />
+            <ContactButton href={social.email.url} $compact>
+              <MailIcon size={15} />
+              {site.nav.contact}
+            </ContactButton>
             <MenuButton
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-nav"
-              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+              aria-label={open ? site.nav.closeMenu : site.nav.openMenu}
             >
               <MenuIcon open={open} />
             </MenuButton>
@@ -211,15 +220,15 @@ export function Header() {
       </Bar>
 
       <Panel id="mobile-nav" $open={open}>
-        <PanelInner aria-label={t.a11y.primaryNav}>
+        <PanelInner aria-label={site.a11y.primaryNav}>
           <Link to="/#work" onClick={close}>
-            {t.nav.work}
+            {site.nav.work}
           </Link>
           <Link to="/#about" onClick={close}>
-            {t.nav.about}
+            {site.nav.about}
           </Link>
           <NavLink to="/resume" onClick={close}>
-            {t.nav.resume}
+            {site.nav.resume}
           </NavLink>
         </PanelInner>
       </Panel>

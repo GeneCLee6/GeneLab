@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Container } from '../components/layout/Section'
 import { Button } from '../components/ui/Button'
 import { ArrowLeftIcon } from '../components/ui/icons'
-import { useI18n } from '../i18n/useI18n'
+import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
 const Wrap = styled.div`
@@ -25,16 +25,15 @@ const Wrap = styled.div`
 `
 
 export function NotFound() {
-  const { t } = useI18n()
-  useDocumentMeta(t.meta.notFoundTitle)
+  useDocumentMeta(site.meta.notFoundTitle)
   return (
     <Container>
       <Wrap>
-        <h1>{t.notFound.title}</h1>
-        <p>{t.notFound.text}</p>
+        <h1>{site.notFound.title}</h1>
+        <p>{site.notFound.text}</p>
         <Button as={Link} to="/">
           <ArrowLeftIcon />
-          {t.notFound.home}
+          {site.notFound.home}
         </Button>
       </Wrap>
     </Container>

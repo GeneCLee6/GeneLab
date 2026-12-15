@@ -1,18 +1,15 @@
-// English UI strings — the reference dictionary. `Dictionary` is derived
-// from this object, so zh.ts fails to compile if it misses or adds a key,
-// and src/i18n/dictionary.test.ts also checks for empty strings at runtime.
-//
-// Project copy lives with the projects (src/data/projects.ts), typed the
-// same way; this file is for everything else on the page.
+// All site copy outside the project data (src/data/projects.ts) and the
+// resume (src/data/resume.ts). English only. Components import `site`
+// rather than inlining strings, so wording is edited in one place.
 
-export const en = {
+export const site = {
   meta: {
     homeTitle: 'Gene Lee — AI Engineer & Full-Stack Developer, Melbourne',
     homeDescription:
       'Gene Lee is an AI Engineer and full-stack developer in Melbourne, building LLM agents, Claude-powered apps and real-time systems.',
     resumeTitle: 'Resume — Gene Lee',
     notFoundTitle: 'Page not found — Gene Lee',
-    caseStudySuffix: 'Gene Lee',
+    suffix: 'Gene Lee',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -25,12 +22,12 @@ export const en = {
     work: 'Work',
     about: 'About',
     resume: 'Resume',
+    contact: 'Contact',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    language: 'Language',
   },
   hero: {
-    eyebrow: 'Melbourne, VIC · Open to AI Engineer roles',
+    eyebrow: 'Open to AI Engineer roles · Melbourne',
     name: 'Gene Lee',
     role: 'AI Engineer & Full-Stack Developer',
     intro:
@@ -39,12 +36,16 @@ export const en = {
     resume: 'Resume',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    avatarAlt: 'Portrait of Gene Lee',
+    portraitAlt: 'Gene Lee, arms crossed, in a plaid shirt and glasses',
+    // Every figure here is countable from this site's own data.
+    stats: [
+      { value: '9', label: 'person team on a commercial AI product' },
+      { value: '7', label: 'personal projects, all deployed' },
+      { value: '3', label: 'apps built on the Claude API' },
+    ],
   },
   flagship: {
-    eyebrow: 'Flagship',
-    title: 'Commercial AI, built in a team',
-    contributionTitle: 'What I built',
+    eyebrow: 'Flagship · Team project · Commercial',
     readCaseStudy: 'Read the case study',
     privateNote: 'Private codebase — no public demo or repository.',
     flowLabel: 'Where my work sits in a call',
@@ -56,17 +57,15 @@ export const en = {
     ],
   },
   work: {
-    eyebrow: 'Selected work',
-    title: 'Personal projects',
-    intro:
-      'Complete products I designed, built and shipped on my own, each with its source on GitHub.',
-    aiGroup: 'AI-powered apps',
-    aiGroupText: 'Claude in production: tool use, streaming, structured outputs and evals.',
-    fullstackGroup: 'More projects',
-    fullstackGroupText: 'Real-time, offline-first and WebRTC apps on Cloudflare Workers and Durable Objects.',
+    aiEyebrow: 'AI projects',
+    aiTitle: 'Claude in production',
+    aiIntro: 'Tool use, streaming, structured outputs and evals — in products I designed, built and shipped on my own.',
+    moreEyebrow: 'More projects',
+    moreTitle: 'Real-time and full-stack',
+    moreIntro: 'Multiplayer, offline-first and WebRTC apps on Cloudflare Workers and Durable Objects.',
     live: 'Live',
     github: 'GitHub',
-    details: 'Details',
+    caseStudy: 'Case study',
   },
   stack: {
     eyebrow: 'Stack',
@@ -81,21 +80,18 @@ export const en = {
   },
   about: {
     eyebrow: 'About',
-    title: 'Background',
+    title: 'From full-stack web to reliable AI systems',
     paragraphs: [
       'I started in full-stack web development in Hobart — a customer ordering system with PayPal payments at My IT Studio, then front-end feature work at the University of Tasmania, both in React and Node.',
       'I then spent some time outside tech, in warehouse management and driving buses in Tasmania and Melbourne. I came back deliberately, into the part of the field I want to be in: getting language models to behave predictably inside real systems.',
-      'That is what OnCallOps is. Making an AI agent safe to put in front of a paying customer turns out to be a backend correctness problem as much as a prompting one: holds that cannot double-book, confirmations that survive a retry, and hard guards on what the model may promise. In my own time I build complete products end to end — every project above is deployed.',
+      'That is what OnCallOps is. Making an AI agent safe to put in front of a paying customer turns out to be a backend correctness problem as much as a prompting one: holds that cannot double-book, confirmations that survive a retry, and hard guards on what the model may promise. In my own time I build complete products end to end — every project on this site is deployed.',
     ],
     contactTitle: 'Get in touch',
     location: 'Location',
-    email: 'Email',
-    github: 'GitHub',
-    linkedin: 'LinkedIn',
   },
   footer: {
-    ctaTitle: 'Open to AI Engineer and Full-Stack roles in Melbourne.',
-    ctaText: 'Happy to talk about agent reliability, backend correctness, or anything on this site.',
+    ctaTitle: 'Let’s build something reliable.',
+    ctaText: 'Open to AI Engineer and Full-Stack roles in Melbourne. Happy to talk about agent reliability, backend correctness, or anything on this site.',
     getInTouch: 'Get in touch',
     downloadResume: 'Download resume',
   },
@@ -125,13 +121,10 @@ export const en = {
     otherExperience: 'Other experience',
     education: 'Education',
     training: 'Training',
-    languageNote: 'The resume is shown in English, matching the PDF.',
   },
   notFound: {
     title: 'Page not found',
     text: 'That page does not exist — it may have moved.',
     home: 'Back to home',
   },
-}
-
-export type Dictionary = typeof en
+} as const

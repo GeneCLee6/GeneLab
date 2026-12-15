@@ -23,20 +23,20 @@ Vite + styled-components). Single owner, static content, no backend.
 light design and restructured the site for Gene's Junior AI Engineer job
 search in Melbourne. See `DESIGN.md` for the system.
 
-- **Home** (`/`) — hero (name, positioning, round avatar, View work / Resume /
-  GitHub / LinkedIn), **flagship** OnCallOps (team, commercial; no public
-  links), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
+- **Home** (`/`) — hero (very large name, positioning, background-removed
+  half-body portrait on an accent arch, View work / Resume / GitHub /
+  LinkedIn, three stats), **flagship** OnCallOps on the one dark section
+  (team, commercial; no public links), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
   projects** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk), stack, about
   + contact.
 - **Case studies** (`/projects/:slug`) — problem, approach, hardest part,
   results, tech stack, for every project.
-- **Resume** (`/resume`) — rendered from `src/data/resume.ts` (English in both
-  languages, matching the PDF), with a PDF download.
-- **Bilingual** — English and Traditional Chinese. First visit follows the
-  browser language (zh* → 中文, otherwise English); the header switch saves
-  the choice in localStorage, which then wins. `<html lang>` follows it.
+- **Resume** (`/resume`) — rendered from `src/data/resume.ts` (matching the PDF), with a PDF download.
+- **English only** — no language switch, `<html lang="en">`. A test fails on
+  any CJK character in `src/`, `index.html` or public text files, and every
+  screenshot must show an English UI (otherwise use a designed cover).
 - **Links** — every project's live and repo URL is in `src/data/links.ts`
-  (canonical `*.genelee.dev` subdomains). Canonical site: https://genelee.dev.
+  (canonical `*.genelee.dev` subdomains; every live URL ends in `?lang=en`). Canonical site: https://genelee.dev.
 - Currently deployed on Vercel at https://gene-lab-kohl.vercel.app.
 
 ## Hard rule: no invented facts
@@ -80,7 +80,7 @@ npm ci
 npm run dev        # Vite dev server, http://localhost:5173
 npm run typecheck  # tsc -b
 npm run lint       # eslint, zero warnings
-npm test           # vitest: dictionary parity, project content, language detection
+npm test           # vitest: project content, links, screenshots, English-only check
 npm run build      # tsc -b + vite build
 ```
 
@@ -91,12 +91,11 @@ npm run build      # tsc -b + vite build
 - New sections should reuse the patterns in `DESIGN.md` §5 (`Section` /
   `SectionTitle` / `SectionEyebrow` from `components/layout/Section.tsx`, the
   `Tag` variants, `ProjectCard`) rather than inventing new visual language.
-- **Every UI string goes in `src/i18n/en.ts` and `src/i18n/zh.ts`**; project
-  copy in both languages in `src/data/projects.ts`. The types and
-  `npm test` fail on a missing key, an empty string or a mismatched list.
+- **Every UI string goes in `src/content/site.ts`**; project copy in
+  `src/data/projects.ts`. Hero stats are checked against the data by a test.
 - Watch the accent budget (`DESIGN.md` §2): roughly one accent element per
   viewport. Adding a new one usually means an existing one should give way.
 - All content lives in `src/data/` (`projects.ts`, `links.ts`, `skills.ts`,
-  `resume.ts`, `social.ts`) and `src/i18n/`. Edit there, never inline in JSX.
+  `resume.ts`, `social.ts`) and `src/content/site.ts`. Edit there, never inline in JSX.
 - `src/data/resume.ts` and `../Resume/Gene_Resume_2026_Draft.md` are two
   copies of the same facts. Change both together.

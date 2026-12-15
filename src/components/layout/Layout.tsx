@@ -4,7 +4,7 @@ import styled from 'styled-components'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { BackToTop } from '../ui/BackToTop'
-import { useI18n } from '../../i18n/useI18n'
+import { site } from '../../content/site'
 
 const SkipLink = styled.a`
   position: absolute;
@@ -50,17 +50,16 @@ function ScrollManager() {
 }
 
 export function Layout() {
-  const { t } = useI18n()
   return (
     <>
-      <SkipLink href="#main">{t.a11y.skipToContent}</SkipLink>
+      <SkipLink href="#main">{site.a11y.skipToContent}</SkipLink>
       <ScrollManager />
       <Header />
       <Main id="main" tabIndex={-1}>
         <Outlet />
       </Main>
       <Footer />
-      <BackToTop label={t.a11y.backToTop} />
+      <BackToTop label={site.a11y.backToTop} />
     </>
   )
 }

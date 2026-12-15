@@ -3,10 +3,10 @@ import { Button } from '../ui/Button'
 import { ExternalIcon, GitHubIcon } from '../ui/icons'
 import { projectLinks } from '../../data/links'
 import type { ProjectSlug } from '../../data/projects'
-import { useI18n } from '../../i18n/useI18n'
+import { site } from '../../content/site'
 
-// Live + GitHub buttons for a project, read from data/links.ts. A null URL
-// renders nothing, so a private project simply has no buttons.
+// Live + GitHub buttons, read from data/links.ts. A null URL renders
+// nothing; `membersOnly` hides the Live button (no login walls).
 
 const Row = styled.div`
   display: flex;
@@ -25,17 +25,16 @@ export function ProjectActions({
   compact?: boolean
   showExtraRepos?: boolean
 }) {
-  const { t, lang } = useI18n()
   const links = projectLinks[slug]
   const live = links.membersOnly ? null : links.live
   if (!live && !links.repo) return null
-  const newTab = <span className="visually-hidden"> {t.a11y.opensInNewTab}</span>
+  const newTab = <span className="visually-hidden"> {site.a11y.opensInNewTab}</span>
 
   return (
     <Row>
       {live && (
         <Button href={live} target="_blank" rel="noreferrer" $compact={compact}>
-          {compact ? t.work.live : t.project.visitLive}
+          {compact ? site.work.live : site.project.visitLive}
           <span className="visually-hidden">: {name}</span>
           {newTab}
           <ExternalIcon />
@@ -44,7 +43,7 @@ export function ProjectActions({
       {links.repo && (
         <Button href={links.repo} target="_blank" rel="noreferrer" $variant="secondary" $compact={compact}>
           <GitHubIcon size={15} />
-          {compact ? t.work.github : t.project.viewRepo}
+          {compact ? site.work.github : site.project.viewRepo}
           <span className="visually-hidden">: {name}</span>
           {newTab}
         </Button>
@@ -53,7 +52,7 @@ export function ProjectActions({
         links.extraRepos?.map((r) => (
           <Button key={r.url} href={r.url} target="_blank" rel="noreferrer" $variant="secondary" $compact={compact}>
             <GitHubIcon size={15} />
-            {r.label[lang]}
+            {r.label}
             {newTab}
           </Button>
         ))}

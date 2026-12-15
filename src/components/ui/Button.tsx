@@ -1,11 +1,15 @@
 import styled, { css } from 'styled-components'
 
-// Primary / secondary button. Renders as an <a> by default; pass `as={Link}`
-// for internal routes or `as="button"` for a real button element.
-//
-// Hover is a small, fast state change — colour, border and a soft shadow.
-// Nothing scales or glows.
-export const Button = styled.a<{ $variant?: 'primary' | 'secondary'; $compact?: boolean }>`
+// Pill buttons. Renders as an <a> by default; pass `as={Link}` for internal
+// routes. `$variant`:
+//   primary    accent fill with a soft accent glow
+//   secondary  white with a hairline border (light sections)
+//   inverse    white fill on the dark flagship section
+//   ghostDark  translucent outline on the dark flagship section
+// Hover: 1px lift and a deeper shadow; trailing arrows nudge right.
+type Variant = 'primary' | 'secondary' | 'inverse' | 'ghostDark'
+
+export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14,10 +18,11 @@ export const Button = styled.a<{ $variant?: 'primary' | 'secondary'; $compact?: 
   font-weight: 600;
   line-height: 1.2;
   border-radius: ${({ theme }) => theme.radius.pill};
+  border: 1px solid transparent;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
-    box-shadow 0.18s ease;
+  transition: transform 0.2s ${({ theme }) => theme.ease.out}, box-shadow 0.2s ease,
+    background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 
   ${({ $compact }) =>
     $compact
@@ -26,45 +31,78 @@ export const Button = styled.a<{ $variant?: 'primary' | 'secondary'; $compact?: 
           font-size: 13.5px;
         `
       : css`
-          padding: 12px 22px;
-          font-size: 15px;
+          padding: 13px 24px;
+          font-size: 15.5px;
         `}
 
   svg {
     flex-shrink: 0;
-    transition: transform 0.18s ease;
+    transition: transform 0.2s ${({ theme }) => theme.ease.out};
   }
 
-  ${({ theme, $variant }) =>
-    $variant === 'secondary'
-      ? css`
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:hover svg:last-child {
+    transform: translateX(2px);
+  }
+
+  ${({ theme, $variant = 'primary' }) => {
+    switch ($variant) {
+      case 'secondary':
+        return css`
           background: ${theme.color.surface};
-          border: 1px solid ${theme.color.border};
+          border-color: ${theme.color.border};
           color: ${theme.color.text[1]};
           box-shadow: ${theme.shadow.sm};
 
           &:hover {
-            border-color: ${theme.color.borderStrong};
             color: ${theme.color.text[1]};
+            border-color: ${theme.color.borderStrong};
             box-shadow: ${theme.shadow.md};
           }
         `
-      : css`
+      case 'inverse':
+        return css`
+          background: ${theme.color.dark.text1};
+          color: ${theme.color.dark.bg};
+
+          &:hover {
+            color: ${theme.color.dark.bg};
+            background: #ffffff;
+          }
+        `
+      case 'ghostDark':
+        return css`
+          background: rgba(255, 255, 255, 0.04);
+          border-color: ${theme.color.dark.border};
+          color: ${theme.color.dark.text1};
+
+          &:hover {
+            color: ${theme.color.dark.text1};
+            border-color: rgba(255, 255, 255, 0.28);
+          }
+        `
+      default:
+        return css`
           background: ${theme.color.accent};
-          border: 1px solid ${theme.color.accent};
           color: ${theme.color.onAccent};
-          box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+          box-shadow: ${theme.shadow.accent};
 
           &:hover {
             background: ${theme.color.accentHover};
-            border-color: ${theme.color.accentHover};
             color: ${theme.color.onAccent};
           }
+        `
+    }
+  }}
 
-          &:hover svg {
-            transform: translateX(2px);
-          }
-        `}
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
 `
 
 // Icon-only square, e.g. the mobile menu toggle.
@@ -72,11 +110,11 @@ export const IconButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.md};
+  border-radius: ${({ theme }) => theme.radius.pill};
   background: ${({ theme }) => theme.color.surface};
   color: ${({ theme }) => theme.color.text[1]};
   cursor: pointer;
