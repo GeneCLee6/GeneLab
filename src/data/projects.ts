@@ -169,7 +169,7 @@ export const projects: Project[] = [
         'CI gates: home-page JavaScript under 150 kB gzip, a Lighthouse accessibility score of at least 0.95, and Playwright axe, keyboard and screenshot checks.',
         'The repository is public but the club’s content is not: the build fails if any convention text ends up in the bundle.',
       ],
-      imageAlt: 'TKU BridgeHall sign-in page in English, explaining it is the Tamkang University Bridge Club’s members-only handbook',
+      imageAlt: 'TKU BridgeHall’s Ask the handbook page: an AI that answers from the most relevant sections and cites every sentence, 20 questions a day',
       status: 'RAG Q&A with citations — in progress',
       note: 'The handbook is for signed-in club members and has no public page yet, so there is no Live link.',
     },

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import styled, { css } from 'styled-components'
 import { Button, IconButton } from '../ui/Button'
-import { LogoMark } from '../ui/LogoMark'
+import { Signature } from '../ui/Signature'
 import { MailIcon, MenuIcon } from '../ui/icons'
 import { site } from '../../content/site'
 import { social } from '../../data/social'
@@ -193,8 +193,7 @@ export function Header() {
       <Bar>
         <Inner>
           <Wordmark to="/" aria-label={site.nav.home}>
-            <LogoMark size={28} />
-            <span aria-hidden="true">Gene Lee</span>
+            <Signature height={34} animate />
           </Wordmark>
           <Right>
             <NavLinks aria-label={site.a11y.primaryNav}>

@@ -219,7 +219,13 @@ const Arch = styled.div`
   }
 `
 
+const portraitIn = keyframes`
+  from { opacity: 0; transform: translate(-50%, 40px) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+`
+
 const Portrait = styled.img`
+  animation: ${portraitIn} 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -237,6 +243,11 @@ const Portrait = styled.img`
     transform: none;
     height: auto;
     width: min(88vw, 420px);
+    animation-name: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 `
 
@@ -737,9 +748,9 @@ export function Home() {
               <Arch aria-hidden="true" />
               <Portrait
                 src="/portrait-960.webp"
-                srcSet="/portrait-560.webp 617w, /portrait-960.webp 1058w"
+                srcSet="/portrait-560.webp 590w, /portrait-960.webp 1010w"
                 sizes="(max-width: 900px) 88vw, 480px"
-                width={1058}
+                width={1010}
                 height={1146}
                 alt={site.hero.portraitAlt}
                 fetchPriority="high"
