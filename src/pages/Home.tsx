@@ -737,9 +737,9 @@ export function Home() {
               <Arch aria-hidden="true" />
               <Portrait
                 src="/portrait-960.webp"
-                srcSet="/portrait-560.webp 619w, /portrait-960.webp 1060w"
+                srcSet="/portrait-560.webp 617w, /portrait-960.webp 1058w"
                 sizes="(max-width: 900px) 88vw, 480px"
-                width={1060}
+                width={1058}
                 height={1146}
                 alt={site.hero.portraitAlt}
                 fetchPriority="high"

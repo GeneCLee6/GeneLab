@@ -88,7 +88,7 @@ export const theme = {
   },
 
   maxWidth: {
-    home: '1200px',
+    home: '1320px',
     prose: '760px',
     resume: '840px',
   },
