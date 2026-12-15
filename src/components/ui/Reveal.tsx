@@ -13,9 +13,9 @@ import { useInView } from '../../hooks/useInView'
 // per the brief ("content just appears").
 const RevealBox = styled.div<{ $inView: boolean; $delay: number }>`
   opacity: ${({ $inView }) => ($inView ? 1 : 0)};
-  transform: translateY(${({ $inView }) => ($inView ? '0' : '22px')});
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms;
+  transform: ${({ $inView }) => ($inView ? 'none' : 'translateY(36px) scale(0.985)')};
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${({ $delay }) => $delay}ms;
   will-change: opacity, transform;
 
   @media (prefers-reduced-motion: reduce) {

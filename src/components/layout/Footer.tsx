@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
-import { LogoMark } from '../ui/LogoMark'
+import { Signature } from '../ui/Signature'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
 import { Container } from './Section'
 import { social } from '../../data/social'
@@ -120,7 +120,7 @@ export function Footer() {
         </Cta>
         <Bar>
           <Brand to="/">
-            <LogoMark size={22} />
+            <Signature height={24} />
             <span>© {new Date().getFullYear()} Gene Lee</span>
           </Brand>
           <Socials>
