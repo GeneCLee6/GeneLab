@@ -49,6 +49,13 @@ describe('project content', () => {
     }
   })
 
+  it('gives every featured AI project two or three "What I built" bullets', () => {
+    for (const p of projects.filter((x) => x.group === 'ai')) {
+      expect(p.copy.built?.length, p.slug).toBeGreaterThanOrEqual(2)
+      expect(p.copy.built?.length, p.slug).toBeLessThanOrEqual(3)
+    }
+  })
+
   it('keeps the hero stats in step with the data they summarise', () => {
     const [team, personal, claude] = site.hero.stats.map((s) => Number(s.value))
     expect(team).toBe(9)

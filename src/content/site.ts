@@ -67,11 +67,11 @@ export const site = {
     live: 'Live',
     github: 'GitHub',
     caseStudy: 'Case study',
+    whatIBuilt: 'What I built',
   },
   stack: {
     eyebrow: 'Stack',
     title: 'What I work with',
-    learning: 'Currently learning',
     groups: {
       ai: 'AI / LLM',
       backend: 'Backend',

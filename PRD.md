@@ -20,11 +20,12 @@ static content, no backend.
      LangGraph AI voice agent. Shown first and visually distinct ("Team
      project · Commercial"). No Live/GitHub (private); "Read the case study".
    - **Featured AI work**: TKU BridgeHall (RAG Q&A with citations, live for
-     members), WearCast, CareerMate — three equal cards in one row.
-   - **Also built**: Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk — a
-     compact list, one line each with links (visibly secondary).
-   - **Stack** (AI/LLM first, "currently learning" separate) and **About** +
-     contact card.
+     members), WearCast, CareerMate — large alternating rows (product shot,
+     index number, value line, highlight metric, "What I built" bullets).
+   - **Also built**: Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk — small
+     4-up cards with a thumbnail and text links (visibly secondary).
+   - **Stack** (AI/LLM first, one tinted panel) and **About** (pull-quote
+     lead, contact card).
 2. **Case study** (`/projects/:slug`) for every project: problem, approach,
    hardest part, results, tech stack, next project.
 3. **Resume** (`/resume`): summary, experience, skills, other experience,

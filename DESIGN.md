@@ -87,19 +87,25 @@ first glyph's side bearing lines up optically with the text below.
   128). Sections: 128px vertical padding, 96px under 1200px, 64px under
   760px. Section head to content: 48px (32px on phones). Grid gaps: 24px.
 - **Buttons** are 48px high, or 36px compact (cards, header). Tags are 28px.
-- Home order: hero → **flagship (dark)** → featured AI work → also built (on
-  `band`) → stack → about + contact (on `band`) → footer CTA.
+- Home order and backgrounds, chosen so neighbours never look alike: hero
+  (white) → **flagship (dark, the only dark band)** → featured AI work
+  (white, the tallest section) → also built (`band`, compact) → stack
+  (white, compact, one tinted panel) → about (`band`) → footer CTA (the
+  accent-tinted gradient). Compact sections use 96px / 64px padding.
 - **Hero**: 7/5 grid. Left: availability pill, name, role, then one 600px
   measure for the intro, four buttons and three stats (each figure is
   checked against the data by a test). Right: the background-removed
   portrait at its natural ratio on the gradient arch, its outer sides faded
-  so the cropped sleeves never show a hard edge, with a small "Now ·
-  OnCallOps" card. Under 900px the portrait moves on top at up to 420px.
-- **Featured AI work**: three equal `ProjectCard`s in one row (BridgeHall,
-  WearCast, CareerMate), one column under 1000px. Tags and actions sit at
-  the bottom of each card, so rows line up.
-- **Also built**: one bordered list of `ProjectRow`s — name + category, the
-  README figure, Live / GitHub / Case study. No screenshots.
+  so the cropped sleeves never show a hard edge. Nothing overlaps the
+  portrait. Under 900px it moves on top at up to 420px.
+- **Featured AI work**: one `FeatureRow` per project (BridgeHall, WearCast,
+  CareerMate), 7/5 grid alternating sides, 128px apart; stacked under 960px.
+- **Also built**: `AlsoCard`s, 4 → 2 (1080px) → 1 (560px) columns; the head
+  sits beside its intro on wide screens.
+- **Stack**: one `accentSoft` panel split into four columns by hairlines,
+  each with an icon tile and a plain list (no tags).
+- **About**: 5/7 grid — title and a contact card left; the first paragraph
+  as a pull quote (accent rule, display face) right, then the rest.
 
 ## 5. Components
 
@@ -109,11 +115,14 @@ first glyph's side bearing lines up optically with the text below.
 - **`Tag`** — 28px pill chip. Neutral, `$ai` accent-tinted, `$status`
   dashed with an accent dot, `$dark` for the flagship.
 - **`SectionEyebrow`** — mono uppercase label with an accent tick; `$dark`.
-- **`ProjectCard`** — screenshot in a tinted well (inset 24px, the same as
-  the body, so screenshot and text share a left edge), then category (mono),
-  title (stretched link over the card), pitch, one **highlight** figure from
-  the README, tech tags, Live / GitHub / Case study.
-- **`ProjectRow`** — the compact secondary entry used by "Also built".
+- **`FeatureRow`** — the product shot in a browser frame (dots + the app's
+  address) over a 2° tilted tinted plate, then a large outlined index
+  number (01–03, decorative), category, name, pitch, the README
+  **highlight** as a prominent metric, "What I built" bullets
+  (`copy.built`, each restating a fact from the case study), tech tags and
+  Live / GitHub / Case study.
+- **`AlsoCard`** — small, lighter card: 640px thumbnail, name, category,
+  the README figure and three text links.
 - **Flagship section** — indigo-night panel with one indigo glow and a
   faint grid: eyebrow, name, pitch, a facts grid (top-aligned with the
   eyebrow), a numbered four-step flow, tech tags, "Read the case study" and

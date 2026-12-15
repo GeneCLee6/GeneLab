@@ -46,6 +46,11 @@ export interface ProjectCopy {
   results: string[]
   /** Alt text for the screenshot or cover. */
   imageAlt: string
+  /**
+   * Featured AI work only: 2–3 short "What I built" bullets for the home
+   * page. Each one restates a fact already in `approach` / `hardest`.
+   */
+  built?: string[]
   /** One concrete figure for the card, quoted from the README. Never invented. */
   highlight?: string
   /** Optional in-progress badge on the card. */
@@ -123,6 +128,11 @@ export const projects: Project[] = [
     motif: 'book',
     copy: {
       category: 'RAG Q&A with citations · Claude import',
+      built: [
+        'Ask the handbook: BM25 retrieves the six most relevant sections, Claude answers only from them, and citations are checked on the server.',
+        'Cost guards: 10 questions per member a day, a site-wide daily budget, a max_tokens ceiling and an answer cache.',
+        'Claude import of .doc, .docx and PDF through structured outputs, with a flat schema rebuilt into a tree.',
+      ],
       highlight: 'Lighthouse accessibility ≥ 0.95, gated in CI',
       pitch:
         'A university bridge club’s bidding handbook with “Ask the handbook”: Claude answers members’ questions only from the sections it retrieves and cites every sentence — plus Claude import of Word and PDF files.',
@@ -157,6 +167,11 @@ export const projects: Project[] = [
     motif: 'weather',
     copy: {
       category: 'Grounded tool-use assistant',
+      built: [
+        'A Claude assistant that answers through tool calls — get_forecast and get_outfit_advice — against the same logic the UI renders.',
+        '18 outfit rules covering temperature, rain, wind, humidity, day-to-night swing and UV.',
+        'A public LLM endpoint with an origin check, per-IP rate limit, daily budget and max_tokens cap; the key stays on the server.',
+      ],
       highlight: '18 outfit rules, shared by the UI and the AI',
       pitch:
         'Forecasts for your saved cities, outfit advice from the actual conditions, and a Claude assistant that only answers from data it has looked up.',
@@ -186,6 +201,11 @@ export const projects: Project[] = [
     motif: 'chat',
     copy: {
       category: 'AI interview & resume practice',
+      built: [
+        'Claude chat grounded in the user’s profile and uploaded resumes, streamed over server-sent events.',
+        'An eval harness: synthetic resumes with planted problems, and a blind LLM judge checked against hand labels (Cohen’s kappa).',
+        'Eval runs through the Message Batches API at half price, and stop before sending if the estimated cost is over budget.',
+      ],
       highlight: 'Eval runs at 50% cost via the Message Batches API',
       pitch:
         'An AI career practice partner: chat with Claude about your resume, interviews and career plans, grounded in the resume you upload — with an eval harness that measures its resume reviews.',

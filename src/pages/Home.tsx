@@ -3,16 +3,27 @@ import { Link } from 'react-router-dom'
 import { Container, Section, SectionHead, SectionIntro, SectionTitle, sectionPadding } from '../components/layout/Section'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { Button } from '../components/ui/Button'
-import { Tag, TagList } from '../components/ui/Tag'
 import { Reveal } from '../components/ui/Reveal'
-import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from '../components/ui/icons'
-import { ProjectCard } from '../components/project/ProjectCard'
-import { ProjectRow } from '../components/project/ProjectRow'
-import { RowList } from '../components/project/parts'
+import {
+  ArrowIcon,
+  CloudIcon,
+  GitHubIcon,
+  LayoutIcon,
+  LinkedInIcon,
+  MailIcon,
+  PinIcon,
+  ServerIcon,
+  SparkIcon,
+} from '../components/ui/icons'
+import { FeatureRow } from '../components/project/FeatureRow'
+import { AlsoCard } from '../components/project/AlsoCard'
+import { FeatureList } from '../components/project/parts'
 import { TechTags } from '../components/project/TechTags'
 import { aiProjects, flagship, fullstackProjects } from '../data/projects'
 import { projectLinks } from '../data/links'
-import { learning, skillGroups } from '../data/skills'
+import { skillGroups } from '../data/skills'
+import type { TechCategory } from '../data/tech'
+import type { ReactNode } from 'react'
 import { social, location } from '../data/social'
 import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
@@ -259,53 +270,6 @@ const Portrait = styled.img`
   }
 `
 
-const NowCard = styled.div`
-  position: absolute;
-  left: 0;
-  bottom: ${({ theme }) => theme.space[7]};
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.space[3]};
-  padding: ${({ theme }) => `${theme.space[3]} ${theme.space[4]}`};
-  border-radius: ${({ theme }) => theme.radius.md};
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border: 1px solid ${({ theme }) => theme.color.border};
-  box-shadow: ${({ theme }) => theme.shadow.lg};
-  font-size: ${({ theme }) => theme.type.caption};
-  line-height: 1.4;
-  color: ${({ theme }) => theme.color.text[2]};
-
-  strong {
-    display: block;
-    font-size: ${({ theme }) => theme.type.small};
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-
-  i {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: ${({ theme }) => theme.radius.sm};
-    background: ${({ theme }) => theme.color.accent};
-    color: ${({ theme }) => theme.color.onAccent};
-    font-style: normal;
-    font-weight: 700;
-    font-size: ${({ theme }) => theme.type.caption};
-  }
-
-  @media (max-width: 900px) {
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-`
-
 // ---- Flagship (the one dark section) -------------------------------------
 
 const Dark = styled.section`
@@ -525,13 +489,23 @@ const FlagCta = styled.div`
   }
 `
 
-// ---- Work ---------------------------------------------------------------
+// ---- Featured AI work -------------------------------------------------------
 
-// Featured AI work: three equal cards in one row, so titles, figures and
-// action rows line up across the row (top and bottom).
-const Bento = styled.ul`
+// The featured section is the tallest on the page, with extra room under
+// its head before the first row.
+const FeaturedHead = styled(SectionHead)`
+  margin-bottom: ${({ theme }) => theme.space[8]};
+
+  @media (max-width: 760px) {
+    margin-bottom: ${({ theme }) => theme.space[6]};
+  }
+`
+
+// ---- Also built ---------------------------------------------------------
+
+const Grid4 = styled.ul`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: ${({ theme }) => theme.space[5]};
   list-style: none;
   margin: 0;
@@ -541,18 +515,61 @@ const Bento = styled.ul`
     height: 100%;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
     grid-template-columns: 1fr;
-    max-width: 640px;
+  }
+`
+
+// Shorter sections: same edges, less vertical padding.
+const CompactSection = styled(Section)`
+  padding: ${({ theme }) => theme.space[9]} 0;
+
+  @media (max-width: 760px) {
+    padding: ${({ theme }) => theme.space[8]} 0;
+  }
+`
+
+// A head that sits beside its content on wide screens (Also built, Stack).
+const SideHead = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: ${({ theme }) => theme.space[6]};
+  margin-bottom: ${({ theme }) => theme.space[7]};
+
+  ${SectionIntro} {
+    margin: 0;
+    justify-self: end;
+    max-width: 44ch;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: ${({ theme }) => theme.space[4]};
+    margin-bottom: ${({ theme }) => theme.space[6]};
+
+    ${SectionIntro} {
+      justify-self: start;
+    }
   }
 `
 
 // ---- Stack --------------------------------------------------------------
 
-const StackGrid = styled.div`
+// One tinted panel split into four columns by hairlines — lighter than cards.
+const StackPanel = styled.div`
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: ${({ theme }) => theme.space[5]};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  border: 1px solid ${({ theme }) => theme.color.accentBorder};
+  background:
+    radial-gradient(60% 120% at 100% 0%, ${({ theme }) => theme.color.meshViolet}1f 0%, transparent 60%),
+    ${({ theme }) => theme.color.accentSoft};
+  overflow: hidden;
 
   @media (max-width: 1000px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -563,40 +580,84 @@ const StackGrid = styled.div`
   }
 `
 
-const StackCard = styled.div`
-  height: 100%;
-  padding: ${({ theme }) => theme.space[5]};
-  background: ${({ theme }) => theme.color.surface};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: ${({ theme }) => theme.shadow.sm};
+const StackCol = styled.div`
+  padding: ${({ theme }) => theme.space[6]};
+  border-left: 1px solid ${({ theme }) => theme.color.accentBorder};
+
+  &:first-child {
+    border-left: none;
+  }
+
+  @media (max-width: 1000px) {
+    &:nth-child(odd) {
+      border-left: none;
+    }
+
+    &:nth-child(n + 3) {
+      border-top: 1px solid ${({ theme }) => theme.color.accentBorder};
+    }
+  }
+
+  @media (max-width: 520px) {
+    border-left: none;
+
+    & + & {
+      border-top: 1px solid ${({ theme }) => theme.color.accentBorder};
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding: ${({ theme }) => theme.space[5]};
+  }
 
   h3 {
+    display: flex;
+    align-items: center;
+    gap: ${({ theme }) => theme.space[3]};
     margin: 0 0 ${({ theme }) => theme.space[4]};
     font-size: ${({ theme }) => theme.type.h4};
     font-weight: 700;
     letter-spacing: -0.02em;
+    line-height: 1.3;
     color: ${({ theme }) => theme.color.text[1]};
   }
-`
 
-const LearningRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: ${({ theme }) => theme.space[3]};
-  margin-top: ${({ theme }) => theme.space[6]};
+  h3 > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: ${({ theme }) => theme.radius.sm};
+    background: ${({ theme }) => theme.color.surface};
+    border: 1px solid ${({ theme }) => theme.color.accentBorder};
+    color: ${({ theme }) => theme.color.accent};
+  }
 
-  h3 {
+  ul {
+    list-style: none;
     margin: 0;
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: ${({ theme }) => theme.type.eyebrow};
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: ${({ theme }) => theme.color.text[3]};
+    padding: 0;
+  }
+
+  li {
+    font-size: ${({ theme }) => theme.type.body};
+    line-height: 1.5;
+    color: ${({ theme }) => theme.color.text[2]};
+  }
+
+  li + li {
+    margin-top: ${({ theme }) => theme.space[2]};
   }
 `
+
+const STACK_ICONS: Record<TechCategory, ReactNode> = {
+  ai: <SparkIcon />,
+  backend: <ServerIcon />,
+  frontend: <LayoutIcon />,
+  cloud: <CloudIcon />,
+}
 
 // ---- About --------------------------------------------------------------
 
@@ -608,8 +669,22 @@ const AboutGrid = styled.div`
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: ${({ theme }) => theme.space[6]};
+    gap: ${({ theme }) => theme.space[7]};
   }
+`
+
+// The first paragraph as a pull quote, then the rest as body copy.
+const Lead = styled.p`
+  margin: 0 0 ${({ theme }) => theme.space[6]};
+  padding-left: ${({ theme }) => theme.space[5]};
+  border-left: 3px solid ${({ theme }) => theme.color.accent};
+  font-family: ${({ theme }) => theme.font.display};
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: ${({ theme }) => theme.color.text[1]};
+  text-wrap: pretty;
 `
 
 const Prose = styled.div`
@@ -621,37 +696,38 @@ const Prose = styled.div`
     text-wrap: pretty;
   }
 
-  p:first-child {
-    font-size: 22px;
-    line-height: 1.55;
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-
   p:last-child {
     margin-bottom: 0;
   }
 `
 
-const ContactList = styled.ul`
+// Contact details as a small card under the title.
+const ContactCard = styled.ul`
   list-style: none;
   margin: ${({ theme }) => theme.space[6]} 0 0;
-  padding: 0;
-  border-top: 1px solid ${({ theme }) => theme.color.border};
+  padding: ${({ theme }) => theme.space[2]} ${({ theme }) => theme.space[5]};
+  border: 1px solid ${({ theme }) => theme.color.border};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  background: ${({ theme }) => theme.color.surface};
+  box-shadow: ${({ theme }) => theme.shadow.sm};
 
   li {
     display: flex;
     align-items: center;
     gap: ${({ theme }) => theme.space[3]};
     min-height: ${({ theme }) => theme.control.height};
-    border-bottom: 1px solid ${({ theme }) => theme.color.border};
     font-size: ${({ theme }) => theme.type.body};
     color: ${({ theme }) => theme.color.text[2]};
     min-width: 0;
   }
 
+  li + li {
+    border-top: 1px solid ${({ theme }) => theme.color.border};
+  }
+
   svg {
     flex-shrink: 0;
-    color: ${({ theme }) => theme.color.text[3]};
+    color: ${({ theme }) => theme.color.accent};
   }
 
   a {
@@ -729,13 +805,6 @@ export function Home() {
                 alt={site.hero.portraitAlt}
                 fetchPriority="high"
               />
-              <NowCard>
-                <i aria-hidden="true">AI</i>
-                <span>
-                  <strong>Now · OnCallOps</strong>
-                  Multi-tenant AI voice agent
-                </span>
-              </NowCard>
             </PortraitCol>
           </HeroGrid>
         </Container>
@@ -797,46 +866,46 @@ export function Home() {
       <Section aria-labelledby="ai-title">
         <Container>
           <Reveal>
-            <SectionHead>
+            <FeaturedHead>
               <SectionEyebrow>{site.work.aiEyebrow}</SectionEyebrow>
               <SectionTitle id="ai-title">{site.work.aiTitle}</SectionTitle>
               <SectionIntro>{site.work.aiIntro}</SectionIntro>
-            </SectionHead>
+            </FeaturedHead>
           </Reveal>
-          <Bento>
+          <FeatureList>
             {aiProjects.map((p, i) => (
+              <Reveal key={p.slug}>
+                <FeatureRow project={p} index={i} />
+              </Reveal>
+            ))}
+          </FeatureList>
+        </Container>
+      </Section>
+
+      <CompactSection $band aria-labelledby="more-title">
+        <Container>
+          <Reveal>
+            <SideHead>
+              <div>
+                <SectionEyebrow>{site.work.moreEyebrow}</SectionEyebrow>
+                <SectionTitle id="more-title">{site.work.moreTitle}</SectionTitle>
+              </div>
+              <SectionIntro>{site.work.moreIntro}</SectionIntro>
+            </SideHead>
+          </Reveal>
+          <Grid4>
+            {fullstackProjects.map((p, i) => (
               <li key={p.slug}>
-                <Reveal delay={i * 90}>
-                  <ProjectCard project={p} />
+                <Reveal delay={i * 70}>
+                  <AlsoCard project={p} />
                 </Reveal>
               </li>
             ))}
-          </Bento>
+          </Grid4>
         </Container>
-      </Section>
+      </CompactSection>
 
-      <Section $band aria-labelledby="more-title">
-        <Container>
-          <Reveal>
-            <SectionHead>
-              <SectionEyebrow>{site.work.moreEyebrow}</SectionEyebrow>
-              <SectionTitle id="more-title">{site.work.moreTitle}</SectionTitle>
-              <SectionIntro>{site.work.moreIntro}</SectionIntro>
-            </SectionHead>
-          </Reveal>
-          <Reveal delay={80}>
-            <RowList>
-              {fullstackProjects.map((p) => (
-                <li key={p.slug}>
-                  <ProjectRow project={p} />
-                </li>
-              ))}
-            </RowList>
-          </Reveal>
-        </Container>
-      </Section>
-
-      <Section id="stack" aria-labelledby="stack-title">
+      <CompactSection id="stack" aria-labelledby="stack-title">
         <Container>
           <Reveal>
             <SectionHead>
@@ -845,33 +914,24 @@ export function Home() {
             </SectionHead>
           </Reveal>
           <Reveal delay={80}>
-            <StackGrid>
+            <StackPanel>
               {skillGroups.map((group) => (
-                <StackCard key={group.category}>
-                  <h3>{site.stack.groups[group.category]}</h3>
-                  <TagList>
+                <StackCol key={group.category}>
+                  <h3>
+                    <span aria-hidden="true">{STACK_ICONS[group.category]}</span>
+                    {site.stack.groups[group.category]}
+                  </h3>
+                  <ul>
                     {group.skills.map((s) => (
-                      <li key={s}>
-                        <Tag $ai={group.category === 'ai'}>{s}</Tag>
-                      </li>
+                      <li key={s}>{s}</li>
                     ))}
-                  </TagList>
-                </StackCard>
+                  </ul>
+                </StackCol>
               ))}
-            </StackGrid>
-            <LearningRow>
-              <h3>{site.stack.learning}</h3>
-              <TagList>
-                {learning.map((item) => (
-                  <li key={item}>
-                    <Tag $status>{item}</Tag>
-                  </li>
-                ))}
-              </TagList>
-            </LearningRow>
+            </StackPanel>
           </Reveal>
         </Container>
-      </Section>
+      </CompactSection>
 
       <Section $band id="about" aria-labelledby="about-title">
         <Container>
@@ -879,7 +939,7 @@ export function Home() {
             <Reveal>
               <SectionEyebrow>{site.about.eyebrow}</SectionEyebrow>
               <SectionTitle id="about-title">{site.about.title}</SectionTitle>
-              <ContactList aria-label={site.about.contactTitle}>
+              <ContactCard aria-label={site.about.contactTitle}>
                 <li>
                   <PinIcon />
                   <span>
@@ -905,11 +965,12 @@ export function Home() {
                     {newTab}
                   </a>
                 </li>
-              </ContactList>
+              </ContactCard>
             </Reveal>
             <Reveal delay={100}>
+              <Lead>{site.about.paragraphs[0]}</Lead>
               <Prose>
-                {site.about.paragraphs.map((p) => (
+                {site.about.paragraphs.slice(1).map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </Prose>

@@ -7,15 +7,16 @@ import { Container, sectionPadding } from './Section'
 import { social } from '../../data/social'
 import { site } from '../../content/site'
 
-// A big closing call to action over a soft mesh, then a slim footer bar.
+// A big closing call to action over the page's one tinted gradient panel,
+// then a slim footer bar.
 
 const Wrap = styled.footer`
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(50% 80% at 85% 0%, ${({ theme }) => theme.color.meshViolet}29 0%, transparent 70%),
-    radial-gradient(40% 70% at 10% 100%, ${({ theme }) => theme.color.meshIndigo}33 0%, transparent 70%),
-    ${({ theme }) => theme.color.band};
+    radial-gradient(55% 90% at 90% 0%, ${({ theme }) => theme.color.meshViolet}47 0%, transparent 70%),
+    radial-gradient(45% 80% at 0% 100%, ${({ theme }) => theme.color.meshIndigo}59 0%, transparent 70%),
+    linear-gradient(180deg, ${({ theme }) => theme.color.accentSoft} 0%, ${({ theme }) => theme.color.bg} 100%);
   border-top: 1px solid ${({ theme }) => theme.color.border};
 `
 
