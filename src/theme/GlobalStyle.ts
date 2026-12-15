@@ -1,6 +1,6 @@
 import { createGlobalStyle } from 'styled-components'
 
-// Fonts are self-hosted through @fontsource and imported in main.tsx, not an
+// Fonts are loaded with <link> tags in index.html (preconnected), not an
 // @import here: an @import inside a runtime-injected stylesheet is fetched
 // late and styled-components warns about it.
 export const GlobalStyle = createGlobalStyle`
@@ -22,9 +22,8 @@ export const GlobalStyle = createGlobalStyle`
     background: ${({ theme }) => theme.color.bg};
     color: ${({ theme }) => theme.color.text[1]};
     font-family: ${({ theme }) => theme.font.sans};
-    font-feature-settings: 'cv11', 'ss03';
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
     line-height: 1.6;
-    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
@@ -32,15 +31,7 @@ export const GlobalStyle = createGlobalStyle`
 
   h1, h2, h3 {
     font-family: ${({ theme }) => theme.font.display};
-    font-weight: 400;
-    /* Fraunces: let the optical size follow the font size, so display cuts
-       get the fine hairlines and text cuts stay sturdy. */
-    font-optical-sizing: auto;
     text-wrap: balance;
-  }
-
-  em {
-    font-style: italic;
   }
 
   img {
@@ -66,8 +57,8 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background: ${({ theme }) => theme.color.accent};
-    color: ${({ theme }) => theme.color.onAccent};
+    background: ${({ theme }) => theme.color.accentSoft};
+    color: ${({ theme }) => theme.color.text[1]};
   }
 
   .visually-hidden {

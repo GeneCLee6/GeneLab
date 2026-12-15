@@ -1,15 +1,12 @@
 import styled, { keyframes } from 'styled-components'
 import { Link } from 'react-router-dom'
 import { Container, Section, SectionHead, SectionIntro, SectionTitle } from '../components/layout/Section'
-import { SectionMark } from '../components/layout/SectionMark'
+import { SectionEyebrow } from '../components/ui/SectionEyebrow'
 import { Button } from '../components/ui/Button'
 import { Tag, TagList } from '../components/ui/Tag'
 import { Reveal } from '../components/ui/Reveal'
-import { Emph } from '../components/ui/Emph'
-import { PromptLine } from '../components/ui/PromptLine'
 import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from '../components/ui/icons'
 import { ProjectCard } from '../components/project/ProjectCard'
-import { ProjectMedia } from '../components/project/ProjectMedia'
 import { TechTags } from '../components/project/TechTags'
 import { aiProjects, flagship, fullstackProjects } from '../data/projects'
 import { projectLinks } from '../data/links'
@@ -28,57 +25,48 @@ const Hero = styled.section`
   isolation: isolate;
   border-bottom: 1px solid ${({ theme }) => theme.color.border};
 
-  /* Faint dot grid — a sheet of graph paper, or a field of tokens — fading
-     out towards the left where the type sits. */
+  /* Faint grid, faded out towards the edges. */
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background-image: radial-gradient(${({ theme }) => theme.color.borderStrong} 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(60% 75% at 78% 45%, #000 0%, transparent 80%);
-    opacity: 0.75;
+    z-index: -2;
+    background-image:
+      linear-gradient(${({ theme }) => theme.color.border} 1px, transparent 1px),
+      linear-gradient(90deg, ${({ theme }) => theme.color.border} 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 80% at 60% 40%, #000 0%, transparent 75%);
+    opacity: 0.7;
   }
 `
 
 const HeroGrid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: ${({ theme }) => theme.space[8]};
   align-items: end;
-  padding: ${({ theme }) => theme.space[8]} 0 0;
-
-  @media (max-width: 1100px) {
-    gap: ${({ theme }) => theme.space[6]};
-  }
+  gap: ${({ theme }) => theme.space[6]};
+  min-height: min(820px, calc(100vh - 68px));
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
+    min-height: 0;
     gap: 0;
-    padding-top: ${({ theme }) => theme.space[6]};
   }
 `
 
 const HeroText = styled.div`
   align-self: center;
-  padding-bottom: ${({ theme }) => theme.space[9]};
+  padding: ${({ theme }) => theme.space[9]} 0;
 
   @media (max-width: 900px) {
     order: 2;
-    padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[8]};
-  }
-
-  /* Phones: the name comes first, the portrait follows. */
-  @media (max-width: 720px) {
-    order: 1;
-    padding: ${({ theme }) => theme.space[2]} 0 ${({ theme }) => theme.space[7]};
+    padding: ${({ theme }) => theme.space[6]} 0 ${({ theme }) => theme.space[8]};
   }
 `
 
 const pulse = keyframes`
   0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
-  70% { box-shadow: 0 0 0 7px rgba(79, 70, 229, 0); }
+  70% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
   100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
 `
 
@@ -86,17 +74,20 @@ const Eyebrow = styled.p`
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 ${({ theme }) => theme.space[5]};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
+  margin: 0 0 ${({ theme }) => theme.space[6]};
+  padding: 7px 16px 7px 12px;
+  border: 1px solid ${({ theme }) => theme.color.border};
+  border-radius: ${({ theme }) => theme.radius.pill};
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: ${({ theme }) => theme.shadow.sm};
+  font-size: 14px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: ${({ theme }) => theme.color.text[2]};
 
   span {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: ${({ theme }) => theme.color.accent};
     animation: ${pulse} 2.4s ease-out infinite;
@@ -105,398 +96,331 @@ const Eyebrow = styled.p`
 
 const Name = styled.h1`
   margin: 0;
-  font-size: clamp(64px, 9.5vw, 144px);
-  font-weight: 330;
-  letter-spacing: -0.04em;
-  line-height: 0.88;
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
   color: ${({ theme }) => theme.color.text[1]};
-  /* Optical size pinned to the display cut, whatever the rendered size. */
-  font-variation-settings: 'opsz' 144;
 `
 
-const Statement = styled.p`
+const Role = styled.p`
   margin: ${({ theme }) => theme.space[5]} 0 0;
-  max-width: 30ch;
   font-family: ${({ theme }) => theme.font.display};
-  font-size: clamp(24px, 2.6vw, 36px);
-  font-weight: 350;
-  letter-spacing: -0.015em;
-  line-height: 1.18;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   color: ${({ theme }) => theme.color.text[1]};
-  text-wrap: balance;
 
   em {
-    color: ${({ theme }) => theme.color.accent};
+    font-style: normal;
+    background: linear-gradient(90deg, ${({ theme }) => theme.color.accent} 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 `
 
 const Intro = styled.p`
   margin: ${({ theme }) => theme.space[5]} 0 0;
-  font-size: 17px;
+  font-size: 18.5px;
   line-height: 1.65;
   color: ${({ theme }) => theme.color.text[2]};
-  max-width: 56ch;
+  max-width: 54ch;
   text-wrap: pretty;
 
   @media (max-width: 640px) {
-    font-size: 16px;
+    font-size: 17px;
   }
 `
 
 const Ctas = styled.div`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: ${({ theme }) => theme.space[3]};
   margin-top: ${({ theme }) => theme.space[6]};
-`
-
-// Quiet text links after the two real buttons.
-const TextLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 6px;
-  font-size: 15px;
-  font-weight: 500;
-  color: ${({ theme }) => theme.color.text[1]};
-  text-decoration: underline;
-  text-decoration-color: ${({ theme }) => theme.color.borderStrong};
-  text-underline-offset: 5px;
-  transition: text-decoration-color 0.18s ease, color 0.18s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.color.accent};
-    text-decoration-color: currentColor;
-  }
 `
 
 const Stats = styled.dl`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.space[5]};
   margin: ${({ theme }) => theme.space[7]} 0 0;
-  max-width: 600px;
-  border-top: 1px solid ${({ theme }) => theme.color.text[1]};
-
-  div {
-    display: flex;
-    flex-direction: column;
-    padding: ${({ theme }) => theme.space[3]} ${({ theme }) => theme.space[4]} 0 0;
-  }
-
-  div + div {
-    padding-left: ${({ theme }) => theme.space[4]};
-    border-left: 1px solid ${({ theme }) => theme.color.border};
-  }
+  padding-top: ${({ theme }) => theme.space[5]};
+  border-top: 1px solid ${({ theme }) => theme.color.border};
+  max-width: 560px;
 
   dt {
     order: 2;
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: 11.5px;
-    line-height: 1.45;
+    font-size: 13.5px;
+    line-height: 1.4;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
   dd {
     order: 1;
-    margin: 0 0 6px;
+    margin: 0 0 4px;
     font-family: ${({ theme }) => theme.font.display};
-    font-size: clamp(40px, 4vw, 56px);
-    font-weight: 330;
+    font-size: clamp(34px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
     line-height: 1;
     color: ${({ theme }) => theme.color.text[1]};
   }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 480px) {
+    gap: ${({ theme }) => theme.space[3]};
+  }
 `
 
-// Portrait column: a paper plate exactly as wide as the cut-out, so the
-// photo's straight left, right and bottom edges sit on the plate's own edges
-// and never read as a cut. The image keeps its natural 1010:1146 ratio.
-const PortraitCol = styled.figure`
+// Portrait column: an arch of accent gradient behind a background-removed
+// cut-out, bleeding off the bottom edge of the hero.
+const PortraitCol = styled.div`
   position: relative;
-  margin: 0;
-  justify-self: end;
-  width: 100%;
-  max-width: 480px;
+  align-self: stretch;
+  min-height: 600px;
 
   @media (max-width: 900px) {
     order: 1;
-    justify-self: center;
-    max-width: 400px;
-  }
-
-  @media (max-width: 720px) {
-    order: 2;
-    max-width: 240px;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    margin-top: ${({ theme }) => theme.space[6]};
   }
 `
 
-const Plate = styled.div`
-  position: relative;
-  overflow: hidden;
-  padding-top: 9%;
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-bottom: none;
-  border-radius: 240px 240px 0 0;
+const Arch = styled.div`
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 92%;
+  height: 78%;
+  border-radius: 999px 999px 0 0;
   background:
-    radial-gradient(70% 55% at 50% 38%, ${({ theme }) => theme.color.accentSoft} 0%, transparent 75%),
-    ${({ theme }) => theme.color.band};
+    radial-gradient(60% 50% at 30% 20%, ${({ theme }) => theme.color.meshCyan}aa 0%, transparent 70%),
+    radial-gradient(70% 60% at 80% 30%, ${({ theme }) => theme.color.meshViolet} 0%, transparent 70%),
+    linear-gradient(180deg, #6d63f0 0%, ${({ theme }) => theme.color.accent} 100%);
+  box-shadow: 0 40px 120px -30px rgba(79, 70, 229, 0.55);
+
+  /* Inner ring for depth. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 18px 18px 0;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: none;
+  }
 `
 
 const portraitIn = keyframes`
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translate(-50%, 40px) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 `
 
 const Portrait = styled.img`
+  animation: ${portraitIn} 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
   display: block;
-  width: 100%;
-  height: auto;
-  animation: ${portraitIn} 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  width: auto;
+  height: 92%;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(10, 11, 18, 0.25));
+
+  @media (max-width: 900px) {
+    position: relative;
+    left: auto;
+    transform: none;
+    height: auto;
+    width: min(88vw, 420px);
+    animation-name: none;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
 `
 
-const Caption = styled.figcaption`
-  display: flex;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.space[3]};
-  padding: 10px 0 14px;
-  border-top: 1px solid ${({ theme }) => theme.color.text[1]};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  color: ${({ theme }) => theme.color.text[3]};
-`
-
-// The "model card": a few facts in a spec-sheet layout, overlapping the plate.
-// The positioned box is the Reveal wrapper itself, so its entrance transform
-// never changes what the card is positioned against.
-const CardSlot = styled(Reveal)`
+const NowCard = styled.div`
   position: absolute;
-  left: -56px;
-  bottom: 88px;
+  left: -8px;
+  bottom: 56px;
   z-index: 2;
-  width: 272px;
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[3]};
+  padding: 12px 16px;
+  border-radius: ${({ theme }) => theme.radius.md};
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid ${({ theme }) => theme.color.border};
+  box-shadow: ${({ theme }) => theme.shadow.lg};
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: ${({ theme }) => theme.color.text[2]};
 
-  @media (max-width: 1100px) {
-    left: -24px;
+  strong {
+    display: block;
+    font-size: 14.5px;
+    color: ${({ theme }) => theme.color.text[1]};
+  }
+
+  i {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: ${({ theme }) => theme.color.accent};
+    color: ${({ theme }) => theme.color.onAccent};
+    font-style: normal;
+    font-weight: 700;
+    font-size: 13px;
   }
 
   @media (max-width: 900px) {
-    left: auto;
-    right: -12px;
-    bottom: 64px;
-    width: 236px;
-  }
-
-  @media (max-width: 480px) {
-    display: none;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    white-space: nowrap;
   }
 `
 
-const ModelCard = styled.div`
-  border: 1px solid ${({ theme }) => theme.color.borderStrong};
-  border-radius: ${({ theme }) => theme.radius.md};
-  background: ${({ theme }) => theme.color.surface};
-  box-shadow: ${({ theme }) => theme.shadow.lg};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 11.5px;
-  line-height: 1.45;
+// ---- Flagship (the one dark section) -------------------------------------
 
-  p {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0;
-    padding: 8px 12px;
-    border-bottom: 1px solid ${({ theme }) => theme.color.border};
-    color: ${({ theme }) => theme.color.text[1]};
-    font-weight: 500;
+const Dark = styled.section`
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: ${({ theme }) => theme.space[10]} 0;
+  background: ${({ theme }) => theme.color.dark.bg};
+  color: ${({ theme }) => theme.color.dark.text1};
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(50% 60% at 85% 0%, rgba(79, 70, 229, 0.45) 0%, transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(103, 232, 249, 0.12) 0%, transparent 70%);
   }
 
-  p span {
-    display: inline-flex;
-    gap: 4px;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 80%);
   }
 
-  p i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.color.border};
-  }
-
-  p i:first-child {
-    background: ${({ theme }) => theme.color.accent};
-  }
-
-  dl {
-    margin: 0;
-    padding: 8px 12px 10px;
-  }
-
-  dl div {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 8px;
-    padding: 3px 0;
-  }
-
-  dt {
-    color: ${({ theme }) => theme.color.text[3]};
-  }
-
-  dd {
-    margin: 0;
-    color: ${({ theme }) => theme.color.text[1]};
+  @media (max-width: 760px) {
+    padding: ${({ theme }) => theme.space[8]} 0;
   }
 `
 
-// ---- Flagship -------------------------------------------------------------
-
-const FlagGrid = styled.div`
+const FlagHead = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: ${({ theme }) => theme.space[8]};
-  align-items: start;
+  align-items: end;
 
-  @media (max-width: 1000px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: ${({ theme }) => theme.space[7]};
+    gap: ${({ theme }) => theme.space[6]};
   }
-`
-
-const FlagEyebrow = styled.p`
-  margin: 0 0 ${({ theme }) => theme.space[4]};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: ${({ theme }) => theme.color.accent};
 `
 
 const FlagName = styled.h2`
   margin: 0;
-  font-size: clamp(60px, 8.4vw, 128px);
-  font-weight: 330;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  font-variation-settings: 'opsz' 144;
-  color: ${({ theme }) => theme.color.text[1]};
+  font-size: clamp(52px, 8vw, 104px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  color: ${({ theme }) => theme.color.dark.text1};
 `
 
 const FlagPitch = styled.p`
   margin: ${({ theme }) => theme.space[5]} 0 0;
-  font-family: ${({ theme }) => theme.font.display};
-  font-size: clamp(20px, 1.8vw, 24px);
-  font-weight: 350;
-  line-height: 1.4;
-  color: ${({ theme }) => theme.color.text[1]};
-  max-width: 34ch;
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.55;
+  color: ${({ theme }) => theme.color.dark.text2};
+  max-width: 50ch;
   text-wrap: pretty;
 `
 
-// Spec-sheet facts: mono label, value, hairline between rows.
 const Facts = styled.dl`
-  margin: ${({ theme }) => theme.space[6]} 0 0;
-  border-top: 1px solid ${({ theme }) => theme.color.text[1]};
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border-radius: ${({ theme }) => theme.radius.lg};
+  overflow: hidden;
+  border: 1px solid ${({ theme }) => theme.color.dark.border};
+  background: ${({ theme }) => theme.color.dark.border};
 
   div {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: ${({ theme }) => theme.space[4]};
-    padding: 11px 0;
-    border-bottom: 1px solid ${({ theme }) => theme.color.borderStrong};
+    padding: ${({ theme }) => theme.space[4]} ${({ theme }) => theme.space[5]};
+    background: ${({ theme }) => theme.color.dark.surface};
   }
 
   dt {
     font-family: ${({ theme }) => theme.font.mono};
     font-size: 11.5px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    line-height: 1.9;
-    color: ${({ theme }) => theme.color.text[3]};
+    letter-spacing: 0.1em;
+    color: ${({ theme }) => theme.color.dark.text3};
   }
 
   dd {
-    margin: 0;
+    margin: 6px 0 0;
     font-size: 15px;
     font-weight: 500;
-    line-height: 1.5;
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-`
-
-const FlagCta = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: ${({ theme }) => theme.space[3]};
-  margin-top: ${({ theme }) => theme.space[6]};
-`
-
-const Note = styled.p`
-  margin: ${({ theme }) => theme.space[3]} 0 0;
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
-  color: ${({ theme }) => theme.color.text[3]};
-`
-
-const FlagFigure = styled.figure`
-  margin: 0;
-
-  > div {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid ${({ theme }) => theme.color.borderStrong};
-    border-radius: ${({ theme }) => theme.radius.lg};
-    box-shadow: ${({ theme }) => theme.shadow.lg};
-    background: ${({ theme }) => theme.color.surface};
+    line-height: 1.4;
+    color: ${({ theme }) => theme.color.dark.text1};
   }
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-  }
-
-  figcaption {
-    margin-top: ${({ theme }) => theme.space[3]};
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: ${({ theme }) => theme.color.text[3]};
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
   }
 `
 
 const FlowLabel = styled.p`
-  margin: ${({ theme }) => theme.space[9]} 0 ${({ theme }) => theme.space[4]};
+  margin: ${({ theme }) => theme.space[9]} 0 ${({ theme }) => theme.space[5]};
   font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 12.5px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: ${({ theme }) => theme.color.text[1]};
+  letter-spacing: 0.12em;
+  color: ${({ theme }) => theme.color.dark.text3};
 
   @media (max-width: 760px) {
     margin-top: ${({ theme }) => theme.space[7]};
   }
 `
 
-// The four steps of a call as a pipeline: columns between hairlines, each
-// with a mono step number and an arrow to the next.
 const Flow = styled.ol`
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid ${({ theme }) => theme.color.text[1]};
-  border-bottom: 1px solid ${({ theme }) => theme.color.borderStrong};
+  gap: ${({ theme }) => theme.space[4]};
   counter-reset: step;
 
   @media (max-width: 900px) {
@@ -510,11 +434,16 @@ const Flow = styled.ol`
 
 const Step = styled.li`
   position: relative;
-  padding: ${({ theme }) => theme.space[5]} ${({ theme }) => theme.space[5]} ${({ theme }) => theme.space[6]};
+  padding: ${({ theme }) => theme.space[5]};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  border: 1px solid ${({ theme }) => theme.color.dark.border};
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
   counter-increment: step;
+  transition: border-color 0.3s ease, transform 0.35s ${({ theme }) => theme.ease.out};
 
-  & + & {
-    border-left: 1px solid ${({ theme }) => theme.color.borderStrong};
+  &:hover {
+    border-color: rgba(139, 133, 255, 0.5);
+    transform: translateY(-3px);
   }
 
   &::before {
@@ -522,29 +451,27 @@ const Step = styled.li`
     display: block;
     margin-bottom: ${({ theme }) => theme.space[5]};
     font-family: ${({ theme }) => theme.font.mono};
-    font-size: 12px;
-    color: ${({ theme }) => theme.color.accent};
+    font-size: 13px;
+    color: ${({ theme }) => theme.color.dark.accent};
   }
 
-  /* Arrow to the next step on wide screens. */
+  /* Connector to the next step on wide screens. */
   &:not(:last-child)::after {
-    content: '→';
+    content: '';
     position: absolute;
-    top: 20px;
-    right: 16px;
-    font-family: ${({ theme }) => theme.font.mono};
-    font-size: 13px;
-    color: ${({ theme }) => theme.color.text[3]};
+    top: 30px;
+    right: -17px;
+    width: 18px;
+    height: 1px;
+    background: rgba(139, 133, 255, 0.6);
   }
 
   strong {
     display: block;
     font-family: ${({ theme }) => theme.font.display};
-    font-size: 22px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    color: ${({ theme }) => theme.color.text[1]};
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    color: ${({ theme }) => theme.color.dark.text1};
   }
 
   span {
@@ -552,49 +479,47 @@ const Step = styled.li`
     margin-top: ${({ theme }) => theme.space[2]};
     font-size: 14.5px;
     line-height: 1.55;
-    color: ${({ theme }) => theme.color.text[2]};
+    color: ${({ theme }) => theme.color.dark.text2};
   }
 
   @media (max-width: 900px) {
-    &:nth-child(3) {
-      border-left: none;
-    }
-
-    &:nth-child(n + 3) {
-      border-top: 1px solid ${({ theme }) => theme.color.borderStrong};
-    }
-
     &:not(:last-child)::after {
       display: none;
     }
   }
 
-  @media (max-width: 520px) {
-    & + & {
-      border-left: none;
-      border-top: 1px solid ${({ theme }) => theme.color.borderStrong};
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
     }
   }
 `
 
-const FlagTags = styled.div`
-  margin-top: ${({ theme }) => theme.space[5]};
+const FlagFoot = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.space[5]};
+  margin-top: ${({ theme }) => theme.space[7]};
+  padding-top: ${({ theme }) => theme.space[6]};
+  border-top: 1px solid ${({ theme }) => theme.color.dark.border};
+`
+
+const FlagCta = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[4]};
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: ${({ theme }) => theme.color.dark.text3};
+  }
 `
 
 // ---- Work ---------------------------------------------------------------
-
-const HeadRow = styled(SectionHead)`
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.space[6]};
-  flex-wrap: wrap;
-
-  ${SectionIntro} {
-    margin: 0;
-    max-width: 42ch;
-  }
-`
 
 const Bento = styled.ul`
   display: grid;
@@ -629,7 +554,7 @@ const Grid4 = styled.ul`
     height: 100%;
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1080px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -638,41 +563,66 @@ const Grid4 = styled.ul`
   }
 `
 
-// ---- Stack --------------------------------------------------------------
+const HeadRow = styled(SectionHead)`
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.space[6]};
+  flex-wrap: wrap;
 
-// A spec table: serif group name on the left, chips on the right.
-const StackTable = styled.div`
-  border-top: 1px solid ${({ theme }) => theme.color.text[1]};
+  ${SectionIntro} {
+    margin: 0;
+    max-width: 44ch;
+  }
 `
 
-const StackRow = styled.div`
+// ---- Stack --------------------------------------------------------------
+
+const StackGrid = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-  gap: ${({ theme }) => theme.space[5]};
-  align-items: baseline;
-  padding: ${({ theme }) => theme.space[5]} 0;
-  border-bottom: 1px solid ${({ theme }) => theme.color.border};
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.space[4]};
+
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+const StackCard = styled.div`
+  height: 100%;
+  padding: ${({ theme }) => theme.space[5]};
+  background: ${({ theme }) => theme.color.surface};
+  border: 1px solid ${({ theme }) => theme.color.border};
+  border-radius: ${({ theme }) => theme.radius.lg};
+
+  h3 {
+    margin: 0 0 ${({ theme }) => theme.space[4]};
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: ${({ theme }) => theme.color.text[1]};
+  }
+`
+
+const LearningRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[3]};
+  margin-top: ${({ theme }) => theme.space[6]};
 
   h3 {
     margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: ${({ theme }) => theme.space[3]};
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: ${({ theme }) => theme.color.text[1]};
-  }
-
-  h3 small {
     font-family: ${({ theme }) => theme.font.mono};
-    font-size: 11.5px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     color: ${({ theme }) => theme.color.text[3]};
-  }
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    gap: ${({ theme }) => theme.space[3]};
   }
 `
 
@@ -693,18 +643,15 @@ const AboutGrid = styled.div`
 const Prose = styled.div`
   p {
     margin: 0 0 ${({ theme }) => theme.space[5]};
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.75;
     color: ${({ theme }) => theme.color.text[2]};
     text-wrap: pretty;
   }
 
-  /* Opening paragraph as a serif lede. */
   p:first-child {
-    font-family: ${({ theme }) => theme.font.display};
-    font-size: clamp(21px, 1.9vw, 25px);
-    font-weight: 350;
-    line-height: 1.5;
+    font-size: 21px;
+    line-height: 1.6;
     color: ${({ theme }) => theme.color.text[1]};
   }
 
@@ -717,7 +664,7 @@ const ContactList = styled.ul`
   list-style: none;
   margin: ${({ theme }) => theme.space[6]} 0 0;
   padding: 0;
-  border-top: 1px solid ${({ theme }) => theme.color.text[1]};
+  border-top: 1px solid ${({ theme }) => theme.color.border};
 
   li {
     display: flex;
@@ -725,7 +672,7 @@ const ContactList = styled.ul`
     gap: ${({ theme }) => theme.space[3]};
     padding: ${({ theme }) => theme.space[3]} 0;
     border-bottom: 1px solid ${({ theme }) => theme.color.border};
-    font-size: 15px;
+    font-size: 15.5px;
     color: ${({ theme }) => theme.color.text[2]};
     min-width: 0;
   }
@@ -743,7 +690,6 @@ const ContactList = styled.ul`
 export function Home() {
   useDocumentMeta(site.meta.homeTitle, site.meta.homeDescription)
   const f = flagship.copy
-  const h = site.hero
 
   return (
     <>
@@ -754,43 +700,42 @@ export function Home() {
               <Reveal>
                 <Eyebrow>
                   <span aria-hidden="true" />
-                  {h.eyebrow}
+                  {site.hero.eyebrow}
                 </Eyebrow>
-                <Name id="hero-name">{h.name}</Name>
               </Reveal>
-              <Reveal delay={90}>
-                <Statement>
-                  <Emph text={h.statement} />
-                </Statement>
+              <Reveal delay={60}>
+                <Name id="hero-name">{site.hero.name}</Name>
+                <Role>
+                  <em>AI Engineer</em> &amp; Full-Stack Developer
+                </Role>
+              </Reveal>
+              <Reveal delay={120}>
+                <Intro>{site.hero.intro}</Intro>
               </Reveal>
               <Reveal delay={180}>
-                <PromptLine label={h.prompt.label} question={h.prompt.question} answer={h.prompt.answer} />
-                <Intro>{h.intro}</Intro>
-              </Reveal>
-              <Reveal delay={260}>
                 <Ctas>
                   <Button as={Link} to="/#work">
-                    {h.viewWork}
+                    {site.hero.viewWork}
                     <ArrowIcon />
                   </Button>
                   <Button as={Link} to="/resume" $variant="secondary">
-                    {h.resume}
+                    {site.hero.resume}
                   </Button>
-                  <TextLink href={social.github.url} target="_blank" rel="noreferrer">
-                    <GitHubIcon size={16} />
-                    {h.github}
+                  <Button href={social.github.url} target="_blank" rel="noreferrer" $variant="secondary">
+                    <GitHubIcon />
+                    {site.hero.github}
                     {newTab}
-                  </TextLink>
-                  <TextLink href={social.linkedin.url} target="_blank" rel="noreferrer">
-                    <LinkedInIcon size={16} />
-                    {h.linkedin}
+                  </Button>
+                  <Button href={social.linkedin.url} target="_blank" rel="noreferrer" $variant="secondary">
+                    <LinkedInIcon />
+                    {site.hero.linkedin}
                     {newTab}
-                  </TextLink>
+                  </Button>
                 </Ctas>
               </Reveal>
-              <Reveal delay={340}>
+              <Reveal delay={240}>
                 <Stats>
-                  {h.stats.map((s) => (
+                  {site.hero.stats.map((s) => (
                     <div key={s.label}>
                       <dt>{s.label}</dt>
                       <dd>{s.value}</dd>
@@ -799,58 +744,39 @@ export function Home() {
                 </Stats>
               </Reveal>
             </HeroText>
-
             <PortraitCol>
-              <Plate>
-                <Portrait
-                  src="/portrait-960.webp"
-                  srcSet="/portrait-560.webp 590w, /portrait-960.webp 1010w"
-                  sizes="(max-width: 720px) 240px, (max-width: 900px) 400px, 480px"
-                  width={1010}
-                  height={1146}
-                  alt={h.portraitAlt}
-                  fetchPriority="high"
-                />
-              </Plate>
-              <Caption>
-                <span>{h.portraitCaption}</span>
-              </Caption>
-              <CardSlot delay={500}>
-                <ModelCard>
-                  <p>
-                    {h.card.title}
-                    <span aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  </p>
-                  <dl>
-                    {h.card.rows.map((r) => (
-                      <div key={r.label}>
-                        <dt>{r.label}</dt>
-                        <dd>{r.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </ModelCard>
-              </CardSlot>
+              <Arch aria-hidden="true" />
+              <Portrait
+                src="/portrait-960.webp"
+                srcSet="/portrait-560.webp 590w, /portrait-960.webp 1010w"
+                sizes="(max-width: 900px) 88vw, 480px"
+                width={1010}
+                height={1146}
+                alt={site.hero.portraitAlt}
+                fetchPriority="high"
+              />
+              <NowCard>
+                <i aria-hidden="true">AI</i>
+                <span>
+                  <strong>Now · OnCallOps</strong>
+                  Multi-tenant AI voice agent
+                </span>
+              </NowCard>
             </PortraitCol>
           </HeroGrid>
         </Container>
       </Hero>
 
-      <Section $band id="work" aria-labelledby="flagship-title">
+      <Dark id="work" aria-labelledby="flagship-title">
         <Container>
-          <Reveal>
-            <SectionMark index={site.flagship.index} label={site.flagship.label} note={site.flagship.eyebrow} />
-          </Reveal>
-          <FlagGrid>
+          <FlagHead>
             <Reveal>
-              <FlagEyebrow>{f.category}</FlagEyebrow>
+              <SectionEyebrow $dark>{site.flagship.eyebrow}</SectionEyebrow>
               <FlagName id="flagship-title">{flagship.name}</FlagName>
               <FlagPitch>{f.pitch}</FlagPitch>
-              {f.facts && (
+            </Reveal>
+            {f.facts && (
+              <Reveal delay={100}>
                 <Facts>
                   {f.facts.map((fact) => (
                     <div key={fact.label}>
@@ -859,65 +785,57 @@ export function Home() {
                     </div>
                   ))}
                 </Facts>
-              )}
-              <FlagCta>
-                <Button as={Link} to={`/projects/${flagship.slug}`} $variant="ink">
-                  {site.flagship.readCaseStudy}
-                  <ArrowIcon />
-                </Button>
-                {projectLinks.oncallops.live && (
-                  <Button href={projectLinks.oncallops.live} target="_blank" rel="noopener noreferrer" $variant="secondary">
-                    {site.flagship.visitProduct}
-                    {newTab}
-                    <ArrowIcon />
-                  </Button>
-                )}
-              </FlagCta>
-              <Note>{site.flagship.privateNote}</Note>
-            </Reveal>
-            <Reveal delay={120}>
-              <FlagFigure>
-                <div>
-                  <ProjectMedia project={flagship} sizes="(max-width: 1000px) 100vw, 680px" />
-                </div>
-                <figcaption>{site.flagship.figCaption}</figcaption>
-              </FlagFigure>
-            </Reveal>
-          </FlagGrid>
+              </Reveal>
+            )}
+          </FlagHead>
 
           <FlowLabel id="flow-label">{site.flagship.flowLabel}</FlowLabel>
           <Flow aria-labelledby="flow-label">
             {site.flagship.flow.map((step, i) => (
               <Step key={step.title}>
-                <Reveal delay={i * 90}>
+                <Reveal delay={i * 80}>
                   <strong>{step.title}</strong>
                   <span>{step.text}</span>
                 </Reveal>
               </Step>
             ))}
           </Flow>
-          <FlagTags>
-            <TechTags tech={flagship.tech} label={site.project.techStack} />
-          </FlagTags>
+
+          <FlagFoot>
+            <TechTags tech={flagship.tech} label={site.project.techStack} dark />
+            <FlagCta>
+              <p>{site.flagship.privateNote}</p>
+              <Button as={Link} to={`/projects/${flagship.slug}`} $variant="inverse">
+                {site.flagship.readCaseStudy}
+                <ArrowIcon />
+              </Button>
+              {projectLinks.oncallops.live && (
+                <Button href={projectLinks.oncallops.live} target="_blank" rel="noopener noreferrer" $variant="ghostDark">
+                  {site.flagship.visitProduct}
+                  <ArrowIcon />
+                </Button>
+              )}
+            </FlagCta>
+          </FlagFoot>
         </Container>
-      </Section>
+      </Dark>
 
       <Section aria-labelledby="ai-title">
         <Container>
           <Reveal>
-            <SectionMark index={site.work.aiIndex} label={site.work.aiEyebrow} note={`${aiProjects.length} projects`} />
             <HeadRow>
-              <SectionTitle id="ai-title">
-                <Emph text={site.work.aiTitle} />
-              </SectionTitle>
+              <div>
+                <SectionEyebrow>{site.work.aiEyebrow}</SectionEyebrow>
+                <SectionTitle id="ai-title">{site.work.aiTitle}</SectionTitle>
+              </div>
               <SectionIntro>{site.work.aiIntro}</SectionIntro>
             </HeadRow>
           </Reveal>
           <Bento>
             {aiProjects.map((p, i) => (
               <li key={p.slug}>
-                <Reveal delay={i === 0 ? 0 : (i - 1) * 100}>
-                  <ProjectCard project={p} size={i === 0 ? 'feature' : 'standard'} index={`${site.work.aiIndex}.${i + 1}`} />
+                <Reveal delay={i === 0 ? 0 : (i - 1) * 90}>
+                  <ProjectCard project={p} size={i === 0 ? 'feature' : 'standard'} />
                 </Reveal>
               </li>
             ))}
@@ -928,23 +846,19 @@ export function Home() {
       <Section $band aria-labelledby="more-title">
         <Container>
           <Reveal>
-            <SectionMark
-              index={site.work.moreIndex}
-              label={site.work.moreEyebrow}
-              note={`${fullstackProjects.length} projects`}
-            />
             <HeadRow>
-              <SectionTitle id="more-title">
-                <Emph text={site.work.moreTitle} />
-              </SectionTitle>
+              <div>
+                <SectionEyebrow>{site.work.moreEyebrow}</SectionEyebrow>
+                <SectionTitle id="more-title">{site.work.moreTitle}</SectionTitle>
+              </div>
               <SectionIntro>{site.work.moreIntro}</SectionIntro>
             </HeadRow>
           </Reveal>
           <Grid4>
             {fullstackProjects.map((p, i) => (
               <li key={p.slug}>
-                <Reveal delay={i * 80}>
-                  <ProjectCard project={p} size="compact" index={`${site.work.moreIndex}.${i + 1}`} />
+                <Reveal delay={i * 70}>
+                  <ProjectCard project={p} size="compact" />
                 </Reveal>
               </li>
             ))}
@@ -955,21 +869,16 @@ export function Home() {
       <Section id="stack" aria-labelledby="stack-title">
         <Container>
           <Reveal>
-            <SectionMark index={site.stack.index} label={site.stack.eyebrow} />
             <SectionHead>
-              <SectionTitle id="stack-title">
-                <Emph text={site.stack.title} />
-              </SectionTitle>
+              <SectionEyebrow>{site.stack.eyebrow}</SectionEyebrow>
+              <SectionTitle id="stack-title">{site.stack.title}</SectionTitle>
             </SectionHead>
           </Reveal>
           <Reveal delay={80}>
-            <StackTable>
-              {skillGroups.map((group, i) => (
-                <StackRow key={group.category}>
-                  <h3>
-                    <small aria-hidden="true">{String(i + 1).padStart(2, '0')}</small>
-                    {site.stack.groups[group.category]}
-                  </h3>
+            <StackGrid>
+              {skillGroups.map((group) => (
+                <StackCard key={group.category}>
+                  <h3>{site.stack.groups[group.category]}</h3>
                   <TagList>
                     {group.skills.map((s) => (
                       <li key={s}>
@@ -977,36 +886,29 @@ export function Home() {
                       </li>
                     ))}
                   </TagList>
-                </StackRow>
+                </StackCard>
               ))}
-              <StackRow>
-                <h3>
-                  <small aria-hidden="true">→</small>
-                  {site.stack.learning}
-                </h3>
-                <TagList>
-                  {learning.map((item) => (
-                    <li key={item}>
-                      <Tag $status>{item}</Tag>
-                    </li>
-                  ))}
-                </TagList>
-              </StackRow>
-            </StackTable>
+            </StackGrid>
+            <LearningRow>
+              <h3>{site.stack.learning}</h3>
+              <TagList>
+                {learning.map((item) => (
+                  <li key={item}>
+                    <Tag $status>{item}</Tag>
+                  </li>
+                ))}
+              </TagList>
+            </LearningRow>
           </Reveal>
         </Container>
       </Section>
 
-      <Section id="about" aria-labelledby="about-title">
+      <Section $band id="about" aria-labelledby="about-title">
         <Container>
-          <Reveal>
-            <SectionMark index={site.about.index} label={site.about.eyebrow} />
-          </Reveal>
           <AboutGrid>
             <Reveal>
-              <SectionTitle id="about-title">
-                <Emph text={site.about.title} />
-              </SectionTitle>
+              <SectionEyebrow>{site.about.eyebrow}</SectionEyebrow>
+              <SectionTitle id="about-title">{site.about.title}</SectionTitle>
               <ContactList aria-label={site.about.contactTitle}>
                 <li>
                   <PinIcon />

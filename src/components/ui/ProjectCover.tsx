@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 // Designed cover for a project without an English public screenshot (a
 // members-only app, an empty-state home page, or a site that still renders
-// Chinese). Product name and tagline over an accent wash with a faint dot grid and
+// Chinese). Product name and tagline over a soft mesh with a faint grid and
 // one icon tile. Never a fake UI.
 
 export type Motif = 'voice' | 'weather' | 'book' | 'chat' | 'route' | 'games' | 'cards' | 'video'
@@ -94,15 +94,20 @@ const Frame = styled.div`
   isolation: isolate;
   /* Sizes below scale with the cover itself, not the viewport. */
   container-type: inline-size;
-  background: linear-gradient(160deg, ${({ theme }) => theme.color.accentSoft} 0%, ${({ theme }) => theme.color.surface} 100%);
+  background:
+    radial-gradient(60% 80% at 100% 0%, ${({ theme }) => theme.color.meshViolet}55 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, ${({ theme }) => theme.color.meshCyan}55 0%, transparent 60%),
+    linear-gradient(160deg, ${({ theme }) => theme.color.accentSoft} 0%, ${({ theme }) => theme.color.surface} 100%);
 
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(${({ theme }) => theme.color.accentBorder} 1px, transparent 1px);
-    background-size: 16px 16px;
+    background-image:
+      linear-gradient(${({ theme }) => theme.color.accentBorder}66 1px, transparent 1px),
+      linear-gradient(90deg, ${({ theme }) => theme.color.accentBorder}66 1px, transparent 1px);
+    background-size: 32px 32px;
     mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
   }
 `
@@ -130,17 +135,16 @@ const Tile = styled.span`
 
 const Name = styled.span`
   font-family: ${({ theme }) => theme.font.display};
-  font-size: clamp(22px, 10cqw, 54px);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-size: clamp(20px, 9cqw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Tagline = styled.span`
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: clamp(11px, 2.6cqw, 13.5px);
-  font-weight: 500;
+  font-size: clamp(11.5px, 3cqw, 15px);
+  font-weight: 600;
   color: ${({ theme }) => theme.color.accentHover};
 `
 

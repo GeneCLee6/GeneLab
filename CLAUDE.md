@@ -19,14 +19,14 @@ Vite + styled-components). Single owner, static content, no backend.
 
 ## Current status
 
-**Round 9** (December 2026) gave the site an editorial look — serif display
-type on warm paper, mono engineering details, numbered sections — for Gene's
-Junior AI Engineer job search in Melbourne. See `DESIGN.md` for the system.
+**Round 7** (December 2026) replaced the dark theme with a bright, clean,
+light design and restructured the site for Gene's Junior AI Engineer job
+search in Melbourne. See `DESIGN.md` for the system.
 
-- **Home** (`/`) — hero (very large serif name, positioning, typed
-  prompt → answer, background-removed half-body portrait on an arch plate
-  with a "model card", View work / Resume / GitHub / LinkedIn, three stats),
-  **flagship** OnCallOps (team, commercial; product site, no repo), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
+- **Home** (`/`) — hero (very large name, positioning, background-removed
+  half-body portrait on an accent arch, View work / Resume / GitHub /
+  LinkedIn, three stats), **flagship** OnCallOps on the one dark section
+  (team, commercial; no public links), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
   projects** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk), stack, about
   + contact.
 - **Case studies** (`/projects/:slug`) — problem, approach, hardest part,

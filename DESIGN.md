@@ -1,128 +1,119 @@
 # DESIGN.md — Visual Design System
 
-The spec for what is built. Round 9 replaced round 8's "bold" look (very
-heavy sans display, mesh glows, one dark section) after the owner's feedback
-that it read like a school project. Earlier rounds are in the git history.
+The spec for what is built. Round 8 reworked round 7's light design after the
+owner's feedback that it looked too plain; this file was rewritten to match.
+Earlier rounds are in the git history.
 
 ## 1. Direction
 
-**Editorial, with an engineer's notebook underneath.** Warm off-white paper,
-near-black ink, one indigo accent. A refined serif carries the big moments
-(the name, section titles, project names); a clean sans carries reading; a
-monospace carries the small engineering details — section indices
-(`02 — Selected AI work`), card indices (`02.1`), labels, figures, the spec
-tables. Thin rules do the structural work; shadows are rare and soft.
+**Bright, bold, confident.** A white page carried by very large display type,
+near-black ink, one saturated indigo accent, a soft violet/cyan mesh and faint
+grid behind the hero, and exactly **one dark section** (the OnCallOps
+flagship) for contrast. The feel aims at a senior engineer's portfolio —
+calm, premium, readable — not a template.
 
-The AI flavour is quiet and literal: a typed `prompt → answer` exchange in the
-hero, a small "model card" beside the portrait, a faint dot grid (graph paper
-or a field of tokens), spec-sheet tables. Light is the only theme. English
+Light is the only page theme; there is no dark toggle. The site is English
 only.
 
 ### Deliberately avoided
 
-- Neon, glows, gradients on text, stock AI imagery, fake UI standing in for
-  a screenshot.
-- More than one accent hue. Technology tags are neutral; only AI/LLM tags take
-  the accent tint.
-- Gimmicky motion: no parallax, no cursor effects, no carousel.
+- Fake UI standing in for content (mock dashboards, terminals). Designed
+  covers show a product name, tagline and one icon tile — nothing that
+  pretends to be a screenshot.
+- More than one accent hue. Violet and cyan appear only as low-alpha mesh
+  glows behind content, never as text or UI colour. Technology tags are
+  neutral; only AI/LLM tags take the accent tint.
+- Gimmicky motion: no parallax, no cursor effects, no auto-playing anything
+  except the small pulsing availability dot (stopped under reduced motion via
+  the global rule in `GlobalStyle`).
 - Chinese characters anywhere on the site, including inside screenshots.
 
 ## 2. Colour
 
 All tokens live in `src/theme/theme.ts`. Never hardcode a hex in a component
-(the pulse keyframe and the translucent header mirror token colours at low
-alpha).
+(the few `rgba()` glows in `Home.tsx` mirror token colours at low alpha).
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `bg` | `#FAF8F4` | Warm paper. |
-| `band` | `#F2EFE8` | Alternating band (flagship, more projects, footer), screenshot frames. |
-| `surface` | `#FFFFFF` | Cards, prompt box, model card. |
-| `subtle` | `#EFEBE2` | Hover wash. |
-| `border` / `borderStrong` | `#E2DDD2` / `#CBC4B5` | Hairlines / stronger hairlines, dot grid. |
-| `text.1` | `#17150F` | Ink: headings, primary text, the heavy rules (17.2:1). |
-| `text.2` | `#47443C` | Body (9.2:1; 8.5:1 on `band`). |
-| `text.3` | `#6A665B` | Metadata (5.4:1; 5.0:1 on `band`). |
-| `accent` | `#4F46E5` | The accent (5.9:1 on paper; white on it 6.3:1). |
-| `accentHover` | `#3F37C9` | Hover; accent text on `accentSoft` (6.9:1). |
-| `accentSoft` / `accentBorder` | `#ECEBFB` / `#CFCCF8` | AI tags, cover wash, portrait plate glow. |
+| `bg` / `surface` | `#FFFFFF` | Page and cards. |
+| `band` | `#F6F7FB` | Alternating section band, screenshot wells, footer. |
+| `subtle` | `#F0F2F7` | Hover wash. |
+| `border` / `borderStrong` | `#E3E6EE` / `#C9CEDB` | Hairlines / hover borders. |
+| `text.1` | `#0A0B12` | Headings, primary text (19.6:1). |
+| `text.2` | `#454B5C` | Body (8.7:1). |
+| `text.3` | `#5E6476` | Metadata (5.9:1 white, 5.5:1 `band`). |
+| `accent` | `#4F46E5` | The accent (6.3:1 on white; white on it 6.3:1). |
+| `accentHover` | `#4338CA` | Hover; accent text on `accentSoft` (6.8:1). |
+| `accentSoft` / `accentBorder` | `#EEEDFD` / `#CFCCF8` | AI tags, highlight chips, cover wash. |
+| `meshViolet` / `meshCyan` | `#A78BFA` / `#67E8F9` | Decorative glows only. |
+| `dark.bg` / `dark.surface` | `#0A0D1A` / `#121730` | Flagship section. |
+| `dark.text1/2/3` | `#F5F6FB` / `#B4B9CC` / `#8F95AB` | 17.9 / 9.9 / 6.5:1 on `dark.bg`. |
+| `dark.accent` | `#8B85FF` | Accent on dark (6.4:1). |
 
-Every text pairing clears WCAG AA.
+Every text pairing clears WCAG AA. Shadows are low-alpha ink; primary buttons
+carry a soft accent glow (`shadow.accent`).
 
 ## 3. Type
 
-Self-hosted with `@fontsource-variable/*` (imported in `src/main.tsx`; no
-third-party font requests). All three are SIL Open Font License 1.1.
-
-- **Fraunces** (variable, `opsz` + `wght`, roman and italic) — display. Light
-  weights (330–400), optical size pinned to 144 on the biggest settings.
-  One italic word in accent colour per title (`*word*` markup in
-  `src/content/site.ts`, rendered by `components/ui/Emph.tsx`).
-- **Inter** (variable) — body and UI.
-- **JetBrains Mono** (variable) — indices, labels, tags, figures' captions.
+- **Inter Tight** (600–800) for display — headings, the name, big numbers.
+- **Inter** for body and UI. **JetBrains Mono** (500) for eyebrows and
+  small uppercase labels. Fonts are linked in `index.html`.
 
 | Role | Size | Weight / tracking |
 | --- | --- | --- |
-| Hero name | `clamp(64px, 9.5vw, 144px)` | 330 / −0.04em |
-| Hero statement | `clamp(24px, 2.6vw, 36px)` | 350 |
-| Flagship name | `clamp(60px, 8.4vw, 128px)` | 330 / −0.04em |
-| Footer CTA | `clamp(44px, 7vw, 104px)` | 340 / −0.03em |
-| Case-study title | `clamp(52px, 8vw, 96px)` | 330 |
-| Section title | `clamp(36px, 4.6vw, 64px)` | 380 / −0.022em |
-| Card title | feature to 52px, standard to 36px, compact 25px | 400 |
-| Body / lede | 15–17px sans; serif ledes 20–25px | 400 / 350 |
-| Mono labels | 11.5–13.5px | 500, uppercase +0.08–0.12em where a label |
+| Hero name | `clamp(56px, 9vw, 112px)` | 800 / −0.045em |
+| Flagship name (dark section) | `clamp(52px, 8vw, 104px)` | 800 / −0.055em |
+| Footer CTA | `clamp(40px, 6.4vw, 84px)` | 800 / −0.045em |
+| Case-study title | `clamp(44px, 7vw, 80px)` | 800 / −0.04em |
+| Section title | `clamp(34px, 4.6vw, 56px)` | 700 / −0.035em |
+| Hero role line | `clamp(24px, 3vw, 38px)` | 700, "AI Engineer" in an accent gradient |
+| Card title | 28px (feature up to 40px, compact 21px) | 700 |
+| Body / lede | 15–18.5px | 400 |
+| Eyebrow (mono, uppercase) | 12.5px | 500 / +0.12em, accent tick before |
 
 ## 4. Layout
 
-- Containers: `home` 1280px (48px gutters, 32 under 900, 24 under 640),
-  `prose` 760px, `resume` 840px.
-- Sections: 96px top / 128px bottom, less under 760px. Each home section opens
-  with `SectionMark`: an ink rule with `NN — Label` on the left and a mono
-  note on the right.
-- Home order: hero → 01 flagship (band) → 02 selected AI work → 03 more
-  projects (band) → 04 stack → 05 about → footer CTA (band).
-- **Hero**: 7/5 grid. Left: availability line (mono), name, serif statement,
-  the prompt box, intro, View work / Resume buttons and GitHub / LinkedIn text
-  links, three stats under an ink rule (each figure is checked against the
-  data by a test). Right: the portrait plate, a figure caption, and the model
-  card overlapping the plate's lower left. Between 720 and 900px the portrait
-  moves on top (400px); at 720px and below the text comes first and the
-  portrait follows at 240px, so the name is in the first screen on phones.
-  The model card hides under 480px.
-- **Portrait plate**: an arch-topped `band` panel exactly as wide as the
-  cut-out (`public/portrait-560/960.webp`, 1010×1146, natural ratio,
-  `width: 100%; height: auto`). The photo's straight left, right and bottom
-  edges land on the plate's own edges and the caption rule, so no cut edge
-  shows. Never set a fixed height on it.
-- **Flagship**: 5/7 grid — category, huge serif name, serif pitch, facts as a
-  spec table, "Read the case study" (ink) / product site; right, the product
-  screenshot as Fig. 2. Below, the four steps of a call as a ruled pipeline.
-- **AI projects**: 2 columns; WearCast spans both as the `feature` card.
-- **More projects**: 4 → 2 (1100px) → 1 (600px) columns of `compact` cards.
-- **Stack**: spec table, serif group name left, mono chips right.
+- Containers: `home` 1200px, `prose` 760px, `resume` 840px.
+- Sections: `space[10]` (128px) vertical padding, `space[8]` under 760px.
+- Home order: hero → **flagship (dark)** → AI projects (bento) → more
+  projects (4-up, on `band`) → stack → about + contact (on `band`) → footer
+  CTA.
+- **Hero**: 7/5 grid. Left: availability pill, name, role, intro, four
+  buttons, three stats (each figure is checked against the data by a test).
+  Right: the background-removed portrait (`public/portrait-560/960.webp`,
+  cut out offline with rembg `birefnet-portrait`) standing on an accent
+  gradient arch, bottom of the shirt bleeding to the hero's lower edge, with
+  a small "Now · OnCallOps" card. Under 900px the portrait moves on top at
+  up to 420px wide.
+- **AI projects bento**: 2 columns; the first project (WearCast) spans both as
+  a `feature` card (copy left, large screenshot right); the others are
+  `standard` cards. One column under 760px.
+- **More projects**: 4 → 2 (1080px) → 1 (600px) columns of `compact` cards.
 
 ## 5. Components
 
-- **`Button`** — 4px radius. `primary` (accent), `secondary` (white, strong
-  hairline, ink border on hover), `ink` (near-black). Hover lifts 1px.
-- **`Tag`** — mono chip, 4px radius. Neutral, `$ai` accent-tinted, `$status`
-  dashed with an accent dot.
-- **`SectionMark`** (layout) — the numbered rule above each home section.
-- **`SectionEyebrow`** — mono label with a hairline tick (case-study pages).
-- **`PromptLine`** — `prompt › question` then the answer streaming in word by
-  word, once. The unrevealed words are laid out transparent, so nothing
-  reflows. Screen readers get the plain text; full text at once under reduced
-  motion.
-- **`ProjectCard`** — `feature` / `standard` / `compact`. Screenshot inset in a
-  `band` frame with a dot grid, cropped top-left at 16:10, rising 6px on
-  hover. Then mono index + category, serif title (stretched link over the
-  card), pitch, the README **highlight** in mono behind an accent bar,
-  optional status, tech tags (not on compact), Live / GitHub / Case study.
-- **`ProjectCover`** — designed cover for a project without an English
-  screenshot: name, mono tagline, motif tile on an accent wash with a dot grid.
-- **`Signature`** — the handwritten logo; writes itself in once in the header.
-  `public/favicon.svg` uses the "G" from the same font.
+- **`Button`** — pill. `primary` (accent + glow), `secondary` (white,
+  hairline), `inverse` and `ghostDark` for the dark section. Hover lifts 1px
+  and nudges a trailing icon.
+- **`Tag`** — pill chip. Neutral, `$ai` accent-tinted, `$status` dashed with
+  an accent dot, `$dark` for the flagship.
+- **`SectionEyebrow`** — mono uppercase label with an accent tick; `$dark`.
+- **`ProjectCard`** — `feature` / `standard` / `compact`. The screenshot sits
+  inset in a tinted mesh "well" with its own radius and shadow, cropped
+  top-left at 16:10, and rises 6px on card hover. Then category (mono),
+  title (stretched link over the card), pitch, one **highlight** figure from
+  the README, optional status tag, tech tags, Live / GitHub, "Case study".
+  Compact drops tech tags and clamps the pitch to three lines.
+- **Flagship section** — near-black panel with an indigo glow and faint grid:
+  eyebrow "Flagship · Team project · Commercial", huge name, pitch, a facts
+  grid, a numbered four-step "where my work sits in a call" flow, tech tags,
+  and "Read the case study". No Live/GitHub: the codebase is private.
+- **`ProjectCover`** — designed cover for projects without an English public
+  screenshot: product name, category tagline and a motif icon tile
+  (`motif` in `projects.ts`) on a mesh with a faded grid. Sizes scale with
+  the cover via container query units.
+- **`LogoMark`** — three nodes on an accent square; `public/favicon.svg` is
+  the same artwork, change both together.
 - **`BackToTop`** — round floating button after one viewport of scroll.
 
 ## 6. Images
@@ -147,18 +138,16 @@ third-party font requests). All three are SIL Open Font License 1.1.
 
 ## 8. Motion
 
-- Hero entrance: staggered `Reveal`s, the portrait rising into its plate, the
-  signature writing itself, the prompt answer streaming after ~1.1s.
 - `Reveal`: fade + rise, staggered 60–120ms. `useInView` keeps its two
   blank-page guards (reveal if already on screen at mount; unconditional
   reveal after 1.5s). Do not remove them.
-- Card hover: 3px lift, soft shadow, title turns accent; screenshot rises
-  6px inside its frame. Nav links draw a hairline underline.
+- Card hover: 4px lift, larger shadow; screenshot rises inside its well;
+  flow steps lift 3px on the dark section.
 - Everything above is disabled under `prefers-reduced-motion`.
 
 ## 9. Accessibility
 
-- AA contrast for all text (see §2).
+- AA contrast for all text (see §2), on light and dark sections.
 - Skip link, visible `:focus-visible` ring, sticky translucent header with
   `scroll-padding-top`.
 - Every image has alt text; the duplicate screenshot link in a card is out of

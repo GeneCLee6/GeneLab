@@ -10,13 +10,9 @@ import type { Project } from '../../data/projects'
 import { site } from '../../content/site'
 
 // Three sizes, one anatomy:
-//   feature   full-width tile: copy left, large screenshot right
-//   standard  half-width tile: screenshot on top, copy below
+//   feature   full-width bento tile: copy left, large screenshot right
+//   standard  half-width bento tile: screenshot well on top, copy below
 //   compact   quarter-width card for "More projects"
-// Anatomy: screenshot in a paper frame, then a mono index + category line,
-// serif title (stretched link over the card), pitch, one highlight figure
-// quoted from the README, optional status, tech tags, Live / GitHub / Case
-// study.
 export type CardSize = 'feature' | 'standard' | 'compact'
 
 const Card = styled.article<{ $size: CardSize }>`
@@ -26,12 +22,13 @@ const Card = styled.article<{ $size: CardSize }>`
   height: 100%;
   background: ${({ theme }) => theme.color.surface};
   border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
+  border-radius: ${({ theme, $size }) => ($size === 'compact' ? theme.radius.lg : theme.radius.xl)};
+  box-shadow: ${({ theme }) => theme.shadow.sm};
   overflow: hidden;
-  transition: transform 0.45s ${({ theme }) => theme.ease.out}, box-shadow 0.45s ease, border-color 0.3s ease;
+  transition: transform 0.35s ${({ theme }) => theme.ease.out}, box-shadow 0.35s ease, border-color 0.35s ease;
 
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: ${({ theme }) => theme.shadow.lg};
     border-color: ${({ theme }) => theme.color.borderStrong};
   }
@@ -55,22 +52,23 @@ const Card = styled.article<{ $size: CardSize }>`
   }
 `
 
-// The screenshot sits in a paper frame with a faint dot grid, inset with its
-// own hairline, so a flat screenshot reads as a mounted plate.
-const Frame = styled(Link)<{ $size: CardSize }>`
+// Screenshot sits in a tinted well, inset with its own radius and shadow, so
+// a flat screenshot reads as a framed product shot.
+const Well = styled(Link)<{ $size: CardSize }>`
   display: block;
   position: relative;
   padding: ${({ $size }) => ($size === 'compact' ? '14px 14px 0' : '28px 28px 0')};
-  background-color: ${({ theme }) => theme.color.band};
-  background-image: radial-gradient(${({ theme }) => theme.color.borderStrong} 1px, transparent 1px);
-  background-size: 14px 14px;
+  background:
+    radial-gradient(80% 90% at 100% 0%, ${({ theme }) => theme.color.meshViolet}33 0%, transparent 60%),
+    radial-gradient(70% 80% at 0% 100%, ${({ theme }) => theme.color.meshCyan}33 0%, transparent 60%),
+    ${({ theme }) => theme.color.band};
   border-bottom: 1px solid ${({ theme }) => theme.color.border};
   overflow: hidden;
 
   ${({ $size }) =>
     $size === 'feature' &&
     css`
-      padding: 44px 0 0 44px;
+      padding: 40px 0 0 40px;
       border-bottom: none;
       border-left: 1px solid ${({ theme }) => theme.color.border};
 
@@ -86,17 +84,17 @@ const Shot = styled.div<{ $size: CardSize }>`
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: ${({ theme }) => theme.radius.md} ${({ theme }) => theme.radius.md} 0 0;
-  border: 1px solid ${({ theme }) => theme.color.borderStrong};
+  border: 1px solid ${({ theme }) => theme.color.border};
   border-bottom: none;
   box-shadow: ${({ theme }) => theme.shadow.md};
   background: ${({ theme }) => theme.color.surface};
-  transition: transform 0.6s ${({ theme }) => theme.ease.out};
+  transition: transform 0.5s ${({ theme }) => theme.ease.out};
 
   ${({ $size }) =>
     $size === 'feature' &&
     css`
       height: 100%;
-      min-height: 380px;
+      min-height: 360px;
       aspect-ratio: auto;
       border-right: none;
       border-radius: ${({ theme }) => theme.radius.md} 0 0 0;
@@ -104,7 +102,7 @@ const Shot = styled.div<{ $size: CardSize }>`
       @media (max-width: 900px) {
         min-height: 0;
         aspect-ratio: 16 / 10;
-        border-right: 1px solid ${({ theme }) => theme.color.borderStrong};
+        border-right: 1px solid ${({ theme }) => theme.color.border};
         border-radius: ${({ theme }) => theme.radius.md} ${({ theme }) => theme.radius.md} 0 0;
       }
     `}
@@ -130,48 +128,34 @@ const Shot = styled.div<{ $size: CardSize }>`
 const Body = styled.div<{ $size: CardSize }>`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme, $size }) => ($size === 'compact' ? theme.space[3] : theme.space[4])};
+  gap: ${({ theme, $size }) => ($size === 'compact' ? theme.space[2] : theme.space[3])};
   flex: 1;
-  padding: ${({ $size }) => ($size === 'compact' ? '22px 22px 24px' : $size === 'feature' ? '44px' : '32px 32px 34px')};
+  padding: ${({ $size }) => ($size === 'compact' ? '24px' : $size === 'feature' ? '48px' : '36px')};
 
   @media (max-width: 640px) {
     padding: ${({ $size }) => ($size === 'compact' ? '20px' : '24px')};
   }
 `
 
-const Meta = styled.p`
-  display: flex;
-  gap: 10px;
+const Category = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.font.mono};
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  line-height: 1.5;
   color: ${({ theme }) => theme.color.text[3]};
-
-  b {
-    flex-shrink: 0;
-    font-weight: 500;
-    color: ${({ theme }) => theme.color.accent};
-  }
 `
 
 const Title = styled.h3<{ $size: CardSize }>`
   margin: 0;
-  font-size: ${({ $size }) => ($size === 'feature' ? 'clamp(36px, 3.8vw, 52px)' : $size === 'compact' ? '25px' : 'clamp(30px, 2.6vw, 36px)')};
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-size: ${({ $size }) => ($size === 'feature' ? 'clamp(30px, 3.2vw, 40px)' : $size === 'compact' ? '21px' : '28px')};
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 
   a {
     color: ${({ theme }) => theme.color.text[1]};
-    transition: color 0.2s ease;
-  }
-
-  ${Card}:hover & a {
-    color: ${({ theme }) => theme.color.accent};
   }
 
   /* Stretch the title link over the whole card for a big click target;
@@ -186,7 +170,7 @@ const Title = styled.h3<{ $size: CardSize }>`
 
 const Pitch = styled.p<{ $size: CardSize }>`
   margin: 0;
-  font-size: ${({ $size }) => ($size === 'compact' ? '14.5px' : $size === 'feature' ? '17px' : '16px')};
+  font-size: ${({ $size }) => ($size === 'compact' ? '14.5px' : '16px')};
   line-height: 1.6;
   color: ${({ theme }) => theme.color.text[2]};
   text-wrap: pretty;
@@ -203,13 +187,17 @@ const Pitch = styled.p<{ $size: CardSize }>`
 
 // The one concrete figure per card, quoted from the project's README.
 const Highlight = styled.p`
-  margin: 0;
-  padding: 2px 0 2px 12px;
-  border-left: 2px solid ${({ theme }) => theme.color.accent};
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.5;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[2]};
+  margin: ${({ theme }) => theme.space[1]} 0 0;
+  padding: 6px 12px;
+  border-radius: ${({ theme }) => theme.radius.sm};
+  background: ${({ theme }) => theme.color.accentSoft};
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
   color: ${({ theme }) => theme.color.accentHover};
 `
 
@@ -220,7 +208,7 @@ const Foot = styled.div`
   flex-direction: column;
   gap: ${({ theme }) => theme.space[4]};
   margin-top: auto;
-  padding-top: ${({ theme }) => theme.space[2]};
+  padding-top: ${({ theme }) => theme.space[3]};
 `
 
 const Actions = styled.div`
@@ -230,16 +218,7 @@ const Actions = styled.div`
   gap: ${({ theme }) => theme.space[2]};
 `
 
-export function ProjectCard({
-  project,
-  size = 'standard',
-  index,
-}: {
-  project: Project
-  size?: CardSize
-  /** Printed before the category, e.g. "02.1". */
-  index?: string
-}) {
+export function ProjectCard({ project, size = 'standard' }: { project: Project; size?: CardSize }) {
   const { copy } = project
   const href = `/projects/${project.slug}`
   const compact = size === 'compact'
@@ -253,21 +232,18 @@ export function ProjectCard({
   // Decorative duplicate of the title link: out of the tab order and hidden
   // from screen readers, so each card exposes one link to its case study.
   const media = (
-    <Frame to={href} $size={size} tabIndex={-1} aria-hidden="true">
+    <Well to={href} $size={size} tabIndex={-1} aria-hidden="true">
       <Shot $size={size}>
         <ProjectMedia project={project} sizes={sizes} />
       </Shot>
-    </Frame>
+    </Well>
   )
 
   return (
     <Card $size={size}>
       {size !== 'feature' && media}
       <Body $size={size}>
-        <Meta>
-          {index && <b>{index}</b>}
-          <span>{copy.category}</span>
-        </Meta>
+        <Category>{copy.category}</Category>
         <Title $size={size}>
           <Link to={href}>{project.name}</Link>
         </Title>
