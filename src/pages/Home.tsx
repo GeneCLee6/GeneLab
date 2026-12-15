@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 import { Link } from 'react-router-dom'
 import { Container, Section, SectionHead, SectionIntro, SectionTitle } from '../components/layout/Section'
 import { SectionEyebrow } from '../components/ui/SectionEyebrow'
@@ -11,96 +11,125 @@ import { TechTags } from '../components/project/TechTags'
 import { aiProjects, flagship, fullstackProjects } from '../data/projects'
 import { learning, skillGroups } from '../data/skills'
 import { social, location } from '../data/social'
-import { useI18n } from '../i18n/useI18n'
+import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+
+const newTab = <span className="visually-hidden"> {site.a11y.opensInNewTab}</span>
 
 // ---- Hero ---------------------------------------------------------------
 
 const Hero = styled.section`
-  padding: ${({ theme }) => theme.space[9]} 0 ${({ theme }) => theme.space[9]};
-  background:
-    radial-gradient(1000px 420px at 85% -10%, ${({ theme }) => theme.color.accentSoft} 0%, transparent 70%),
-    ${({ theme }) => theme.color.bg};
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid ${({ theme }) => theme.color.border};
 
-  @media (max-width: 760px) {
-    padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[8]};
+  /* Faint grid, faded out towards the edges. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(${({ theme }) => theme.color.border} 1px, transparent 1px),
+      linear-gradient(90deg, ${({ theme }) => theme.color.border} 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 80% at 60% 40%, #000 0%, transparent 75%);
+    opacity: 0.7;
   }
 `
 
 const HeroGrid = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: ${({ theme }) => theme.space[8]};
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: ${({ theme }) => theme.space[6]};
+  min-height: min(820px, calc(100vh - 68px));
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: ${({ theme }) => theme.space[6]};
+    min-height: 0;
+    gap: 0;
   }
 `
 
 const HeroText = styled.div`
-  @media (max-width: 760px) {
+  align-self: center;
+  padding: ${({ theme }) => theme.space[9]} 0;
+
+  @media (max-width: 900px) {
     order: 2;
+    padding: ${({ theme }) => theme.space[6]} 0 ${({ theme }) => theme.space[8]};
   }
+`
+
+const pulse = keyframes`
+  0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
 `
 
 const Eyebrow = styled.p`
   display: inline-flex;
   align-items: center;
-  gap: ${({ theme }) => theme.space[2]};
-  margin: 0 0 ${({ theme }) => theme.space[5]};
-  padding: 6px 14px 6px 10px;
+  gap: 10px;
+  margin: 0 0 ${({ theme }) => theme.space[6]};
+  padding: 7px 16px 7px 12px;
   border: 1px solid ${({ theme }) => theme.color.border};
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: ${({ theme }) => theme.color.surface};
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
   box-shadow: ${({ theme }) => theme.shadow.sm};
   font-size: 14px;
   font-weight: 500;
   color: ${({ theme }) => theme.color.text[2]};
-`
 
-// "Open to work" dot. Green would be a second accent, so it uses the one we have.
-const Dot = styled.span`
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.color.accent};
-  box-shadow: 0 0 0 3px ${({ theme }) => theme.color.accentSoft};
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.color.accent};
+    animation: ${pulse} 2.4s ease-out infinite;
+  }
 `
 
 const Name = styled.h1`
   margin: 0;
-  font-size: clamp(44px, 7vw, 76px);
+  font-size: clamp(56px, 9vw, 112px);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1;
+  line-height: 0.92;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Role = styled.p`
-  margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(22px, 2.8vw, 30px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: ${({ theme }) => theme.color.accent};
+  margin: ${({ theme }) => theme.space[5]} 0 0;
+  font-family: ${({ theme }) => theme.font.display};
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: ${({ theme }) => theme.color.text[1]};
 
-  html[lang^='zh'] & {
-    letter-spacing: 0;
+  em {
+    font-style: normal;
+    background: linear-gradient(90deg, ${({ theme }) => theme.color.accent} 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 `
 
 const Intro = styled.p`
   margin: ${({ theme }) => theme.space[5]} 0 0;
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 18.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.color.text[2]};
-  max-width: 58ch;
+  max-width: 54ch;
   text-wrap: pretty;
 
   @media (max-width: 640px) {
-    font-size: 16.5px;
+    font-size: 17px;
   }
 `
 
@@ -111,109 +140,247 @@ const Ctas = styled.div`
   margin-top: ${({ theme }) => theme.space[6]};
 `
 
-const AvatarWrap = styled.div`
-  position: relative;
-  width: clamp(200px, 24vw, 280px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  padding: 6px;
-  background: ${({ theme }) => theme.color.surface};
-  box-shadow: ${({ theme }) => theme.shadow.lg};
-  border: 1px solid ${({ theme }) => theme.color.border};
+const Stats = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.space[5]};
+  margin: ${({ theme }) => theme.space[7]} 0 0;
+  padding-top: ${({ theme }) => theme.space[5]};
+  border-top: 1px solid ${({ theme }) => theme.color.border};
+  max-width: 560px;
 
-  img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
+  dt {
+    order: 2;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: ${({ theme }) => theme.color.text[3]};
+  }
+
+  dd {
+    order: 1;
+    margin: 0 0 4px;
+    font-family: ${({ theme }) => theme.font.display};
+    font-size: clamp(34px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: ${({ theme }) => theme.color.text[1]};
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 480px) {
+    gap: ${({ theme }) => theme.space[3]};
+  }
+`
+
+// Portrait column: an arch of accent gradient behind a background-removed
+// cut-out, bleeding off the bottom edge of the hero.
+const PortraitCol = styled.div`
+  position: relative;
+  align-self: stretch;
+  min-height: 600px;
+
+  @media (max-width: 900px) {
+    order: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    margin-top: ${({ theme }) => theme.space[6]};
+  }
+`
+
+const Arch = styled.div`
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 92%;
+  height: 78%;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(60% 50% at 30% 20%, ${({ theme }) => theme.color.meshCyan}aa 0%, transparent 70%),
+    radial-gradient(70% 60% at 80% 30%, ${({ theme }) => theme.color.meshViolet} 0%, transparent 70%),
+    linear-gradient(180deg, #6d63f0 0%, ${({ theme }) => theme.color.accent} 100%);
+  box-shadow: 0 40px 120px -30px rgba(79, 70, 229, 0.55);
+
+  /* Inner ring for depth. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 18px 18px 0;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: none;
+  }
+`
+
+const Portrait = styled.img`
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: block;
+  width: auto;
+  height: 92%;
+  max-width: 120%;
+  filter: drop-shadow(0 20px 40px rgba(10, 11, 18, 0.25));
+
+  @media (max-width: 900px) {
+    position: relative;
+    left: auto;
+    transform: none;
+    height: auto;
+    width: min(88vw, 420px);
+  }
+`
+
+const NowCard = styled.div`
+  position: absolute;
+  left: -8px;
+  bottom: 56px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[3]};
+  padding: 12px 16px;
+  border-radius: ${({ theme }) => theme.radius.md};
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid ${({ theme }) => theme.color.border};
+  box-shadow: ${({ theme }) => theme.shadow.lg};
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: ${({ theme }) => theme.color.text[2]};
+
+  strong {
+    display: block;
+    font-size: 14.5px;
+    color: ${({ theme }) => theme.color.text[1]};
+  }
+
+  i {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: ${({ theme }) => theme.color.accent};
+    color: ${({ theme }) => theme.color.onAccent};
+    font-style: normal;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+`
+
+// ---- Flagship (the one dark section) -------------------------------------
+
+const Dark = styled.section`
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: ${({ theme }) => theme.space[10]} 0;
+  background: ${({ theme }) => theme.color.dark.bg};
+  color: ${({ theme }) => theme.color.dark.text1};
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(50% 60% at 85% 0%, rgba(79, 70, 229, 0.45) 0%, transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(103, 232, 249, 0.12) 0%, transparent 70%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 80%);
   }
 
   @media (max-width: 760px) {
-    width: 132px;
-    padding: 4px;
+    padding: ${({ theme }) => theme.space[8]} 0;
   }
 `
 
-// ---- Flagship -----------------------------------------------------------
-
-const FlagshipCard = styled.article`
+const FlagHead = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  background: ${({ theme }) => theme.color.surface};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: ${({ theme }) => theme.shadow.md};
-  overflow: hidden;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: ${({ theme }) => theme.space[8]};
+  align-items: end;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
+    gap: ${({ theme }) => theme.space[6]};
   }
 `
 
-const FlagshipMain = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.space[4]};
-  padding: ${({ theme }) => theme.space[7]};
-
-  @media (max-width: 640px) {
-    padding: ${({ theme }) => theme.space[5]};
-  }
-`
-
-const Badge = styled.span`
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.space[2]};
-  padding: 5px 12px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  background: ${({ theme }) => theme.color.accent};
-  color: ${({ theme }) => theme.color.onAccent};
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-`
-
-const FlagshipName = styled.h3`
+const FlagName = styled.h2`
   margin: 0;
-  font-size: clamp(30px, 3.6vw, 40px);
+  font-size: clamp(52px, 8vw, 104px);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  color: ${({ theme }) => theme.color.text[1]};
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  color: ${({ theme }) => theme.color.dark.text1};
 `
 
-const FlagshipPitch = styled.p`
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.65;
-  color: ${({ theme }) => theme.color.text[2]};
+const FlagPitch = styled.p`
+  margin: ${({ theme }) => theme.space[5]} 0 0;
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.55;
+  color: ${({ theme }) => theme.color.dark.text2};
+  max-width: 50ch;
   text-wrap: pretty;
 `
 
 const Facts = styled.dl`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${({ theme }) => theme.space[4]} ${({ theme }) => theme.space[5]};
-  margin: ${({ theme }) => theme.space[2]} 0;
-  padding: ${({ theme }) => theme.space[5]} 0;
-  border-top: 1px solid ${({ theme }) => theme.color.border};
-  border-bottom: 1px solid ${({ theme }) => theme.color.border};
+  gap: 1px;
+  margin: 0;
+  border-radius: ${({ theme }) => theme.radius.lg};
+  overflow: hidden;
+  border: 1px solid ${({ theme }) => theme.color.dark.border};
+  background: ${({ theme }) => theme.color.dark.border};
+
+  div {
+    padding: ${({ theme }) => theme.space[4]} ${({ theme }) => theme.space[5]};
+    background: ${({ theme }) => theme.color.dark.surface};
+  }
 
   dt {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: 11.5px;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: ${({ theme }) => theme.color.text[3]};
+    letter-spacing: 0.1em;
+    color: ${({ theme }) => theme.color.dark.text3};
   }
 
   dd {
-    margin: 2px 0 0;
-    font-size: 14.5px;
+    margin: 6px 0 0;
+    font-size: 15px;
     font-weight: 500;
-    color: ${({ theme }) => theme.color.text[1]};
+    line-height: 1.4;
+    color: ${({ theme }) => theme.color.dark.text1};
   }
 
   @media (max-width: 480px) {
@@ -221,130 +388,130 @@ const Facts = styled.dl`
   }
 `
 
-const FlagshipFoot = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: ${({ theme }) => theme.space[4]};
-  margin-top: ${({ theme }) => theme.space[2]};
-`
-
-const PrivateNote = styled.p`
-  margin: 0;
-  font-size: 13.5px;
-  color: ${({ theme }) => theme.color.text[3]};
-`
-
-const FlowPanel = styled.div`
-  padding: ${({ theme }) => theme.space[7]};
-  background:
-    radial-gradient(circle at 1px 1px, ${({ theme }) => theme.color.accentBorder} 1px, transparent 0) 0 0 / 20px 20px,
-    ${({ theme }) => theme.color.accentSoft};
-  border-left: 1px solid ${({ theme }) => theme.color.border};
-
-  @media (max-width: 900px) {
-    border-left: none;
-    border-top: 1px solid ${({ theme }) => theme.color.border};
-  }
-
-  @media (max-width: 640px) {
-    padding: ${({ theme }) => theme.space[5]};
-  }
-`
-
 const FlowLabel = styled.p`
-  margin: 0 0 ${({ theme }) => theme.space[4]};
-  font-size: 13px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.color.accentHover};
+  margin: ${({ theme }) => theme.space[9]} 0 ${({ theme }) => theme.space[5]};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: ${({ theme }) => theme.color.dark.text3};
+
+  @media (max-width: 760px) {
+    margin-top: ${({ theme }) => theme.space[7]};
+  }
 `
 
 const Flow = styled.ol`
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.space[3]};
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.space[4]};
   counter-reset: step;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
 `
 
 const Step = styled.li`
   position: relative;
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: ${({ theme }) => theme.space[3]};
-  padding: ${({ theme }) => theme.space[4]};
-  background: ${({ theme }) => theme.color.surface};
-  border: 1px solid ${({ theme }) => theme.color.accentBorder};
-  border-radius: ${({ theme }) => theme.radius.md};
-  box-shadow: ${({ theme }) => theme.shadow.sm};
+  padding: ${({ theme }) => theme.space[5]};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  border: 1px solid ${({ theme }) => theme.color.dark.border};
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
   counter-increment: step;
+  transition: border-color 0.3s ease, transform 0.35s ${({ theme }) => theme.ease.out};
+
+  &:hover {
+    border-color: rgba(139, 133, 255, 0.5);
+    transform: translateY(-3px);
+  }
 
   &::before {
-    content: counter(step);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.color.accent};
-    color: ${({ theme }) => theme.color.onAccent};
+    content: '0' counter(step);
+    display: block;
+    margin-bottom: ${({ theme }) => theme.space[5]};
+    font-family: ${({ theme }) => theme.font.mono};
     font-size: 13px;
-    font-weight: 700;
+    color: ${({ theme }) => theme.color.dark.accent};
+  }
+
+  /* Connector to the next step on wide screens. */
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    right: -17px;
+    width: 18px;
+    height: 1px;
+    background: rgba(139, 133, 255, 0.6);
   }
 
   strong {
     display: block;
-    font-size: 15px;
-    color: ${({ theme }) => theme.color.text[1]};
+    font-family: ${({ theme }) => theme.font.display};
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    color: ${({ theme }) => theme.color.dark.text1};
   }
 
   span {
     display: block;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: ${({ theme }) => theme.color.text[2]};
+    margin-top: ${({ theme }) => theme.space[2]};
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: ${({ theme }) => theme.color.dark.text2};
+  }
+
+  @media (max-width: 900px) {
+    &:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
   }
 `
 
-// ---- Work grid ----------------------------------------------------------
-
-const Group = styled.div`
-  & + & {
-    margin-top: ${({ theme }) => theme.space[8]};
-  }
-`
-
-const GroupHead = styled.div`
+const FlagFoot = styled.div`
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: ${({ theme }) => theme.space[2]} ${({ theme }) => theme.space[4]};
-  margin-bottom: ${({ theme }) => theme.space[5]};
-  padding-bottom: ${({ theme }) => theme.space[4]};
-  border-bottom: 1px solid ${({ theme }) => theme.color.border};
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.space[5]};
+  margin-top: ${({ theme }) => theme.space[7]};
+  padding-top: ${({ theme }) => theme.space[6]};
+  border-top: 1px solid ${({ theme }) => theme.color.dark.border};
 `
 
-const GroupTitle = styled.h3`
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: ${({ theme }) => theme.color.text[1]};
+const FlagCta = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[4]};
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: ${({ theme }) => theme.color.dark.text3};
+  }
 `
 
-const GroupText = styled.p`
-  margin: 0;
-  font-size: 15px;
-  color: ${({ theme }) => theme.color.text[3]};
-`
+// ---- Work ---------------------------------------------------------------
 
-const Grid = styled.ul<{ $cols: number; $compact?: boolean }>`
+const Bento = styled.ul`
   display: grid;
-  grid-template-columns: repeat(${({ $cols }) => $cols}, minmax(0, 1fr));
-  gap: ${({ theme, $compact }) => ($compact ? theme.space[4] : theme.space[5])};
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.space[5]};
   list-style: none;
   margin: 0;
   padding: 0;
@@ -353,12 +520,46 @@ const Grid = styled.ul<{ $cols: number; $compact?: boolean }>`
     height: 100%;
   }
 
-  @media (max-width: 980px) {
+  > li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+const Grid4 = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.space[4]};
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li > div {
+    height: 100%;
+  }
+
+  @media (max-width: 1080px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 600px) {
     grid-template-columns: 1fr;
+  }
+`
+
+const HeadRow = styled(SectionHead)`
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.space[6]};
+  flex-wrap: wrap;
+
+  ${SectionIntro} {
+    margin: 0;
+    max-width: 44ch;
   }
 `
 
@@ -369,7 +570,7 @@ const StackGrid = styled.div`
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: ${({ theme }) => theme.space[4]};
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -384,12 +585,12 @@ const StackCard = styled.div`
   background: ${({ theme }) => theme.color.surface};
   border: 1px solid ${({ theme }) => theme.color.border};
   border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: ${({ theme }) => theme.shadow.sm};
 
   h3 {
     margin: 0 0 ${({ theme }) => theme.space[4]};
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
+    letter-spacing: -0.02em;
     color: ${({ theme }) => theme.color.text[1]};
   }
 `
@@ -403,8 +604,11 @@ const LearningRow = styled.div`
 
   h3 {
     margin: 0;
-    font-size: 14.5px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: 12.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     color: ${({ theme }) => theme.color.text[3]};
   }
 `
@@ -413,11 +617,11 @@ const LearningRow = styled.div`
 
 const AboutGrid = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: ${({ theme }) => theme.space[8]};
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: ${({ theme }) => theme.space[9]};
   align-items: start;
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
     gap: ${({ theme }) => theme.space[6]};
   }
@@ -425,12 +629,17 @@ const AboutGrid = styled.div`
 
 const Prose = styled.div`
   p {
-    margin: 0 0 ${({ theme }) => theme.space[4]};
-    font-size: 17px;
+    margin: 0 0 ${({ theme }) => theme.space[5]};
+    font-size: 18px;
     line-height: 1.75;
     color: ${({ theme }) => theme.color.text[2]};
-    max-width: 64ch;
     text-wrap: pretty;
+  }
+
+  p:first-child {
+    font-size: 21px;
+    line-height: 1.6;
+    color: ${({ theme }) => theme.color.text[1]};
   }
 
   p:last-child {
@@ -438,26 +647,11 @@ const Prose = styled.div`
   }
 `
 
-const ContactCard = styled.div`
-  padding: ${({ theme }) => theme.space[6]};
-  background: ${({ theme }) => theme.color.surface};
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: ${({ theme }) => theme.shadow.md};
-
-  h3 {
-    margin: 0 0 ${({ theme }) => theme.space[4]};
-    font-size: 18px;
-    font-weight: 700;
-  }
-`
-
 const ContactList = styled.ul`
   list-style: none;
-  margin: 0;
+  margin: ${({ theme }) => theme.space[6]} 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
+  border-top: 1px solid ${({ theme }) => theme.color.border};
 
   li {
     display: flex;
@@ -465,13 +659,9 @@ const ContactList = styled.ul`
     gap: ${({ theme }) => theme.space[3]};
     padding: ${({ theme }) => theme.space[3]} 0;
     border-bottom: 1px solid ${({ theme }) => theme.color.border};
-    font-size: 15px;
+    font-size: 15.5px;
     color: ${({ theme }) => theme.color.text[2]};
     min-width: 0;
-  }
-
-  li:last-child {
-    border-bottom: none;
   }
 
   svg {
@@ -485,10 +675,8 @@ const ContactList = styled.ul`
 `
 
 export function Home() {
-  const { t, lang } = useI18n()
-  useDocumentMeta(t.meta.homeTitle, t.meta.homeDescription)
-  const f = flagship.copy[lang]
-  const newTab = <span className="visually-hidden"> {t.a11y.opensInNewTab}</span>
+  useDocumentMeta(site.meta.homeTitle, site.meta.homeDescription)
+  const f = flagship.copy
 
   return (
     <>
@@ -498,156 +686,180 @@ export function Home() {
             <HeroText>
               <Reveal>
                 <Eyebrow>
-                  <Dot aria-hidden="true" />
-                  {t.hero.eyebrow}
+                  <span aria-hidden="true" />
+                  {site.hero.eyebrow}
                 </Eyebrow>
               </Reveal>
               <Reveal delay={60}>
-                <Name id="hero-name">{t.hero.name}</Name>
-                <Role>{t.hero.role}</Role>
+                <Name id="hero-name">{site.hero.name}</Name>
+                <Role>
+                  <em>AI Engineer</em> &amp; Full-Stack Developer
+                </Role>
               </Reveal>
               <Reveal delay={120}>
-                <Intro>{t.hero.intro}</Intro>
+                <Intro>{site.hero.intro}</Intro>
               </Reveal>
               <Reveal delay={180}>
                 <Ctas>
                   <Button as={Link} to="/#work">
-                    {t.hero.viewWork}
+                    {site.hero.viewWork}
                     <ArrowIcon />
                   </Button>
                   <Button as={Link} to="/resume" $variant="secondary">
-                    {t.hero.resume}
+                    {site.hero.resume}
                   </Button>
                   <Button href={social.github.url} target="_blank" rel="noreferrer" $variant="secondary">
                     <GitHubIcon />
-                    {t.hero.github}
+                    {site.hero.github}
                     {newTab}
                   </Button>
                   <Button href={social.linkedin.url} target="_blank" rel="noreferrer" $variant="secondary">
                     <LinkedInIcon />
-                    {t.hero.linkedin}
+                    {site.hero.linkedin}
                     {newTab}
                   </Button>
                 </Ctas>
               </Reveal>
+              <Reveal delay={240}>
+                <Stats>
+                  {site.hero.stats.map((s) => (
+                    <div key={s.label}>
+                      <dt>{s.label}</dt>
+                      <dd>{s.value}</dd>
+                    </div>
+                  ))}
+                </Stats>
+              </Reveal>
             </HeroText>
-            <Reveal>
-              <AvatarWrap>
-                <img src="/avatar-400.jpg" alt={t.hero.avatarAlt} width={400} height={400} fetchPriority="high" />
-              </AvatarWrap>
-            </Reveal>
+            <PortraitCol>
+              <Arch aria-hidden="true" />
+              <Portrait
+                src="/portrait-960.webp"
+                srcSet="/portrait-560.webp 560w, /portrait-960.webp 960w"
+                sizes="(max-width: 900px) 88vw, 480px"
+                width={960}
+                height={1146}
+                alt={site.hero.portraitAlt}
+                fetchPriority="high"
+              />
+              <NowCard>
+                <i aria-hidden="true">AI</i>
+                <span>
+                  <strong>Now · OnCallOps</strong>
+                  Multi-tenant AI voice agent
+                </span>
+              </NowCard>
+            </PortraitCol>
           </HeroGrid>
         </Container>
       </Hero>
 
-      <Section $band id="work" aria-labelledby="flagship-title">
+      <Dark id="work" aria-labelledby="flagship-title">
         <Container>
-          <SectionHead>
+          <FlagHead>
             <Reveal>
-              <SectionEyebrow>{t.flagship.eyebrow}</SectionEyebrow>
-              <SectionTitle id="flagship-title">{t.flagship.title}</SectionTitle>
+              <SectionEyebrow $dark>{site.flagship.eyebrow}</SectionEyebrow>
+              <FlagName id="flagship-title">{flagship.name}</FlagName>
+              <FlagPitch>{f.pitch}</FlagPitch>
             </Reveal>
-          </SectionHead>
-          <Reveal delay={80}>
-            <FlagshipCard>
-              <FlagshipMain>
-                <Badge>{f.category}</Badge>
-                <FlagshipName>{flagship.name}</FlagshipName>
-                <FlagshipPitch>{f.pitch}</FlagshipPitch>
-                {f.facts && (
-                  <Facts>
-                    {f.facts.map((fact) => (
-                      <div key={fact.label}>
-                        <dt>{fact.label}</dt>
-                        <dd>{fact.value}</dd>
-                      </div>
-                    ))}
-                  </Facts>
-                )}
-                <TechTags tech={flagship.tech} label={t.project.techStack} />
-                <FlagshipFoot>
-                  <Button as={Link} to={`/projects/${flagship.slug}`}>
-                    {t.flagship.readCaseStudy}
-                    <ArrowIcon />
-                  </Button>
-                  <PrivateNote>{t.flagship.privateNote}</PrivateNote>
-                </FlagshipFoot>
-              </FlagshipMain>
-              <FlowPanel>
-                <FlowLabel id="flow-label">{t.flagship.flowLabel}</FlowLabel>
-                <Flow aria-labelledby="flow-label">
-                  {t.flagship.flow.map((step) => (
-                    <Step key={step.title}>
-                      <div>
-                        <strong>{step.title}</strong>
-                        <span>{step.text}</span>
-                      </div>
-                    </Step>
+            {f.facts && (
+              <Reveal delay={100}>
+                <Facts>
+                  {f.facts.map((fact) => (
+                    <div key={fact.label}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
                   ))}
-                </Flow>
-              </FlowPanel>
-            </FlagshipCard>
+                </Facts>
+              </Reveal>
+            )}
+          </FlagHead>
+
+          <FlowLabel id="flow-label">{site.flagship.flowLabel}</FlowLabel>
+          <Flow aria-labelledby="flow-label">
+            {site.flagship.flow.map((step, i) => (
+              <Step key={step.title}>
+                <Reveal delay={i * 80}>
+                  <strong>{step.title}</strong>
+                  <span>{step.text}</span>
+                </Reveal>
+              </Step>
+            ))}
+          </Flow>
+
+          <FlagFoot>
+            <TechTags tech={flagship.tech} label={site.project.techStack} dark />
+            <FlagCta>
+              <p>{site.flagship.privateNote}</p>
+              <Button as={Link} to={`/projects/${flagship.slug}`} $variant="inverse">
+                {site.flagship.readCaseStudy}
+                <ArrowIcon />
+              </Button>
+            </FlagCta>
+          </FlagFoot>
+        </Container>
+      </Dark>
+
+      <Section aria-labelledby="ai-title">
+        <Container>
+          <Reveal>
+            <HeadRow>
+              <div>
+                <SectionEyebrow>{site.work.aiEyebrow}</SectionEyebrow>
+                <SectionTitle id="ai-title">{site.work.aiTitle}</SectionTitle>
+              </div>
+              <SectionIntro>{site.work.aiIntro}</SectionIntro>
+            </HeadRow>
           </Reveal>
+          <Bento>
+            {aiProjects.map((p, i) => (
+              <li key={p.slug}>
+                <Reveal delay={i === 0 ? 0 : (i - 1) * 90}>
+                  <ProjectCard project={p} size={i === 0 ? 'feature' : 'standard'} />
+                </Reveal>
+              </li>
+            ))}
+          </Bento>
         </Container>
       </Section>
 
-      <Section aria-labelledby="projects-title">
+      <Section $band aria-labelledby="more-title">
         <Container>
-          <SectionHead>
-            <Reveal>
-              <SectionEyebrow>{t.work.eyebrow}</SectionEyebrow>
-              <SectionTitle id="projects-title">{t.work.title}</SectionTitle>
-              <SectionIntro>{t.work.intro}</SectionIntro>
-            </Reveal>
-          </SectionHead>
-
-          <Group>
-            <GroupHead>
-              <GroupTitle>{t.work.aiGroup}</GroupTitle>
-              <GroupText>{t.work.aiGroupText}</GroupText>
-            </GroupHead>
-            <Grid $cols={3}>
-              {aiProjects.map((p, i) => (
-                <li key={p.slug}>
-                  <Reveal delay={i * 70}>
-                    <ProjectCard project={p} />
-                  </Reveal>
-                </li>
-              ))}
-            </Grid>
-          </Group>
-
-          <Group>
-            <GroupHead>
-              <GroupTitle>{t.work.fullstackGroup}</GroupTitle>
-              <GroupText>{t.work.fullstackGroupText}</GroupText>
-            </GroupHead>
-            <Grid $cols={4} $compact>
-              {fullstackProjects.map((p, i) => (
-                <li key={p.slug}>
-                  <Reveal delay={i * 60}>
-                    <ProjectCard project={p} compact />
-                  </Reveal>
-                </li>
-              ))}
-            </Grid>
-          </Group>
+          <Reveal>
+            <HeadRow>
+              <div>
+                <SectionEyebrow>{site.work.moreEyebrow}</SectionEyebrow>
+                <SectionTitle id="more-title">{site.work.moreTitle}</SectionTitle>
+              </div>
+              <SectionIntro>{site.work.moreIntro}</SectionIntro>
+            </HeadRow>
+          </Reveal>
+          <Grid4>
+            {fullstackProjects.map((p, i) => (
+              <li key={p.slug}>
+                <Reveal delay={i * 70}>
+                  <ProjectCard project={p} size="compact" />
+                </Reveal>
+              </li>
+            ))}
+          </Grid4>
         </Container>
       </Section>
 
-      <Section $band id="stack" aria-labelledby="stack-title">
+      <Section id="stack" aria-labelledby="stack-title">
         <Container>
-          <SectionHead>
-            <Reveal>
-              <SectionEyebrow>{t.stack.eyebrow}</SectionEyebrow>
-              <SectionTitle id="stack-title">{t.stack.title}</SectionTitle>
-            </Reveal>
-          </SectionHead>
+          <Reveal>
+            <SectionHead>
+              <SectionEyebrow>{site.stack.eyebrow}</SectionEyebrow>
+              <SectionTitle id="stack-title">{site.stack.title}</SectionTitle>
+            </SectionHead>
+          </Reveal>
           <Reveal delay={80}>
             <StackGrid>
               {skillGroups.map((group) => (
                 <StackCard key={group.category}>
-                  <h3>{t.stack.groups[group.category]}</h3>
+                  <h3>{site.stack.groups[group.category]}</h3>
                   <TagList>
                     {group.skills.map((s) => (
                       <li key={s}>
@@ -659,7 +871,7 @@ export function Home() {
               ))}
             </StackGrid>
             <LearningRow>
-              <h3>{t.stack.learning}</h3>
+              <h3>{site.stack.learning}</h3>
               <TagList>
                 {learning.map((item) => (
                   <li key={item}>
@@ -672,53 +884,46 @@ export function Home() {
         </Container>
       </Section>
 
-      <Section id="about" aria-labelledby="about-title">
+      <Section $band id="about" aria-labelledby="about-title">
         <Container>
-          <SectionHead>
-            <Reveal>
-              <SectionEyebrow>{t.about.eyebrow}</SectionEyebrow>
-              <SectionTitle id="about-title">{t.about.title}</SectionTitle>
-            </Reveal>
-          </SectionHead>
           <AboutGrid>
-            <Reveal delay={60}>
+            <Reveal>
+              <SectionEyebrow>{site.about.eyebrow}</SectionEyebrow>
+              <SectionTitle id="about-title">{site.about.title}</SectionTitle>
+              <ContactList aria-label={site.about.contactTitle}>
+                <li>
+                  <PinIcon />
+                  <span>
+                    <span className="visually-hidden">{site.about.location}: </span>
+                    {location}
+                  </span>
+                </li>
+                <li>
+                  <MailIcon />
+                  <a href={social.email.url}>{social.email.label}</a>
+                </li>
+                <li>
+                  <LinkedInIcon />
+                  <a href={social.linkedin.url} target="_blank" rel="noreferrer">
+                    {social.linkedin.label}
+                    {newTab}
+                  </a>
+                </li>
+                <li>
+                  <GitHubIcon />
+                  <a href={social.github.url} target="_blank" rel="noreferrer">
+                    {social.github.label}
+                    {newTab}
+                  </a>
+                </li>
+              </ContactList>
+            </Reveal>
+            <Reveal delay={100}>
               <Prose>
-                {t.about.paragraphs.map((p) => (
+                {site.about.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </Prose>
-            </Reveal>
-            <Reveal delay={120}>
-              <ContactCard>
-                <h3>{t.about.contactTitle}</h3>
-                <ContactList>
-                  <li>
-                    <PinIcon />
-                    <span>
-                      <span className="visually-hidden">{t.about.location}: </span>
-                      {location}
-                    </span>
-                  </li>
-                  <li>
-                    <MailIcon />
-                    <a href={social.email.url}>{social.email.label}</a>
-                  </li>
-                  <li>
-                    <LinkedInIcon />
-                    <a href={social.linkedin.url} target="_blank" rel="noreferrer">
-                      {social.linkedin.label}
-                      {newTab}
-                    </a>
-                  </li>
-                  <li>
-                    <GitHubIcon />
-                    <a href={social.github.url} target="_blank" rel="noreferrer">
-                      {social.github.label}
-                      {newTab}
-                    </a>
-                  </li>
-                </ContactList>
-              </ContactCard>
             </Reveal>
           </AboutGrid>
         </Container>

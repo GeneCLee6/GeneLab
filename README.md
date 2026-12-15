@@ -2,8 +2,7 @@
 
 **Gene Lee's portfolio and resume site — AI Engineer & Full-Stack Developer,
 Melbourne.** A commercial flagship project, AI and full-stack personal
-projects with case studies, and the resume, in English and Traditional
-Chinese.
+projects with case studies, and the resume.
 
 **Live:** [gene-lab-kohl.vercel.app](https://gene-lab-kohl.vercel.app)
 (moving to [genelee.dev](https://genelee.dev)), on Vercel.
@@ -18,8 +17,6 @@ Chinese.
   results for every project.
 - **Resume** (`/resume`) — the full resume rendered from data, with a PDF
   download.
-- **English / 繁體中文** — follows the browser language on a first visit; the
-  EN / 中 switch is remembered.
 
 Project copy is quoted from each repository's README, and nothing on the site
 is invented: see the "no invented facts" rule in [`CLAUDE.md`](./CLAUDE.md).
@@ -28,16 +25,16 @@ is invented: see the "no invented facts" rule in [`CLAUDE.md`](./CLAUDE.md).
 
 Vite · React 19 · TypeScript · styled-components · react-router-dom · Vitest ·
 ESLint · deployed on Vercel. No backend: all content lives in typed data files
-under `src/data/` and `src/i18n/`. Details in
+under `src/data/` and `src/content/`. Details in
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Highlights
 
-- **Content separated from layout.** Projects (with both languages), links,
+- **Content separated from layout.** Projects, links,
   skills and resume live in `src/data/`; every project URL is in one file,
   `src/data/links.ts`.
-- **Typed, tested translations.** `zh.ts` is typed against the English
-  dictionary, and tests fail on empty strings or mismatched lists.
+- **Tested content.** Tests check links, screenshots, highlight figures,
+  hero stats against the data, and that no CJK character slips into the site.
 - **Design tokens only.** Colours, type and spacing come from
   `src/theme/theme.ts`, documented in [`DESIGN.md`](./DESIGN.md).
 

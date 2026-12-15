@@ -7,12 +7,10 @@ import { TechTags } from '../components/project/TechTags'
 import { summary, experience, otherExperience, education, training } from '../data/resume'
 import { skillGroups } from '../data/skills'
 import { social, location } from '../data/social'
-import { useI18n } from '../i18n/useI18n'
+import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { HTML_LANG } from '../i18n/lang'
 
-// The resume itself stays in English in both languages — it mirrors the PDF
-// word for word (src/data/resume.ts). Only the page chrome is translated.
+// The resume mirrors the PDF word for word (src/data/resume.ts).
 
 const Page = styled.div`
   padding: ${({ theme }) => theme.space[8]} 0 ${({ theme }) => theme.space[9]};
@@ -64,11 +62,6 @@ const Role = styled.p`
   color: ${({ theme }) => theme.color.accent};
 `
 
-const LangNote = styled.p`
-  margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: 14px;
-  color: ${({ theme }) => theme.color.text[3]};
-`
 
 const Contacts = styled.dl`
   display: grid;
@@ -250,8 +243,7 @@ const SkillRow = styled.div`
 `
 
 export function Resume() {
-  const { t, lang } = useI18n()
-  useDocumentMeta(t.meta.resumeTitle)
+  useDocumentMeta(site.meta.resumeTitle)
 
   return (
     <Page>
@@ -259,53 +251,52 @@ export function Resume() {
         <Sheet>
           <TopRow>
             <div>
-              <Name>{t.resume.title}</Name>
-              <Role>{t.resume.role}</Role>
+              <Name>{site.resume.title}</Name>
+              <Role>{site.resume.role}</Role>
             </div>
             <Button href={social.resume.url} download $variant="secondary">
-              {t.resume.downloadPdf}
+              {site.resume.downloadPdf}
               <DownloadIcon />
             </Button>
           </TopRow>
-          {lang !== 'en' && <LangNote>{t.resume.languageNote}</LangNote>}
 
           <Contacts>
             <div>
-              <dt>{t.resume.location}</dt>
+              <dt>{site.resume.location}</dt>
               <dd>{location}</dd>
             </div>
             <div>
-              <dt>{t.resume.email}</dt>
+              <dt>{site.resume.email}</dt>
               <dd>
                 <a href={social.email.url}>{social.email.label}</a>
               </dd>
             </div>
             <div>
-              <dt>{t.resume.linkedin}</dt>
+              <dt>{site.resume.linkedin}</dt>
               <dd>
                 <a href={social.linkedin.url} target="_blank" rel="noreferrer">
                   {social.linkedin.label}
-                  <span className="visually-hidden"> {t.a11y.opensInNewTab}</span>
+                  <span className="visually-hidden"> {site.a11y.opensInNewTab}</span>
                 </a>
               </dd>
             </div>
             <div>
-              <dt>{t.resume.github}</dt>
+              <dt>{site.resume.github}</dt>
               <dd>
                 <a href={social.github.url} target="_blank" rel="noreferrer">
                   {social.github.label}
-                  <span className="visually-hidden"> {t.a11y.opensInNewTab}</span>
+                  <span className="visually-hidden"> {site.a11y.opensInNewTab}</span>
                 </a>
               </dd>
             </div>
           </Contacts>
 
-          <Summary lang="en">{summary}</Summary>
+          <Summary>{summary}</Summary>
 
           <Block aria-labelledby="r-experience">
-            <BlockTitle id="r-experience">{t.resume.experience}</BlockTitle>
+            <BlockTitle id="r-experience">{site.resume.experience}</BlockTitle>
             {experience.map((role) => (
-              <RoleItem key={`${role.org}-${role.period}`} lang="en">
+              <RoleItem key={`${role.org}-${role.period}`}>
                 <RoleHead>
                   <RoleTitle>
                     {role.title} <span>· {role.org}</span>
@@ -318,16 +309,16 @@ export function Resume() {
                     <li key={b}>{b}</li>
                   ))}
                 </Bullets>
-                {role.stack && <TechTags tech={role.stack} label={t.project.techStack} />}
+                {role.stack && <TechTags tech={role.stack} label={site.project.techStack} />}
               </RoleItem>
             ))}
           </Block>
 
           <Block aria-labelledby="r-skills">
-            <BlockTitle id="r-skills">{t.resume.skills}</BlockTitle>
+            <BlockTitle id="r-skills">{site.resume.skills}</BlockTitle>
             {skillGroups.map((group) => (
               <SkillRow key={group.category}>
-                <h3>{t.stack.groups[group.category]}</h3>
+                <h3>{site.stack.groups[group.category]}</h3>
                 <TagList>
                   {group.skills.map((s) => (
                     <li key={s}>
@@ -339,9 +330,9 @@ export function Resume() {
             ))}
           </Block>
 
-          <Block aria-labelledby="r-other" lang="en">
-            <BlockTitle id="r-other" lang={HTML_LANG[lang]}>
-              {t.resume.otherExperience}
+          <Block aria-labelledby="r-other">
+            <BlockTitle id="r-other">
+              {site.resume.otherExperience}
             </BlockTitle>
             {otherExperience.map((item) => (
               <Row key={`${item.role}-${item.period}`}>
@@ -353,9 +344,9 @@ export function Resume() {
             ))}
           </Block>
 
-          <Block aria-labelledby="r-education" lang="en">
-            <BlockTitle id="r-education" lang={HTML_LANG[lang]}>
-              {t.resume.education}
+          <Block aria-labelledby="r-education">
+            <BlockTitle id="r-education">
+              {site.resume.education}
             </BlockTitle>
             {education.map((item) => (
               <Row key={item.title}>
@@ -367,9 +358,9 @@ export function Resume() {
             ))}
           </Block>
 
-          <Block aria-labelledby="r-training" lang="en">
-            <BlockTitle id="r-training" lang={HTML_LANG[lang]}>
-              {t.resume.training}
+          <Block aria-labelledby="r-training">
+            <BlockTitle id="r-training">
+              {site.resume.training}
             </BlockTitle>
             {training.map((item) => (
               <Row key={item.title}>

@@ -1,23 +1,21 @@
 import styled, { css } from 'styled-components'
 
-// Small metadata chip for technologies and states.
-//
-//   (default)  neutral grey — most technologies
-//   $ai        accent-tinted — AI / LLM technologies, so the AI work stands
-//              out on any card at a glance (the only colour a tag carries)
-//   $status    dashed outline with a dot — in-progress states, which are
-//              information rather than something to click
-export const Tag = styled.span<{ $ai?: boolean; $status?: boolean }>`
+// Small metadata chip.
+//   (default)  neutral — most technologies
+//   $ai        accent-tinted — AI / LLM technologies, the only colour a tag carries
+//   $status    dashed with an accent dot — in-progress states
+//   $dark      for the dark flagship section
+export const Tag = styled.span<{ $ai?: boolean; $status?: boolean; $dark?: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.4;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: ${({ theme }) => theme.radius.pill};
-  border: 1px solid transparent;
-  background: ${({ theme }) => theme.color.subtle};
+  border: 1px solid ${({ theme }) => theme.color.border};
+  background: ${({ theme }) => theme.color.surface};
   color: ${({ theme }) => theme.color.text[2]};
   white-space: nowrap;
 
@@ -29,12 +27,19 @@ export const Tag = styled.span<{ $ai?: boolean; $status?: boolean }>`
       color: ${theme.color.accentHover};
     `}
 
+  ${({ $dark, $ai, theme }) =>
+    $dark &&
+    css`
+      background: rgba(255, 255, 255, 0.05);
+      border-color: ${theme.color.dark.border};
+      color: ${$ai ? theme.color.dark.accent : theme.color.dark.text2};
+    `}
+
   ${({ $status, theme }) =>
     $status &&
     css`
-      background: ${theme.color.surface};
-      border: 1px dashed ${theme.color.borderStrong};
-      color: ${theme.color.text[2]};
+      border-style: dashed;
+      border-color: ${theme.color.borderStrong};
       white-space: normal;
 
       &::before {

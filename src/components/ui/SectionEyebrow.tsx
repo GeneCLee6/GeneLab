@@ -1,16 +1,23 @@
 import styled from 'styled-components'
 
-// Small uppercase label above each section title, in the accent colour.
-// The one recurring accent use per section.
-export const SectionEyebrow = styled.p`
-  font-size: 13px;
-  font-weight: 600;
+// Mono uppercase label with an accent tick, above each section title.
+export const SectionEyebrow = styled.p<{ $dark?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space[2]};
+  margin: 0 0 ${({ theme }) => theme.space[4]};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: ${({ theme }) => theme.color.accent};
-  margin: 0 0 ${({ theme }) => theme.space[3]};
+  letter-spacing: 0.12em;
+  color: ${({ theme, $dark }) => ($dark ? theme.color.dark.accent : theme.color.accent)};
 
-  html[lang^='zh'] & {
-    letter-spacing: 0.12em;
+  &::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
   }
 `

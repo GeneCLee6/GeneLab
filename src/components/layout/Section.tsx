@@ -1,7 +1,6 @@
 import styled from 'styled-components'
 
-// Shared page scaffolding: one container width and one section rhythm for
-// every page, so spacing never drifts between Home, case studies and Resume.
+// Shared page scaffolding: one container width and one section rhythm.
 
 export const Container = styled.div<{ $narrow?: boolean }>`
   max-width: ${({ theme, $narrow }) => ($narrow ? theme.maxWidth.prose : theme.maxWidth.home)};
@@ -14,36 +13,38 @@ export const Container = styled.div<{ $narrow?: boolean }>`
 `
 
 export const Section = styled.section<{ $band?: boolean }>`
-  padding: ${({ theme }) => theme.space[9]} 0;
-  background: ${({ theme, $band }) => ($band ? theme.color.band : 'transparent')};
+  position: relative;
+  padding: ${({ theme }) => theme.space[10]} 0;
+  background: ${({ theme, $band }) => ($band ? theme.color.band : theme.color.bg)};
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     padding: ${({ theme }) => theme.space[8]} 0;
   }
 `
 
 export const SectionTitle = styled.h2`
-  font-size: clamp(28px, 3.4vw, 36px);
+  font-size: clamp(34px, 4.6vw, 56px);
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   color: ${({ theme }) => theme.color.text[1]};
-  margin: 0 0 ${({ theme }) => theme.space[4]};
-
-  html[lang^='zh'] & {
-    letter-spacing: 0;
-  }
+  margin: 0;
+  max-width: 18ch;
 `
 
 export const SectionIntro = styled.p`
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.65;
   color: ${({ theme }) => theme.color.text[2]};
-  margin: 0;
-  max-width: 62ch;
+  margin: ${({ theme }) => theme.space[5]} 0 0;
+  max-width: 56ch;
   text-wrap: pretty;
 `
 
 export const SectionHead = styled.header`
-  margin-bottom: ${({ theme }) => theme.space[7]};
+  margin-bottom: ${({ theme }) => theme.space[8]};
+
+  @media (max-width: 760px) {
+    margin-bottom: ${({ theme }) => theme.space[6]};
+  }
 `

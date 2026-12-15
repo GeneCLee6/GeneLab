@@ -22,17 +22,16 @@ export const GlobalStyle = createGlobalStyle`
     background: ${({ theme }) => theme.color.bg};
     color: ${({ theme }) => theme.color.text[1]};
     font-family: ${({ theme }) => theme.font.sans};
-    font-feature-settings: 'cv11', 'ss01';
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
   }
 
-  /* Chinese reads better with a little more leading and no negative
-     tracking; headings opt back into tight tracking only for Latin. */
-  html[lang^='zh'] body {
-    line-height: 1.75;
+  h1, h2, h3 {
+    font-family: ${({ theme }) => theme.font.display};
+    text-wrap: balance;
   }
 
   img {

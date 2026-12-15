@@ -9,7 +9,7 @@ import { ProjectActions } from '../components/project/ProjectActions'
 import { ProjectMedia } from '../components/project/ProjectMedia'
 import { TechTags } from '../components/project/TechTags'
 import { findProject, projects } from '../data/projects'
-import { useI18n } from '../i18n/useI18n'
+import { site } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { NotFound } from './NotFound'
 
@@ -46,7 +46,7 @@ const Badge = styled.span<{ $flagship: boolean }>`
 
 const Title = styled.h1`
   margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(36px, 5.5vw, 56px);
+  font-size: clamp(44px, 7vw, 80px);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.05;
@@ -94,7 +94,7 @@ const Shot = styled.figure`
 
 const Facts = styled.dl`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: ${({ theme }) => theme.space[4]};
   margin: ${({ theme }) => theme.space[2]} 0 0;
   padding: ${({ theme }) => theme.space[5]};
@@ -217,13 +217,12 @@ export function ProjectDetail() {
 }
 
 function ProjectPage({ slug }: { slug: string }) {
-  const { t, lang } = useI18n()
   const index = projects.findIndex((p) => p.slug === slug)
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
-  const copy = project.copy[lang]
+  const copy = project.copy
   const isFlagship = project.group === 'flagship'
-  useDocumentMeta(`${project.name} — ${t.project.caseStudy} — ${t.meta.caseStudySuffix}`, copy.pitch)
+  useDocumentMeta(`${project.name} — ${site.project.caseStudy} — ${site.meta.suffix}`, copy.pitch)
 
   return (
     <article>
@@ -231,7 +230,7 @@ function ProjectPage({ slug }: { slug: string }) {
         <Container $narrow>
           <Back to="/#work">
             <ArrowLeftIcon size={15} />
-            {t.project.backToWork}
+            {site.project.backToWork}
           </Back>
           <Reveal>
             <Badge $flagship={isFlagship}>{copy.category}</Badge>
@@ -247,7 +246,7 @@ function ProjectPage({ slug }: { slug: string }) {
               )}
               <ProjectActions slug={project.slug} name={project.name} showExtraRepos />
               {copy.note && <Note>{copy.note}</Note>}
-              {isFlagship && <Note>{t.flagship.privateNote}</Note>}
+              {isFlagship && <Note>{site.flagship.privateNote}</Note>}
             </Meta>
           </Reveal>
         </Container>
@@ -256,7 +255,7 @@ function ProjectPage({ slug }: { slug: string }) {
       <Container $narrow>
         <Reveal delay={120}>
           {copy.facts ? (
-            <Facts aria-label={t.project.keyFacts}>
+            <Facts aria-label={site.project.keyFacts}>
               {copy.facts.map((fact) => (
                 <div key={fact.label}>
                   <dt>{fact.label}</dt>
@@ -273,24 +272,24 @@ function ProjectPage({ slug }: { slug: string }) {
 
         <Body>
           <Block aria-labelledby="problem">
-            <SectionEyebrow>{t.project.caseStudy}</SectionEyebrow>
-            <h2 id="problem">{t.project.problem}</h2>
+            <SectionEyebrow>{site.project.caseStudy}</SectionEyebrow>
+            <h2 id="problem">{site.project.problem}</h2>
             <p>{copy.problem}</p>
           </Block>
           <Block aria-labelledby="approach">
-            <h2 id="approach">{t.project.approach}</h2>
+            <h2 id="approach">{site.project.approach}</h2>
             {copy.approach.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </Block>
           <Block aria-labelledby="hardest">
-            <h2 id="hardest">{t.project.hardest}</h2>
+            <h2 id="hardest">{site.project.hardest}</h2>
             {copy.hardest.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </Block>
           <Block aria-labelledby="results">
-            <h2 id="results">{t.project.results}</h2>
+            <h2 id="results">{site.project.results}</h2>
             <ul>
               {copy.results.map((r) => (
                 <li key={r}>{r}</li>
@@ -298,13 +297,13 @@ function ProjectPage({ slug }: { slug: string }) {
             </ul>
           </Block>
           <Block aria-labelledby="stack">
-            <h2 id="stack">{t.project.techStack}</h2>
-            <TechTags tech={project.tech} label={t.project.techStack} />
+            <h2 id="stack">{site.project.techStack}</h2>
+            <TechTags tech={project.tech} label={site.project.techStack} />
           </Block>
 
           <NextCard to={`/projects/${next.slug}`}>
             <span>
-              <small>{t.project.next}</small>
+              <small>{site.project.next}</small>
               <strong>{next.name}</strong>
             </span>
             <ArrowIcon size={20} />
