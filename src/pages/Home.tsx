@@ -68,6 +68,12 @@ const HeroText = styled.div`
     order: 2;
     padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[8]};
   }
+
+  /* Phones: the name comes first, the portrait follows. */
+  @media (max-width: 720px) {
+    order: 1;
+    padding: ${({ theme }) => theme.space[2]} 0 ${({ theme }) => theme.space[7]};
+  }
 `
 
 const pulse = keyframes`
@@ -218,8 +224,9 @@ const PortraitCol = styled.figure`
     max-width: 400px;
   }
 
-  @media (max-width: 640px) {
-    max-width: 300px;
+  @media (max-width: 720px) {
+    order: 2;
+    max-width: 240px;
   }
 `
 
@@ -798,7 +805,7 @@ export function Home() {
                 <Portrait
                   src="/portrait-960.webp"
                   srcSet="/portrait-560.webp 590w, /portrait-960.webp 1010w"
-                  sizes="(max-width: 640px) 300px, (max-width: 900px) 400px, 480px"
+                  sizes="(max-width: 720px) 240px, (max-width: 900px) 400px, 480px"
                   width={1010}
                   height={1146}
                   alt={h.portraitAlt}

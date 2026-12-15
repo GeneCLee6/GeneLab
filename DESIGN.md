@@ -86,8 +86,10 @@ third-party font requests). All three are SIL Open Font License 1.1.
   the prompt box, intro, View work / Resume buttons and GitHub / LinkedIn text
   links, three stats under an ink rule (each figure is checked against the
   data by a test). Right: the portrait plate, a figure caption, and the model
-  card overlapping the plate's lower left. Under 900px the portrait moves on
-  top (400px, 300px under 640px); the model card hides under 480px.
+  card overlapping the plate's lower left. Between 720 and 900px the portrait
+  moves on top (400px); at 720px and below the text comes first and the
+  portrait follows at 240px, so the name is in the first screen on phones.
+  The model card hides under 480px.
 - **Portrait plate**: an arch-topped `band` panel exactly as wide as the
   cut-out (`public/portrait-560/960.webp`, 1010×1146, natural ratio,
   `width: 100%; height: auto`). The photo's straight left, right and bottom
