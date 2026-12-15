@@ -48,17 +48,20 @@ const TopRow = styled.div`
 
 const Name = styled.h1`
   margin: 0;
-  font-size: clamp(32px, 4.5vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: clamp(40px, 5.5vw, 60px);
+  font-weight: 340;
+  letter-spacing: -0.03em;
   line-height: 1.1;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Role = styled.p`
   margin: ${({ theme }) => theme.space[2]} 0 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: ${({ theme }) => theme.color.accent};
 `
 
@@ -77,10 +80,11 @@ const Contacts = styled.dl`
   }
 
   dt {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: 11.5px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
@@ -116,11 +120,12 @@ const Block = styled.section`
 const BlockTitle = styled.h2`
   margin: 0 0 ${({ theme }) => theme.space[5]};
   padding-bottom: ${({ theme }) => theme.space[3]};
-  border-bottom: 2px solid ${({ theme }) => theme.color.text[1]};
-  font-size: 15px;
-  font-weight: 700;
+  border-bottom: 1px solid ${({ theme }) => theme.color.text[1]};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
@@ -144,21 +149,21 @@ const RoleHead = styled.div`
 
 const RoleTitle = styled.h3`
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 420;
   color: ${({ theme }) => theme.color.text[1]};
 
   span {
-    font-weight: 600;
+    font-weight: 400;
     color: ${({ theme }) => theme.color.accent};
   }
 `
 
 const Period = styled.span`
   flex-shrink: 0;
-  font-size: 14px;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12.5px;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
   color: ${({ theme }) => theme.color.text[3]};
 `
 
@@ -230,9 +235,9 @@ const SkillRow = styled.div`
   }
 
   h3 {
-    margin: 4px 0 0;
-    font-size: 15px;
-    font-weight: 700;
+    margin: 2px 0 0;
+    font-size: 18px;
+    font-weight: 420;
     color: ${({ theme }) => theme.color.text[1]};
   }
 

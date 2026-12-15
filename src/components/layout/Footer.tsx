@@ -3,24 +3,24 @@ import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
 import { Signature } from '../ui/Signature'
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
+import { Emph } from '../ui/Emph'
 import { Container } from './Section'
+import { SectionMark } from './SectionMark'
 import { social } from '../../data/social'
 import { site } from '../../content/site'
 
-// A big closing call to action over a soft mesh, then a slim footer bar.
+// A big serif closing line on the paper band, then a slim footer bar with
+// the signature.
 
 const Wrap = styled.footer`
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(50% 80% at 85% 0%, ${({ theme }) => theme.color.meshViolet}2e 0%, transparent 70%),
-    radial-gradient(40% 70% at 10% 100%, ${({ theme }) => theme.color.meshCyan}2e 0%, transparent 70%),
-    ${({ theme }) => theme.color.band};
+  background: ${({ theme }) => theme.color.band};
   border-top: 1px solid ${({ theme }) => theme.color.border};
 `
 
 const Cta = styled.div`
-  padding: ${({ theme }) => theme.space[10]} 0 ${({ theme }) => theme.space[9]};
+  padding: ${({ theme }) => theme.space[9]} 0;
 
   @media (max-width: 760px) {
     padding: ${({ theme }) => theme.space[8]} 0;
@@ -29,12 +29,16 @@ const Cta = styled.div`
 
 const CtaTitle = styled.h2`
   margin: 0;
-  font-size: clamp(40px, 6.4vw, 84px);
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 340;
+  letter-spacing: -0.03em;
   line-height: 0.98;
   color: ${({ theme }) => theme.color.text[1]};
-  max-width: 14ch;
+  max-width: 13ch;
+
+  em {
+    color: ${({ theme }) => theme.color.accent};
+  }
 `
 
 const CtaText = styled.p`
@@ -59,15 +63,16 @@ const Bar = styled.div`
   gap: ${({ theme }) => theme.space[4]};
   padding: ${({ theme }) => theme.space[5]} 0;
   border-top: 1px solid ${({ theme }) => theme.color.border};
-  font-size: 14px;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12.5px;
   color: ${({ theme }) => theme.color.text[3]};
 `
 
 const Brand = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: ${({ theme }) => theme.space[2]};
-  font-weight: 600;
+  gap: ${({ theme }) => theme.space[3]};
+  font-weight: 500;
   color: ${({ theme }) => theme.color.text[1]};
 
   &:hover {
@@ -89,7 +94,7 @@ const Socials = styled.ul`
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: ${({ theme }) => theme.radius.sm};
     color: ${({ theme }) => theme.color.text[2]};
     transition: color 0.18s ease, background-color 0.18s ease;
   }
@@ -105,7 +110,10 @@ export function Footer() {
     <Wrap>
       <Container>
         <Cta>
-          <CtaTitle>{site.footer.ctaTitle}</CtaTitle>
+          <SectionMark index="→" label={site.footer.ctaEyebrow} />
+          <CtaTitle>
+            <Emph text={site.footer.ctaTitle} />
+          </CtaTitle>
           <CtaText>{site.footer.ctaText}</CtaText>
           <Actions>
             <Button href={social.email.url}>
