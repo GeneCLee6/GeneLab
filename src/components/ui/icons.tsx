@@ -110,3 +110,40 @@ export function LinkedInIcon({ size = 16 }: { size?: number }) {
     </svg>
   )
 }
+
+// Stack group icons (home page).
+export function SparkIcon({ size = 20 }: { size?: number }) {
+  return (
+    <Stroke size={size}>
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+      <path d="M19 16v4M17 18h4" />
+    </Stroke>
+  )
+}
+
+export function ServerIcon({ size = 20 }: { size?: number }) {
+  return (
+    <Stroke size={size}>
+      <rect x="3" y="4" width="18" height="7" rx="2" />
+      <rect x="3" y="13" width="18" height="7" rx="2" />
+      <path d="M7 7.5h.01M7 16.5h.01" />
+    </Stroke>
+  )
+}
+
+export function LayoutIcon({ size = 20 }: { size?: number }) {
+  return (
+    <Stroke size={size}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M9 9v11" />
+    </Stroke>
+  )
+}
+
+export function CloudIcon({ size = 20 }: { size?: number }) {
+  return (
+    <Stroke size={size}>
+      <path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z" />
+    </Stroke>
+  )
+}

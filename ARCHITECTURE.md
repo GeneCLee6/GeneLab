@@ -30,7 +30,7 @@ src/
   components/
     layout/           Layout (skip link, scroll handling), Header,
                        Footer, Section primitives
-    project/          ProjectCard, ProjectActions, ProjectMedia, TechTags —
+    project/          FeatureRow, AlsoCard, ProjectActions, ProjectMedia, TechTags —
                        project-aware building blocks
     ui/               dumb primitives: Button, Tag, SectionEyebrow, Reveal,
                        ProjectCover, BackToTop, LogoMark, icons

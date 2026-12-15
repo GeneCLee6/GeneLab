@@ -14,8 +14,8 @@ describe('project content', () => {
 
   it('keeps the requested order of personal projects', () => {
     expect(projects.filter((p) => p.group !== 'flagship').map((p) => p.slug)).toEqual([
-      'wearcast',
       'bridgehall',
+      'wearcast',
       'careermate',
       'tripfolio',
       'arcade',
@@ -46,6 +46,13 @@ describe('project content', () => {
   it('gives every personal project one concrete highlight figure', () => {
     for (const p of projects.filter((x) => x.group !== 'flagship')) {
       expect(p.copy.highlight, p.slug).toMatch(/\d/)
+    }
+  })
+
+  it('gives every featured AI project two or three "What I built" bullets', () => {
+    for (const p of projects.filter((x) => x.group === 'ai')) {
+      expect(p.copy.built?.length, p.slug).toBeGreaterThanOrEqual(2)
+      expect(p.copy.built?.length, p.slug).toBeLessThanOrEqual(3)
     }
   })
 

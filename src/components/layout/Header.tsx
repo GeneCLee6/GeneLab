@@ -6,6 +6,7 @@ import { Signature } from '../ui/Signature'
 import { MailIcon, MenuIcon } from '../ui/icons'
 import { site } from '../../content/site'
 import { social } from '../../data/social'
+import { container } from './Section'
 
 // Breakpoint at which the inline nav links collapse into the menu button.
 // Declared once so the two can never drift apart and leave a width with no
@@ -19,9 +20,9 @@ const Shell = styled.div`
 `
 
 const Bar = styled.header`
-  /* Translucent form of theme.color.bg (#FAF8F4): the backdrop blur needs an
-     alpha value, which a solid token cannot express. */
-  background: rgba(250, 248, 244, 0.84);
+  /* Translucent form of theme.color.bg: the backdrop blur needs an alpha
+     value, which a solid token cannot express. */
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid ${({ theme }) => theme.color.border};
 `
@@ -31,18 +32,8 @@ const Inner = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme }) => theme.space[5]};
-  max-width: ${({ theme }) => theme.maxWidth.home};
-  height: 68px;
-  margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.space[7]};
-
-  @media (max-width: 900px) {
-    padding: 0 ${({ theme }) => theme.space[6]};
-  }
-
-  @media (max-width: 640px) {
-    padding: 0 ${({ theme }) => theme.space[5]};
-  }
+  height: ${({ theme }) => theme.headerHeight};
+  ${container}
 `
 
 const Wordmark = styled(Link)`
@@ -82,34 +73,19 @@ const NavLinks = styled.nav`
 `
 
 const navItem = css`
-  position: relative;
-  padding: 8px 12px;
-  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  height: ${({ theme }) => theme.control.heightCompact};
+  padding: 0 ${({ theme }) => theme.space[3]};
+  border-radius: ${({ theme }) => theme.radius.pill};
+  font-size: ${({ theme }) => theme.type.small};
   font-weight: 500;
   color: ${({ theme }) => theme.color.text[2]};
-  transition: color 0.18s ease;
-
-  /* Hairline underline that draws in on hover. */
-  &::after {
-    content: '';
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 4px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ${({ theme }) => theme.ease.out};
-  }
+  transition: color 0.18s ease, background-color 0.18s ease;
 
   &:hover {
     color: ${({ theme }) => theme.color.text[1]};
-  }
-
-  &:hover::after,
-  &.active::after {
-    transform: scaleX(1);
+    background: ${({ theme }) => theme.color.subtle};
   }
 
   &.active {
@@ -159,11 +135,13 @@ const Panel = styled.div<{ $open: boolean }>`
 const PanelInner = styled.nav`
   display: flex;
   flex-direction: column;
-  padding: ${({ theme }) => theme.space[2]} ${({ theme }) => theme.space[5]} ${({ theme }) => theme.space[4]};
+  ${container}
+  padding-top: ${({ theme }) => theme.space[2]};
+  padding-bottom: ${({ theme }) => theme.space[4]};
 
   a {
-    padding: ${({ theme }) => theme.space[3]} 0;
-    font-size: 17px;
+    padding: ${({ theme }) => theme.space[4]} 0;
+    font-size: ${({ theme }) => theme.type.lede};
     font-weight: 500;
     color: ${({ theme }) => theme.color.text[1]};
     border-bottom: 1px solid ${({ theme }) => theme.color.border};

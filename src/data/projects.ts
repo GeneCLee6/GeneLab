@@ -46,6 +46,11 @@ export interface ProjectCopy {
   results: string[]
   /** Alt text for the screenshot or cover. */
   imageAlt: string
+  /**
+   * Featured AI work only: 2–3 short "What I built" bullets for the home
+   * page. Each one restates a fact already in `approach` / `hardest`.
+   */
+  built?: string[]
   /** One concrete figure for the card, quoted from the README. Never invented. */
   highlight?: string
   /** Optional in-progress badge on the card. */
@@ -112,7 +117,47 @@ export const projects: Project[] = [
   },
 
   // ---------------------------------------------------------------------
-  // AI-powered personal projects. Source: each repo's README.
+  // Featured AI work, in this order. Source: each repo's README (and, for
+  // BridgeHall's Ask the handbook, PR #84 in that repo).
+  {
+    slug: 'bridgehall',
+    name: 'TKU BridgeHall',
+    group: 'ai',
+    tech: ['Anthropic Claude API', 'React', 'TypeScript', 'Vite', 'Cloudflare Workers', 'Playwright'],
+    image: 'bridgehall',
+    motif: 'book',
+    copy: {
+      category: 'RAG Q&A with citations · Claude import',
+      built: [
+        'Ask the handbook: BM25 retrieves the six most relevant sections, Claude answers only from them, and citations are checked on the server.',
+        'Cost guards: 10 questions per member a day, a site-wide daily budget, a max_tokens ceiling and an answer cache.',
+        'Claude import of .doc, .docx and PDF through structured outputs, with a flat schema rebuilt into a tree.',
+      ],
+      highlight: 'Lighthouse accessibility ≥ 0.95, gated in CI',
+      pitch:
+        'A university bridge club’s bidding handbook with “Ask the handbook”: Claude answers members’ questions only from the sections it retrieves and cites every sentence — plus Claude import of Word and PDF files.',
+      problem:
+        'The Tamkang University Bridge Club kept its bidding system and conventions in dozens of Word files that were hard to find and often out of date.',
+      approach: [
+        'Each convention becomes a collapsible card with nested sections and bidding tables, deep links to every section, and fuzzy search (searching “2D” finds 2♦). Members with permission edit in a live-preview editor, and changes go through draft, review and publish with version history.',
+        'Ask the handbook is retrieval-augmented: a serverless function checks the member, retrieves the six most relevant sections with BM25, and sends only those to Claude with a fixed grounded prompt. Citations are checked on the server — an answer without valid citations is shown as “not in the handbook” — and each citation opens the cited section.',
+        'For import, a member uploads a document and Claude, using structured outputs, turns it into the site’s format as a draft that a person checks before publishing. Accounts, content and the import run on the sister project TKU BridgeTable, a Cloudflare Worker.',
+      ],
+      hardest: [
+        'Conventions are trees of sections, but Claude’s structured outputs cannot describe a recursive JSON schema. The import schema is flat instead — each section points to its parent and list items carry a level — and the client rebuilds the tree. A round-trip test flattens every convention and rebuilds it, and the result must be identical.',
+        'Keeping a members’ AI feature cheap and bounded: 10 questions per member per day, a site-wide daily budget, a max_tokens ceiling, a question-length cap, an answer cache keyed by question and content version, and no model call at all when nothing is retrieved.',
+        'Legacy .doc files are parsed in the browser: the import page reads the OLE compound document, walks the piece table to recover the text, and keeps bold, tables and suit symbols.',
+      ],
+      results: [
+        'Live on Vercel for signed-in club members; built in October and November 2026 (about 130 commits, most merged through pull requests), with Ask the handbook live since December.',
+        'An evaluation script reports retrieval recall@6, MRR, citation accuracy, refusal correctness, tokens and cost — for RAG and for a full-context baseline.',
+        'CI gates: home-page JavaScript under 150 kB gzip, a Lighthouse accessibility score of at least 0.95, and Playwright axe, keyboard and screenshot checks.',
+        'The repository is public but the club’s content is not: the build fails if any convention text ends up in the bundle.',
+      ],
+      imageAlt: 'TKU BridgeHall’s Ask the handbook page: an AI that reads only the most relevant sections and cites every sentence',
+      note: 'The handbook and Ask the handbook are for signed-in club members; the Live link opens the sign-in page.',
+    },
+  },
   {
     slug: 'wearcast',
     name: 'WearCast',
@@ -122,6 +167,11 @@ export const projects: Project[] = [
     motif: 'weather',
     copy: {
       category: 'Grounded tool-use assistant',
+      built: [
+        'A Claude assistant that answers through tool calls — get_forecast and get_outfit_advice — against the same logic the UI renders.',
+        '18 outfit rules covering temperature, rain, wind, humidity, day-to-night swing and UV.',
+        'A public LLM endpoint with an origin check, per-IP rate limit, daily budget and max_tokens cap; the key stays on the server.',
+      ],
       highlight: '18 outfit rules, shared by the UI and the AI',
       pitch:
         'Forecasts for your saved cities, outfit advice from the actual conditions, and a Claude assistant that only answers from data it has looked up.',
@@ -143,39 +193,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'bridgehall',
-    name: 'TKU BridgeHall',
-    group: 'ai',
-    tech: ['Anthropic Claude API', 'React', 'TypeScript', 'Vite', 'Cloudflare Workers', 'Playwright'],
-    image: 'bridgehall',
-    motif: 'book',
-    copy: {
-      category: 'Claude document import · RAG Q&A in progress',
-      highlight: 'Lighthouse accessibility ≥ 0.95, gated in CI',
-      pitch:
-        'A university bridge club’s bidding system, turned from dozens of Word files into a searchable handbook — with Claude importing .doc, .docx and PDF files as structured content.',
-      problem:
-        'The Tamkang University Bridge Club kept its bidding system and conventions in dozens of Word files that were hard to find and often out of date.',
-      approach: [
-        'Each convention becomes a collapsible card with nested sections and bidding tables, deep links to every section, and fuzzy search (searching “2D” finds 2♦). Members with permission edit in a live-preview editor, and changes go through draft, review and publish with version history.',
-        'For import, a member uploads a document and Claude, using structured outputs, turns it into the site’s format as a draft that a person checks before publishing. Accounts, content and the import run on the sister project TKU BridgeTable, a Cloudflare Worker.',
-      ],
-      hardest: [
-        'Conventions are trees of sections, but Claude’s structured outputs cannot describe a recursive JSON schema. The import schema is flat instead — each section points to its parent and list items carry a level — and the client rebuilds the tree. A round-trip test flattens every convention and rebuilds it, and the result must be identical.',
-        'Legacy .doc files are parsed in the browser: the import page reads the OLE compound document, walks the piece table to recover the text, and keeps bold, tables and suit symbols.',
-      ],
-      results: [
-        'Live on Vercel for signed-in club members; built in October and November 2026, about 130 commits, most merged through pull requests.',
-        'CI gates: home-page JavaScript under 150 kB gzip, a Lighthouse accessibility score of at least 0.95, and Playwright axe, keyboard and screenshot checks.',
-        'The repository is public but the club’s content is not: the build fails if any convention text ends up in the bundle.',
-      ],
-      imageAlt: 'TKU BridgeHall’s Ask the handbook page: an AI that answers from the most relevant sections and cites every sentence, 20 questions a day',
-      status: 'RAG Q&A with citations — in progress',
-      note: 'The handbook is for signed-in club members and has no public page yet, so there is no Live link.',
-    },
-  },
-
-  {
     slug: 'careermate',
     name: 'CareerMate',
     group: 'ai',
@@ -184,6 +201,11 @@ export const projects: Project[] = [
     motif: 'chat',
     copy: {
       category: 'AI interview & resume practice',
+      built: [
+        'Claude chat grounded in the user’s profile and uploaded resumes, streamed over server-sent events.',
+        'An eval harness: synthetic resumes with planted problems, and a blind LLM judge checked against hand labels (Cohen’s kappa).',
+        'Eval runs through the Message Batches API at half price, and stop before sending if the estimated cost is over budget.',
+      ],
       highlight: 'Eval runs at 50% cost via the Message Batches API',
       pitch:
         'An AI career practice partner: chat with Claude about your resume, interviews and career plans, grounded in the resume you upload — with an eval harness that measures its resume reviews.',

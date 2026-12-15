@@ -19,16 +19,17 @@ Vite + styled-components). Single owner, static content, no backend.
 
 ## Current status
 
-**Round 9** (December 2026) gave the site an editorial look — serif display
-type on warm paper, mono engineering details, numbered sections — for Gene's
-Junior AI Engineer job search in Melbourne. See `DESIGN.md` for the system.
+**Round 7** (December 2026) replaced the dark theme with a bright, clean,
+light design and restructured the site for Gene's Junior AI Engineer job
+search in Melbourne. See `DESIGN.md` for the system.
 
-- **Home** (`/`) — hero (very large serif name, positioning, typed
-  prompt → answer, background-removed half-body portrait on an arch plate
-  with a "model card", View work / Resume / GitHub / LinkedIn, three stats),
-  **flagship** OnCallOps (team, commercial; product site, no repo), **AI projects** (WearCast, TKU BridgeHall, CareerMate), **more
-  projects** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk), stack, about
-  + contact.
+- **Home** (`/`) — hero (very large name, positioning, background-removed
+  half-body portrait on an accent arch, View work / Resume / GitHub /
+  LinkedIn, three stats), **flagship** OnCallOps on the one dark section
+  (team, commercial; private code, public product site), **featured AI work**
+  (TKU BridgeHall, WearCast, CareerMate — large alternating rows), **also
+  built** (Tripfolio, TKU Arcade, TKU BridgeTable, LongTalk — small 4-up
+  cards), stack, about + contact.
 - **Case studies** (`/projects/:slug`) — problem, approach, hardest part,
   results, tech stack, for every project.
 - **Resume** (`/resume`) — rendered from `src/data/resume.ts` (matching the PDF), with a PDF download.
@@ -62,9 +63,10 @@ What has not changed:
   copy), and the
   resume once claimed EC2 experience that turned out to be Elastic Beanstalk
   provisioning EC2 on Gene's behalf.
-- **Keep shipped work separate from learning.** `learning` in
-  `src/data/skills.ts` renders in its own labelled row. Don't promote an entry
-  into the main stack groups without confirming Gene has actually built with it.
+- **Keep shipped work separate from learning.** The stack groups in
+  `src/data/skills.ts` list only what Gene has built with; there is no
+  "currently learning" row any more. Don't add an entry without confirming
+  Gene has actually built with it.
 - **Never render a link that 404s or lands on a login wall.** A `null` URL in
   `src/data/links.ts` renders no button; `membersOnly: true` keeps the URL but
   hides the Live button (TKU BridgeHall).
@@ -90,7 +92,7 @@ npm run build      # tsc -b + vite build
   colors or font stacks in components; pull from `theme`.
 - New sections should reuse the patterns in `DESIGN.md` §5 (`Section` /
   `SectionTitle` / `SectionEyebrow` from `components/layout/Section.tsx`, the
-  `Tag` variants, `ProjectCard`) rather than inventing new visual language.
+  `Tag` variants, `FeatureRow` / `AlsoCard`) rather than inventing new visual language.
 - **Every UI string goes in `src/content/site.ts`**; project copy in
   `src/data/projects.ts`. Hero stats are checked against the data by a test.
 - Watch the accent budget (`DESIGN.md` §2): roughly one accent element per

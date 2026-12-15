@@ -3,9 +3,8 @@
 //
 // Every entry is backed by shipped code — the AI group by OnCallOps, the cloud
 // group by CareerMate's S3/Elastic Beanstalk work and the CI pipelines in the
-// sibling repos. Nothing aspirational: things Gene is currently learning live
-// in `learning`, labelled as such, not mixed into the main list where a reader
-// would take them as working knowledge.
+// sibling repos. Nothing aspirational: anything Gene is still learning stays
+// off this list, where a reader would take it as working knowledge.
 
 import type { TechCategory } from './tech'
 
@@ -39,7 +38,3 @@ export const skillGroups: SkillGroup[] = [
     skills: ['AWS S3', 'Elastic Beanstalk', 'Vercel', 'Docker', 'GitHub Actions', 'pytest', 'Playwright', 'Git'],
   },
 ]
-
-// Kept visually separate on the page. Claiming these as current skills is
-// what gets someone caught in a technical interview.
-export const learning = ['RAG pipelines', 'Vector search', 'Model evaluation']

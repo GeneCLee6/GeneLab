@@ -1,19 +1,20 @@
 import styled, { css } from 'styled-components'
 
-// Small monospace metadata chip, like a label on a spec sheet.
+// Small metadata chip.
 //   (default)  neutral — most technologies
 //   $ai        accent-tinted — AI / LLM technologies, the only colour a tag carries
 //   $status    dashed with an accent dot — in-progress states
-export const Tag = styled.span<{ $ai?: boolean; $status?: boolean }>`
+//   $dark      for the dark flagship section
+export const Tag = styled.span<{ $ai?: boolean; $status?: boolean; $dark?: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: ${({ theme }) => theme.font.mono};
-  font-size: 12px;
-  font-weight: 450;
-  line-height: 1.4;
-  padding: 3px 8px;
-  border-radius: ${({ theme }) => theme.radius.sm};
+  font-size: ${({ theme }) => theme.type.caption};
+  font-weight: 500;
+  line-height: 1;
+  height: 28px;
+  padding: 0 ${({ theme }) => theme.space[3]};
+  border-radius: ${({ theme }) => theme.radius.pill};
   border: 1px solid ${({ theme }) => theme.color.border};
   background: ${({ theme }) => theme.color.surface};
   color: ${({ theme }) => theme.color.text[2]};
@@ -27,12 +28,19 @@ export const Tag = styled.span<{ $ai?: boolean; $status?: boolean }>`
       color: ${theme.color.accentHover};
     `}
 
+  ${({ $dark, $ai, theme }) =>
+    $dark &&
+    css`
+      background: ${theme.color.dark.wash};
+      border-color: ${theme.color.dark.border};
+      color: ${$ai ? theme.color.dark.accent : theme.color.dark.text2};
+    `}
+
   ${({ $status, theme }) =>
     $status &&
     css`
       border-style: dashed;
       border-color: ${theme.color.borderStrong};
-      white-space: normal;
 
       &::before {
         content: '';
@@ -48,7 +56,7 @@ export const Tag = styled.span<{ $ai?: boolean; $status?: boolean }>`
 export const TagList = styled.ul`
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: ${({ theme }) => theme.space[2]};
   list-style: none;
   margin: 0;
   padding: 0;
