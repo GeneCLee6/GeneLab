@@ -15,9 +15,7 @@ import { NotFound } from './NotFound'
 
 const Head = styled.header`
   padding: ${({ theme }) => theme.space[7]} 0 ${({ theme }) => theme.space[6]};
-  background:
-    radial-gradient(900px 360px at 90% -20%, ${({ theme }) => theme.color.accentSoft} 0%, transparent 70%),
-    ${({ theme }) => theme.color.bg};
+  background: ${({ theme }) => theme.color.bg};
 `
 
 const Back = styled(Link)`
@@ -36,28 +34,34 @@ const Back = styled(Link)`
 
 const Badge = styled.span<{ $flagship: boolean }>`
   display: inline-flex;
-  padding: 5px 12px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  font-size: 13px;
-  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: ${({ theme }) => theme.radius.sm};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   background: ${({ theme, $flagship }) => ($flagship ? theme.color.accent : theme.color.accentSoft)};
   color: ${({ theme, $flagship }) => ($flagship ? theme.color.onAccent : theme.color.accentHover)};
 `
 
 const Title = styled.h1`
   margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(44px, 7vw, 80px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 330;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-variation-settings: 'opsz' 144;
   color: ${({ theme }) => theme.color.text[1]};
 `
 
 const Lede = styled.p`
-  margin: ${({ theme }) => theme.space[4]} 0 0;
-  font-size: clamp(17px, 2vw, 20px);
-  line-height: 1.6;
-  color: ${({ theme }) => theme.color.text[2]};
+  margin: ${({ theme }) => theme.space[5]} 0 0;
+  font-family: ${({ theme }) => theme.font.display};
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 350;
+  line-height: 1.5;
+  color: ${({ theme }) => theme.color.text[1]};
   max-width: 62ch;
   text-wrap: pretty;
 `
@@ -71,7 +75,8 @@ const Meta = styled.div`
 
 const Note = styled.p`
   margin: 0;
-  font-size: 14px;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: 12.5px;
   color: ${({ theme }) => theme.color.text[3]};
 `
 
@@ -101,13 +106,13 @@ const Facts = styled.dl`
   border: 1px solid ${({ theme }) => theme.color.border};
   border-radius: ${({ theme }) => theme.radius.lg};
   background: ${({ theme }) => theme.color.surface};
-  box-shadow: ${({ theme }) => theme.shadow.sm};
 
   dt {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: 11.5px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
@@ -132,9 +137,9 @@ const Block = styled.section`
 
   h2 {
     margin: 0 0 ${({ theme }) => theme.space[4]};
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 32px;
+    font-weight: 380;
+    letter-spacing: -0.015em;
     color: ${({ theme }) => theme.color.text[1]};
   }
 
@@ -183,13 +188,18 @@ const NextCard = styled(Link)`
 
   small {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
+    font-family: ${({ theme }) => theme.font.mono};
+    font-size: 11.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: ${({ theme }) => theme.color.text[3]};
   }
 
   strong {
-    font-size: 20px;
+    font-family: ${({ theme }) => theme.font.display};
+    font-size: 28px;
+    font-weight: 380;
     letter-spacing: -0.015em;
   }
 

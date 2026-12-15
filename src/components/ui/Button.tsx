@@ -1,13 +1,13 @@
 import styled, { css } from 'styled-components'
 
-// Pill buttons. Renders as an <a> by default; pass `as={Link}` for internal
-// routes. `$variant`:
-//   primary    accent fill with a soft accent glow
-//   secondary  white with a hairline border (light sections)
-//   inverse    white fill on the dark flagship section
-//   ghostDark  translucent outline on the dark flagship section
-// Hover: 1px lift and a deeper shadow; trailing arrows nudge right.
-type Variant = 'primary' | 'secondary' | 'inverse' | 'ghostDark'
+// Squared-off buttons with a 4px radius, to sit with the thin rules of the
+// editorial layout. Renders as an <a> by default; pass `as={Link}` for
+// internal routes. `$variant`:
+//   primary    accent fill
+//   secondary  paper-white with a hairline border
+//   ink        near-black fill (the one strong button in a light block)
+// Hover: 1px lift; trailing arrows nudge right.
+type Variant = 'primary' | 'secondary' | 'ink'
 
 export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
   display: inline-flex;
@@ -17,7 +17,7 @@ export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
   font-family: ${({ theme }) => theme.font.sans};
   font-weight: 600;
   line-height: 1.2;
-  border-radius: ${({ theme }) => theme.radius.pill};
+  border-radius: ${({ theme }) => theme.radius.sm};
   border: 1px solid transparent;
   white-space: nowrap;
   cursor: pointer;
@@ -27,12 +27,12 @@ export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
   ${({ $compact }) =>
     $compact
       ? css`
-          padding: 8px 14px;
+          padding: 8px 12px;
           font-size: 13.5px;
         `
       : css`
-          padding: 13px 24px;
-          font-size: 15.5px;
+          padding: 13px 22px;
+          font-size: 15px;
         `}
 
   svg {
@@ -53,46 +53,34 @@ export const Button = styled.a<{ $variant?: Variant; $compact?: boolean }>`
       case 'secondary':
         return css`
           background: ${theme.color.surface};
-          border-color: ${theme.color.border};
+          border-color: ${theme.color.borderStrong};
           color: ${theme.color.text[1]};
-          box-shadow: ${theme.shadow.sm};
 
           &:hover {
             color: ${theme.color.text[1]};
-            border-color: ${theme.color.borderStrong};
-            box-shadow: ${theme.shadow.md};
+            border-color: ${theme.color.text[1]};
+            box-shadow: ${theme.shadow.sm};
           }
         `
-      case 'inverse':
+      case 'ink':
         return css`
-          background: ${theme.color.dark.text1};
-          color: ${theme.color.dark.bg};
+          background: ${theme.color.text[1]};
+          color: ${theme.color.bg};
 
           &:hover {
-            color: ${theme.color.dark.bg};
-            background: #ffffff;
-          }
-        `
-      case 'ghostDark':
-        return css`
-          background: rgba(255, 255, 255, 0.04);
-          border-color: ${theme.color.dark.border};
-          color: ${theme.color.dark.text1};
-
-          &:hover {
-            color: ${theme.color.dark.text1};
-            border-color: rgba(255, 255, 255, 0.28);
+            color: ${theme.color.bg};
+            background: ${theme.color.accentHover};
           }
         `
       default:
         return css`
           background: ${theme.color.accent};
           color: ${theme.color.onAccent};
-          box-shadow: ${theme.shadow.accent};
 
           &:hover {
             background: ${theme.color.accentHover};
             color: ${theme.color.onAccent};
+            box-shadow: ${theme.shadow.md};
           }
         `
     }
@@ -113,15 +101,14 @@ export const IconButton = styled.button`
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid ${({ theme }) => theme.color.border};
-  border-radius: ${({ theme }) => theme.radius.pill};
+  border: 1px solid ${({ theme }) => theme.color.borderStrong};
+  border-radius: ${({ theme }) => theme.radius.sm};
   background: ${({ theme }) => theme.color.surface};
   color: ${({ theme }) => theme.color.text[1]};
   cursor: pointer;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 
   &:hover {
-    border-color: ${({ theme }) => theme.color.borderStrong};
-    background: ${({ theme }) => theme.color.subtle};
+    border-color: ${({ theme }) => theme.color.text[1]};
   }
 `

@@ -19,9 +19,9 @@ const Shell = styled.div`
 `
 
 const Bar = styled.header`
-  /* Translucent form of theme.color.bg (#FFFFFF): the backdrop blur needs an
+  /* Translucent form of theme.color.bg (#FAF8F4): the backdrop blur needs an
      alpha value, which a solid token cannot express. */
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(250, 248, 244, 0.84);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid ${({ theme }) => theme.color.border};
 `
@@ -34,7 +34,11 @@ const Inner = styled.div`
   max-width: ${({ theme }) => theme.maxWidth.home};
   height: 68px;
   margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.space[6]};
+  padding: 0 ${({ theme }) => theme.space[7]};
+
+  @media (max-width: 900px) {
+    padding: 0 ${({ theme }) => theme.space[6]};
+  }
 
   @media (max-width: 640px) {
     padding: 0 ${({ theme }) => theme.space[5]};
@@ -78,16 +82,34 @@ const NavLinks = styled.nav`
 `
 
 const navItem = css`
+  position: relative;
   padding: 8px 12px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   color: ${({ theme }) => theme.color.text[2]};
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.18s ease;
+
+  /* Hairline underline that draws in on hover. */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ${({ theme }) => theme.ease.out};
+  }
 
   &:hover {
     color: ${({ theme }) => theme.color.text[1]};
-    background: ${({ theme }) => theme.color.subtle};
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
   }
 
   &.active {

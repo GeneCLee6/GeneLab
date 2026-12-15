@@ -12,9 +12,9 @@ const Wrap = styled.div`
 
   h1 {
     margin: 0 0 ${({ theme }) => theme.space[3]};
-    font-size: clamp(32px, 5vw, 44px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 340;
+    letter-spacing: -0.025em;
   }
 
   p {
