@@ -29,17 +29,14 @@ export const summary =
 export const experience: ResumeRole[] = [
   {
     title: 'AI Engineer',
-    org: 'OnCallOps',
-    meta: 'DOVIK · Melbourne (remote) · team of nine',
+    org: 'DOVIK',
+    meta: 'Melbourne (remote)',
     period: 'Aug 2026 – Present',
     bullets: [
-      'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, in a cross-functional team of nine; 105 pull requests merged.',
-      'Moved the call flow to LangGraph with saved state, so a call continues after a server restart without repeating a booking.',
-      'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
-      'Built booking logic in Python and PostgreSQL that prevents double bookings, tested with four callers competing for three slots on a real database.',
-      'Kept each business\'s data separate with row-level security on 11 tables, and wrote 600+ automated tests that run in CI.',
+      'Develop the booking system of an AI voice agent product in a cross-functional team of nine.',
+      'Work through pull requests, code review and CI, with regular delivery to a shared codebase.',
     ],
-    stack: ['Python', 'LangGraph', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'pytest', 'GitHub Actions'],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LangGraph', 'pytest', 'GitHub Actions'],
   },
   {
     title: 'Frontend Developer',
@@ -80,8 +77,19 @@ export const experience: ResumeRole[] = [
 
 export const resumeProjects: ResumeProject[] = [
   {
+    slug: 'oncallops',
+    title: 'OnCallOps: AI voice agent for trade businesses (team project at DOVIK)',
+    bullets: [
+      'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, with 105 pull requests merged.',
+      'Moved the call flow to LangGraph with saved state, so a call continues after a server restart without repeating a booking.',
+      'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
+      'Built booking logic in Python and PostgreSQL that prevents double bookings, tested with four callers competing for three slots on a real database.',
+      'Kept each business\'s data separate with row-level security on 11 tables, and wrote 600+ automated tests that run in CI.',
+    ],
+  },
+  {
     slug: 'bridgehall',
-    title: 'TKU BridgeHall: handbook with RAG question answering',
+    title: 'TKU BridgeHall: handbook with RAG question answering (independent)',
     bullets: [
       'Built retrieval-augmented Q&A over about 300 handbook sections: keyword (BM25) retrieval, answers with a citation for each claim, and a clear "not found" when the handbook has no answer.',
       'Controlled cost with a per-member daily limit, a daily spending cap and a 24-hour answer cache; wrote an evaluation script for retrieval, citation and refusal accuracy.',
@@ -90,19 +98,11 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: 'careermate',
-    title: 'CareerMate: AI career assistant',
+    title: 'CareerMate: AI career assistant (independent)',
     bullets: [
       'Built a chat assistant that has read the user\'s resume, with streamed replies and clean recovery when an AI call fails.',
       'Added a defence against prompt injection in uploaded files, and daily AI usage limits for each account and the whole site.',
       'Designed an evaluation harness that tests the assistant on synthetic resumes with planted problems, using a second model as judge.',
-    ],
-  },
-  {
-    slug: 'wearcast',
-    title: 'WearCast: weather assistant with tool use',
-    bullets: [
-      'Built a Claude assistant that answers weather questions through typed tool calls, sharing one set of outfit rules with the interface so both give the same advice.',
-      'Protected the public endpoint with an origin check, a per-IP rate limit and a daily request budget.',
     ],
   },
 ]
