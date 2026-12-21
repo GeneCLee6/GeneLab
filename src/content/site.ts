@@ -118,6 +118,8 @@ export const site = {
     linkedin: 'LinkedIn',
     github: 'GitHub',
     experience: 'Experience',
+    projects: 'Selected projects',
+    caseStudy: 'Case study',
     skills: 'Skills',
     otherExperience: 'Other experience',
     education: 'Education',

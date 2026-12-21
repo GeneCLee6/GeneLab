@@ -22,7 +22,11 @@ register('ai', [
   'Agent runtimes',
   'LLM guardrail design',
   'Structured extraction',
+  'RAG',
   'RAG pipelines',
+  'Tool use',
+  'Structured outputs',
+  'LLM evaluation',
   'Vector search',
   'Model evaluation',
 ])

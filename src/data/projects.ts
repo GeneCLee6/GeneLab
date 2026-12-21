@@ -203,7 +203,7 @@ export const projects: Project[] = [
       category: 'AI interview & resume practice',
       built: [
         'Claude chat grounded in the user’s profile and uploaded resumes, streamed over server-sent events.',
-        'An eval harness: synthetic resumes with planted problems, and a blind LLM judge checked against hand labels (Cohen’s kappa).',
+        'An eval harness: synthetic resumes with planted problems, and a blind LLM judge that decides which ones each review found.',
         'Eval runs through the Message Batches API at half price, and stop before sending if the estimated cost is over budget.',
       ],
       highlight: 'Eval runs at 50% cost via the Message Batches API',
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       ],
       hardest: [
         'Measuring quality, not just shipping a prompt. Synthetic resumes are generated with known, planted problems and checked by a person; each candidate configuration reviews them, and a blind LLM judge with structured output decides which problems each review found.',
-        'The judge itself is checked against hand labels (agreement rate and Cohen’s kappa). Runs go through the Message Batches API at half price, can resume after a crash, and stop before sending anything if the estimated cost is over budget.',
+        'The next step is to check the judge itself against hand labels (agreement rate and Cohen’s kappa). Runs go through the Message Batches API at half price, can resume after a crash, and stop before sending anything if the estimated cost is over budget.',
       ],
       results: [
         'Live at careermate.pages.dev.',

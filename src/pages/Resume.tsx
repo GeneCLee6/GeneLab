@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 import { Container } from '../components/layout/Section'
 import { Button } from '../components/ui/Button'
 import { Tag, TagList } from '../components/ui/Tag'
 import { DownloadIcon } from '../components/ui/icons'
 import { TechTags } from '../components/project/TechTags'
-import { summary, experience, otherExperience, education, training } from '../data/resume'
+import { summary, experience, resumeProjects, otherExperience, education, training } from '../data/resume'
 import { skillGroups } from '../data/skills'
 import { social, location } from '../data/social'
 import { site } from '../content/site'
@@ -188,6 +189,10 @@ const Bullets = styled.ul`
   }
 `
 
+const ProjectBullets = styled(Bullets)`
+  margin-top: ${({ theme }) => theme.space[3]};
+`
+
 const Row = styled.div`
   display: flex;
   align-items: baseline;
@@ -309,6 +314,28 @@ export function Resume() {
                   ))}
                 </Bullets>
                 {role.stack && <TechTags tech={role.stack} label={site.project.techStack} />}
+              </RoleItem>
+            ))}
+          </Block>
+
+          <Block aria-labelledby="r-projects">
+            <BlockTitle id="r-projects">{site.resume.projects}</BlockTitle>
+            {resumeProjects.map((project) => (
+              <RoleItem key={project.slug}>
+                <RoleHead>
+                  <RoleTitle>{project.title}</RoleTitle>
+                  <Period>
+                    <Link to={`/projects/${project.slug}`}>
+                      {site.resume.caseStudy}
+                      <span className="visually-hidden">: {project.title}</span>
+                    </Link>
+                  </Period>
+                </RoleHead>
+                <ProjectBullets>
+                  {project.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ProjectBullets>
               </RoleItem>
             ))}
           </Block>
