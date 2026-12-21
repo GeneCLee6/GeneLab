@@ -24,7 +24,7 @@ export interface ResumeProject {
 }
 
 export const summary =
-  'AI engineer with a full-stack background and a Master of IT. I build LLM applications and the engineering that makes them dependable: retrieval, tool use, guardrails, evaluation and cost limits. Currently own the booking subsystem of a multi-tenant AI voice agent in a team of nine, and have shipped three Claude-powered products of my own. Earlier commercial experience in React and Node.js.'
+  'AI engineer with about two years of hands-on development experience (commercial web work in 2022–23, AI products in 2026) and a Master of IT. I own the booking subsystem of a multi-tenant AI voice agent in a team of nine: 105 merged pull requests and 600+ automated tests. I have also designed and shipped seven live products of my own, three of them centred on Claude, covering RAG, tool use, guardrails, evaluation and cost limits. I work with AI coding agents every day, under my own specifications, code review and tests.'
 
 export const experience: ResumeRole[] = [
   {
