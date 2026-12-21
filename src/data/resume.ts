@@ -24,7 +24,7 @@ export interface ResumeProject {
 }
 
 export const summary =
-  'AI engineer with a full-stack background, a Master of IT and around 2 years of hands-on development experience across commercial web applications and AI products. Skilled in taking large language model (LLM) features from idea to production, including RAG, AI agents, guardrails and evaluation, on a strong base of TypeScript, React and Node.js. Used to working in cross-functional Agile teams with code review, automated testing and CI/CD. Communicates clearly with clients and teammates, and takes care over quality.'
+  'AI engineer with a full-stack background, a Master of IT and 2+ years of hands-on development experience, including commercial web applications and AI products. Skilled in taking large language model (LLM) features from idea to production, including RAG, AI agents, guardrails and evaluation, on a strong base of TypeScript, React and Node.js. Used to working in cross-functional Agile teams with code review, automated testing and CI/CD. Communicates clearly with clients and teammates, and takes care over quality.'
 
 export const experience: ResumeRole[] = [
   {
