@@ -111,7 +111,7 @@ export const projects: Project[] = [
         { label: 'Role', value: 'AI & Full-Stack Engineer (backend)' },
         { label: 'Team', value: '9 people, cross-functional' },
         { label: 'Period', value: 'Aug 2026 — present' },
-        { label: 'Setting', value: 'Freelance team project · Melbourne (remote)' },
+        { label: 'Setting', value: 'Team project · Melbourne (remote)' },
       ],
     },
   },
