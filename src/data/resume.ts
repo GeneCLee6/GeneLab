@@ -48,7 +48,7 @@ export const experience: ResumeRole[] = [
     period: 'Jul 2022 – Apr 2023',
     bullets: [
       'Built React and Ant Design screens for a client project in an Agile team, delivering new features to the client every week.',
-      'Turned user cases and client needs into working screens, working closely with the back-end developers.',
+      'Built a desktop-style file manager with a folder tree, copy and paste, and drag-to-select.',
       'Connected the front end to back-end REST APIs, and tested the endpoints with Postman.',
       'Built reusable components and page routing with React Router, and kept styles consistent with Less.',
       'Reported progress to the client and project manager every week, and tracked tasks on Trello.',
@@ -61,7 +61,7 @@ export const experience: ResumeRole[] = [
     meta: 'Hobart, TAS',
     period: 'May 2022 – Apr 2023',
     bullets: [
-      "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end, launched for the restaurant's customers to order online.",
+      "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end, used by the restaurant's customers to order online.",
       'Integrated PayPal so customers could pay online.',
       'Maintained the system after launch, fixing bugs and shipping changes from client requests, deployed on Vercel.',
       'Worked directly with clients to clarify requirements and explain technical options in plain language.',
@@ -75,8 +75,7 @@ export const experience: ResumeRole[] = [
     meta: 'Remote',
     period: 'Feb 2022 – Apr 2022',
     bullets: [
-      'Built the JobPin company website from business analyst requirements and UI designs, using React, TypeScript and static site generation.',
-      'Connected pages to back-end APIs to support user interactions.',
+      'Built two pages of the JobPin company website from business analyst requirements and UI designs, using React, TypeScript and static site generation, and connected them to the back-end API and database.',
       "Added features to JR Academy's existing learning and survey platforms, working with business analysts and DevOps engineers.",
       'Worked in two-week Scrum sprints with daily stand-ups, refinement and retrospectives, and demonstrated the work at the end of each sprint.',
       'Found problems in the existing website and proposed fixes to the team.',
