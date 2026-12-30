@@ -28,7 +28,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'backend',
-    skills: ['Python', 'FastAPI', 'Node.js', 'Express', 'REST APIs', 'PostgreSQL', 'MongoDB', 'SQLAlchemy'],
+    skills: ['Node.js', 'Express', 'REST APIs', 'PostgreSQL', 'MongoDB'],
   },
   {
     category: 'frontend',
@@ -36,6 +36,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'cloud',
-    skills: ['AWS S3', 'Cloudflare Workers', 'Vercel', 'Docker', 'GitHub Actions', 'pytest', 'Playwright', 'Git'],
+    skills: ['AWS S3', 'Cloudflare Workers', 'Vercel', 'Docker', 'GitHub Actions', 'Playwright', 'Git'],
   },
 ]
