@@ -33,11 +33,9 @@ export const experience: ResumeRole[] = [
     meta: 'Melbourne (remote)',
     period: 'Aug 2026 – Present',
     bullets: [
-      'Develop back-end features for an AI voice agent product in a cross-functional team of nine.',
-      'Take the booking features (availability, slot holds, confirmation, rescheduling and cancellation) from written requirements to merged code, with tests and documentation, so the voice agent can offer callers real appointment times.',
-      'Define the booking interface the call flow uses to check availability, hold a slot and confirm a booking, agreed with the teammates who own the call flow and audio.',
-      'Ship every change through pull requests with peer code review and CI, keeping a shared codebase stable.',
-      'Use AI coding agents every day to plan, write and test code, and check their output against the specification and the tests.',
+      "Develop the booking subsystem of OnCallOps, the company's AI voice agent for trade businesses, in a cross-functional team of nine. The product is in an invite-only pilot.",
+      'Take booking features from written requirements to merged code, and define the interface the call flow uses to book; details under OnCallOps in Projects.',
+      'Work through pull requests, code review and CI, using AI coding agents daily and checking their output against the tests.',
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'LangGraph', 'pytest', 'GitHub Actions'],
   },
@@ -51,9 +49,8 @@ export const experience: ResumeRole[] = [
       'Built a desktop-style file manager with a folder tree, copy and paste, and drag-to-select.',
       'Connected the front end to back-end REST APIs, and tested the endpoints with Postman.',
       'Built reusable components and page routing with React Router, and kept styles consistent with Less.',
-      'Reported progress to the client and project manager every week, and tracked tasks on Trello.',
     ],
-    stack: ['React', 'JavaScript', 'Ant Design', 'Lodash', 'Less', 'MongoDB', 'Docker', 'Postman'],
+    stack: ['React', 'JavaScript', 'Ant Design', 'Lodash', 'Less', 'MongoDB', 'Docker', 'Postman', 'Trello'],
   },
   {
     title: 'Web Developer',
@@ -61,8 +58,7 @@ export const experience: ResumeRole[] = [
     meta: 'Hobart, TAS',
     period: 'May 2022 – Apr 2023',
     bullets: [
-      "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end, used by the restaurant's customers to order online.",
-      'Integrated PayPal so customers could pay online.',
+      "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end, used by the restaurant's customers to order and pay online through PayPal.",
       'Maintained the system after launch, fixing bugs and shipping changes from client requests, deployed on Vercel.',
       'Worked directly with clients to clarify requirements and explain technical options in plain language.',
       "Improved search engine optimisation (SEO) for a client's Shopify store.",
@@ -77,8 +73,7 @@ export const experience: ResumeRole[] = [
     bullets: [
       'Built two pages of the JobPin company website from business analyst requirements and UI designs, using React, TypeScript and static site generation, and connected them to the back-end API and database.',
       "Added features to JR Academy's existing learning and survey platforms, working with business analysts and DevOps engineers.",
-      'Worked in two-week Scrum sprints with daily stand-ups, refinement and retrospectives, and demonstrated the work at the end of each sprint.',
-      'Found problems in the existing website and proposed fixes to the team.',
+      'Worked in two-week Scrum sprints and demonstrated the work at the end of each sprint.',
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'styled-components', 'Ant Design', 'MongoDB', 'Jira', 'Bitbucket'],
   },
@@ -87,20 +82,21 @@ export const experience: ResumeRole[] = [
 export const resumeProjects: ResumeProject[] = [
   {
     slug: 'oncallops',
-    title: 'OnCallOps: AI voice agent for trade businesses (team project at DOVIK, in pilot)',
+    title: 'OnCallOps: AI voice agent for trade businesses (my work at DOVIK, invite-only pilot)',
     bullets: [
       'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, with 105 pull requests merged.',
       'Moved the call flow to LangGraph with saved state, so a call continues after a server restart without repeating a booking.',
       'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
-      'Built booking logic in Python and PostgreSQL that prevents double bookings and releases expired holds, tested on a real database with four callers competing for three slots and with repeated requests.',
-      'Kept each business\'s data separate with row-level security on 11 tables, and wrote 600+ automated tests that run in CI.',
+      'Built the booking features (availability, slot holds, confirmation, rescheduling and cancellation) in Python and PostgreSQL, preventing double bookings and releasing expired holds.',
+      "Kept each business's data separate with row-level security on 11 tables.",
+      'Wrote 600+ automated tests that run in CI, covering four callers competing for three slots on a real database, expired holds, repeated requests and replayed multi-turn calls.',
     ],
   },
   {
     slug: 'bridgehall',
     title: 'TKU BridgeHall: handbook with RAG question answering (independent)',
     bullets: [
-      'Built retrieval-augmented Q&A over about 300 handbook sections: keyword (BM25) retrieval, answers with a citation for each claim, and a clear "not found" when the handbook has no answer.',
+      'Built retrieval-augmented Q&A over about 300 handbook sections: keyword (BM25) retrieval suited to exact bidding terms, answers with a citation for each claim, and a clear "not found" when the handbook has no answer.',
       'Controlled cost with a per-member daily limit, a daily spending cap and a 24-hour answer cache; wrote an evaluation script for retrieval, citation and refusal accuracy.',
       'Built an AI import that turns Word and PDF files into structured, editable content for human review.',
     ],
@@ -109,9 +105,9 @@ export const resumeProjects: ResumeProject[] = [
     slug: 'careermate',
     title: 'CareerMate: AI career assistant (independent)',
     bullets: [
-      'Built a chat assistant that has read the user\'s resume, with streamed replies and clean recovery when an AI call fails.',
-      'Defended against prompt injection by giving uploaded resumes to the model as labelled data that carries no instructions, covered by tests; added daily AI usage limits for each account and the whole site.',
-      'Designed an evaluation harness that tests the assistant on synthetic resumes with planted problems, using a second model as judge.',
+      "Built a chat assistant that has read the user's resume, with streamed replies and clean recovery when an AI call fails.",
+      'Defended against prompt injection by passing uploaded resumes as labelled data with no instructions, tested with a resume that says "ignore your instructions"; added daily AI usage limits.',
+      'Designed an evaluation harness: 13 synthetic resumes with planted problems, judged by a second model on problems found, unsupported claims and specificity.',
     ],
   },
 ]
