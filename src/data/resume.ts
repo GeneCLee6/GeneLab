@@ -34,8 +34,8 @@ export const experience: ResumeRole[] = [
     period: 'Aug 2026 – Present',
     bullets: [
       'Develop back-end features for an AI voice agent product in a cross-functional team of nine.',
-      'Take features from written requirements to merged code, including design, implementation, automated tests and documentation.',
-      'Work with the teammates who own the call flow and audio, agreeing the interfaces between their parts and the booking system.',
+      'Take the booking features (availability, slot holds, confirmation, rescheduling and cancellation) from written requirements to merged code, with tests and documentation, so the voice agent can offer callers real appointment times.',
+      'Define the booking interface the call flow uses to check availability, hold a slot and confirm a booking, agreed with the teammates who own the call flow and audio.',
       'Ship every change through pull requests with peer code review and CI, keeping a shared codebase stable.',
       'Use AI coding agents every day to plan, write and test code, and check their output against the specification and the tests.',
     ],
@@ -47,8 +47,8 @@ export const experience: ResumeRole[] = [
     meta: 'Hobart, TAS',
     period: 'Jul 2022 – Apr 2023',
     bullets: [
-      'Built React features with Ant Design for a client project in an Agile team, with a minimum set of deliverables every week.',
-      'Turned user cases into working screens, in daily syncs with front-end and back-end developers about user and client needs.',
+      'Built React and Ant Design screens for a client project in an Agile team, delivering new features to the client every week.',
+      'Turned user cases and client needs into working screens, working closely with the back-end developers.',
       'Connected the front end to back-end REST APIs, and tested the endpoints with Postman.',
       'Built reusable components and page routing with React Router, and kept styles consistent with Less.',
       'Reported progress to the client and project manager every week, and tracked tasks on Trello.',
@@ -61,7 +61,7 @@ export const experience: ResumeRole[] = [
     meta: 'Hobart, TAS',
     period: 'May 2022 – Apr 2023',
     bullets: [
-      "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end.",
+      "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end, launched for the restaurant's customers to order online.",
       'Integrated PayPal so customers could pay online.',
       'Maintained the system after launch, fixing bugs and shipping changes from client requests, deployed on Vercel.',
       'Worked directly with clients to clarify requirements and explain technical options in plain language.',
@@ -88,12 +88,12 @@ export const experience: ResumeRole[] = [
 export const resumeProjects: ResumeProject[] = [
   {
     slug: 'oncallops',
-    title: 'OnCallOps: AI voice agent for trade businesses (team project at DOVIK)',
+    title: 'OnCallOps: AI voice agent for trade businesses (team project at DOVIK, in pilot)',
     bullets: [
       'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, with 105 pull requests merged.',
       'Moved the call flow to LangGraph with saved state, so a call continues after a server restart without repeating a booking.',
       'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
-      'Built booking logic in Python and PostgreSQL that prevents double bookings, tested with four callers competing for three slots on a real database.',
+      'Built booking logic in Python and PostgreSQL that prevents double bookings and releases expired holds, tested on a real database with four callers competing for three slots and with repeated requests.',
       'Kept each business\'s data separate with row-level security on 11 tables, and wrote 600+ automated tests that run in CI.',
     ],
   },
@@ -111,7 +111,7 @@ export const resumeProjects: ResumeProject[] = [
     title: 'CareerMate: AI career assistant (independent)',
     bullets: [
       'Built a chat assistant that has read the user\'s resume, with streamed replies and clean recovery when an AI call fails.',
-      'Added a defence against prompt injection in uploaded files, and daily AI usage limits for each account and the whole site.',
+      'Defended against prompt injection by giving uploaded resumes to the model as labelled data that carries no instructions, covered by tests; added daily AI usage limits for each account and the whole site.',
       'Designed an evaluation harness that tests the assistant on synthetic resumes with planted problems, using a second model as judge.',
     ],
   },
