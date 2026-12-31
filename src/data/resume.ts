@@ -96,7 +96,7 @@ export const resumeProjects: ResumeProject[] = [
     slug: 'bridgehall',
     title: 'TKU BridgeHall: handbook with RAG question answering (independent)',
     bullets: [
-      'Built retrieval-augmented Q&A over about 300 handbook sections: keyword (BM25) retrieval suited to exact bidding terms, answers with a citation for each claim, and a clear "not found" when the handbook has no answer.',
+      'Built retrieval-augmented Q&A over about 300 handbook sections: BM25 keyword retrieval suited to exact bidding terms, a citation for each claim, and a clear "not found" when there is no answer.',
       'Controlled cost with a per-member daily limit, a daily spending cap and a 24-hour answer cache; wrote an evaluation script for retrieval, citation and refusal accuracy.',
       'Built an AI import that turns Word and PDF files into structured, editable content for human review.',
     ],
@@ -118,6 +118,7 @@ export const otherExperience = [
   { role: 'Bus Driver', org: 'Ventura Bus Lines, Melbourne', period: 'Sep 2025 – Jun 2026' },
   { role: 'Career break', org: 'Overseas trip to visit family and friends, then move to Melbourne', period: 'May 2025 – Aug 2025' },
   { role: 'Bus Driver', org: 'Metro Tasmania, Launceston', period: 'Jun 2024 – Apr 2025' },
+  { role: 'Job search and training', org: 'Moved to Launceston; completed MR bus licence training', period: 'Mar 2024 – May 2024' },
   { role: 'Warehouse Manager', org: 'Nierinna Produce, Hobart', period: 'May 2023 – Feb 2024' },
 ]
 
