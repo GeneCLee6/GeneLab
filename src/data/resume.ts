@@ -33,9 +33,9 @@ export const experience: ResumeRole[] = [
     meta: 'Melbourne (remote)',
     period: 'Aug 2026 – Present',
     bullets: [
-      "Develop the booking subsystem of OnCallOps, the company's AI voice agent for trade businesses, in a cross-functional team of nine. The product is in an invite-only pilot.",
-      'Take booking features from written requirements to merged code, and define the interface the call flow uses to book; details under OnCallOps in Projects.',
-      'Follow an AI-driven development lifecycle (AI-DLC): each feature starts as a card with acceptance criteria, AI coding agents build it in small pull requests, and code review and CI decide what merges.',
+      'Develop the booking subsystem of OnCallOps, the company\'s AI voice agent for trade businesses, in a cross-functional team of nine; the product is in an invite-only pilot. See Projects for implementation details.',
+      'Delivered the booking features the call flow depends on, from written requirements to merged code: availability, slot holds, confirmation, rescheduling, cancellation, and a hand-off to human review when a check fails.',
+      'Write the acceptance criteria for my features, build them with AI coding agents in small pull requests under an AI-driven development lifecycle (AI-DLC), and review the agents\' output against the tests before it merges.',
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'LangGraph', 'pytest', 'GitHub Actions'],
   },
@@ -84,7 +84,7 @@ export const resumeProjects: ResumeProject[] = [
     slug: 'oncallops',
     title: 'OnCallOps: AI voice agent for trade businesses (my work at DOVIK, invite-only pilot)',
     bullets: [
-      'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, with over 100 pull requests merged.',
+      'Owner of the booking subsystem, with over 100 pull requests merged; it gives the voice agent real, bookable times to offer callers.',
       'Moved the call flow to LangGraph with saved checkpoints: after a server restart the call resumes, reconnects the dropped audio stream and never repeats a booking.',
       'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
       'Built availability, slot holds, confirmation, rescheduling and cancellation in Python and PostgreSQL, with idempotency keys so a lost and retried confirmation never books twice.',
