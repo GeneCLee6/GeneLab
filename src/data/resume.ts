@@ -84,12 +84,12 @@ export const resumeProjects: ResumeProject[] = [
     slug: 'oncallops',
     title: 'OnCallOps: AI voice agent for trade businesses (my work at DOVIK, invite-only pilot)',
     bullets: [
-      'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, with 105 pull requests merged.',
-      'Moved the call flow to LangGraph with saved state, so a call continues after a server restart without repeating a booking.',
+      'Own the booking subsystem of an AI voice agent that answers phone calls for trade businesses, with over 100 pull requests merged.',
+      'Moved the call flow to LangGraph with saved checkpoints: after a server restart the call resumes, reconnects the dropped audio stream and never repeats a booking.',
       'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
-      'Built the booking features (availability, slot holds, confirmation, rescheduling and cancellation) in Python and PostgreSQL, preventing double bookings and releasing expired holds.',
-      "Kept each business's data separate with row-level security on 11 tables.",
-      'Wrote 600+ automated tests that run in CI, covering four callers competing for three slots on a real database, expired holds, repeated requests and replayed multi-turn calls.',
+      'Built availability, slot holds, confirmation, rescheduling and cancellation in Python and PostgreSQL, with idempotency keys so a lost and retried confirmation never books twice.',
+      'Secured rescheduling and cancellation with hashed, rate-limited one-time codes, and kept each business\'s data separate with row-level security on 11 tables.',
+      'Wrote 600+ automated tests that run in CI, covering four callers competing for three slots on a real database, expired holds, lost answers, Sydney daylight-saving boundaries and replayed multi-turn calls.',
     ],
   },
   {
