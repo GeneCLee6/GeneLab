@@ -35,7 +35,7 @@ export const experience: ResumeRole[] = [
     bullets: [
       "Develop the booking subsystem of OnCallOps, the company's AI voice agent for trade businesses, in a cross-functional team of nine. The product is in an invite-only pilot.",
       'Take booking features from written requirements to merged code, and define the interface the call flow uses to book; details under OnCallOps in Projects.',
-      'Work through pull requests, code review and CI, using AI coding agents daily and checking their output against the tests.',
+      'Follow an AI-driven development lifecycle (AI-DLC): each feature starts as a card with acceptance criteria, AI coding agents build it in small pull requests, and code review and CI decide what merges.',
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'LangGraph', 'pytest', 'GitHub Actions'],
   },
