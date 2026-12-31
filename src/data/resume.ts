@@ -116,9 +116,7 @@ export const resumeProjects: ResumeProject[] = [
 // competing with the engineering work.
 export const otherExperience = [
   { role: 'Bus Driver', org: 'Ventura Bus Lines, Melbourne', period: 'Sep 2025 – Jun 2026' },
-  { role: 'Career break', org: 'Overseas trip to visit family and friends, then move to Melbourne', period: 'May 2025 – Aug 2025' },
   { role: 'Bus Driver', org: 'Metro Tasmania, Launceston', period: 'Jun 2024 – Apr 2025' },
-  { role: 'Job search and training', org: 'Moved to Launceston; completed MR bus licence training', period: 'Mar 2024 – May 2024' },
   { role: 'Warehouse Manager', org: 'Nierinna Produce, Hobart', period: 'May 2023 – Feb 2024' },
 ]
 
