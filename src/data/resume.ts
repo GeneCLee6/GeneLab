@@ -59,7 +59,7 @@ export const experience: ResumeRole[] = [
     period: 'May 2022 – Apr 2023',
     bullets: [
       "Designed and built an online ordering system for a restaurant client from the client's requirements, with a Next.js front end and a NestJS back end, used by the restaurant's customers to order and pay online through PayPal.",
-      'Maintained the system after launch, fixing bugs and shipping changes from client requests, deployed on Vercel.',
+      'Maintained the system after launch, debugging and fixing bugs and shipping changes from client requests, deployed on Vercel.',
       'Worked directly with clients to clarify requirements and explain technical options in plain language.',
       "Improved search engine optimisation (SEO) for a client's Shopify store.",
     ],
@@ -85,7 +85,7 @@ export const resumeProjects: ResumeProject[] = [
     title: 'OnCallOps: AI voice agent for trade businesses (my work at DOVIK, invite-only pilot)',
     bullets: [
       'Owner of the booking subsystem, with over 100 pull requests merged; it gives the voice agent real, bookable times to offer callers.',
-      'Moved the call flow to LangGraph with saved checkpoints: after a server restart the call resumes, reconnects the dropped audio stream and never repeats a booking.',
+      'Built the LangGraph version of the call flow, and call checkpoints that let a call resume after a server restart, reconnect the dropped audio stream and never repeat a booking.',
       'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
       'Built availability, slot holds, confirmation, rescheduling and cancellation in Python and PostgreSQL, with idempotency keys so a lost and retried confirmation never books twice.',
       'Secured rescheduling and cancellation with hashed, rate-limited one-time codes, and kept each business\'s data separate with row-level security on 11 tables.',

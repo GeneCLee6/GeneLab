@@ -93,7 +93,7 @@ export const projects: Project[] = [
       problem:
         'When a trade business cannot pick up, the call still has to be answered and the job booked. An AI agent can do that, but only if it never promises what the business cannot deliver: a slot that is already taken, an address outside the service area, or a job it has no authority to book.',
       approach: [
-        'The platform is built on a LangGraph conversation runtime, with deterministic guardrails wrapping every LLM decision. I am a backend contributor in a cross-functional team of nine, working through PR review and CI.',
+        'The conversation runtime is a state machine driven by a deterministic rule pack: the LLM only reads what the caller said, and guardrails decide every booking. I built its LangGraph version, which runs behind a switch. I am a backend contributor in a cross-functional team of nine, working through PR review and CI.',
         'My part: the booking and capacity subsystem in Python; the safety/priority, service-area, address-validation, booking-authority and whitelist guards that constrain what the agent may promise a caller; DST-safe availability computation for the Sydney timezone with valid job-status transition rules; and the tenant-scoped Job/Booking data schema.',
       ],
       hardest: [
