@@ -88,7 +88,7 @@ export const resumeProjects: ResumeProject[] = [
       'Built the LangGraph version of the call flow, and call checkpoints that let a call resume after a server restart, reconnect the dropped audio stream and never repeat a booking.',
       'Built guardrails around the LLM: eight ordered checks decide whether a booking is allowed, and any failure goes to a person instead of a false promise to the caller.',
       'Built availability, slot holds, confirmation, rescheduling and cancellation in Python and PostgreSQL, with idempotency keys so a lost and retried confirmation never books twice.',
-      'Secured rescheduling and cancellation with hashed, rate-limited one-time codes, and kept each business\'s data separate with row-level security on 11 tables.',
+      'Built hashed, salted, attempt-limited one-time codes for rescheduling and cancellation, and enabled row-level security on the booking subsystem\'s 11 tables.',
       'Wrote 600+ automated tests that run in CI, covering four callers competing for three slots on a real database, expired holds, lost answers, Sydney daylight-saving boundaries and replayed multi-turn calls.',
     ],
   },
@@ -96,7 +96,7 @@ export const resumeProjects: ResumeProject[] = [
     slug: 'bridgehall',
     title: 'TKU BridgeHall: handbook with RAG question answering (independent)',
     bullets: [
-      'Built retrieval-augmented Q&A over about 300 handbook sections: BM25 keyword retrieval suited to exact bidding terms, a citation for each claim, and a clear "not found" when there is no answer.',
+      'Built retrieval-augmented Q&A over a bidding handbook: BM25 keyword retrieval suited to exact bidding terms, answers that must cite the retrieved sections, and a clear "not found" when there is no answer.',
       'Controlled cost with a per-member daily limit, a daily spending cap and a 24-hour answer cache; wrote an evaluation script for retrieval, citation and refusal accuracy.',
       'Built an AI import that turns Word and PDF files into structured, editable content for human review.',
     ],
@@ -106,7 +106,7 @@ export const resumeProjects: ResumeProject[] = [
     title: 'CareerMate: AI career assistant (independent)',
     bullets: [
       "Built a chat assistant that has read the user's resume, with streamed replies and clean recovery when an AI call fails.",
-      'Defended against prompt injection by passing uploaded resumes as labelled data with no instructions, tested with a resume that says "ignore your instructions"; added daily AI usage limits.',
+      'Defended against prompt injection by passing uploaded resumes as labelled data with no instructions, with a unit test for a resume that says "ignore your instructions"; added daily AI usage limits.',
       'Designed an evaluation harness: 13 synthetic resumes with planted problems, judged by a second model on problems found, unsupported claims and specificity.',
     ],
   },
