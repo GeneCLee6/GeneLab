@@ -126,7 +126,7 @@ export const education = [
 ]
 
 export const training = [
-  { title: 'AI Engineering program', org: 'JR Academy, remote', period: 'May 2026 – Present' },
+  { title: 'AI Engineering program', org: 'JR Academy, remote', period: 'May 2026 – Sep 2026' },
   { title: 'Full Stack Developer program', org: 'JR Academy, remote', period: 'Sep 2021 – Jan 2022' },
   { title: 'ACS Professional Year (ICT)', org: 'QIBA, Hobart', period: 'Aug 2021 – Aug 2022' },
 ]
